@@ -1178,10 +1178,13 @@ window.addEventListener('scroll', function(){
   try{
     var sp = new URLSearchParams(location.search || '');
     var fch = sp.get('ch'), fl = sp.get('flag');
+    if(!sp.get('ch') && !sp.get('flag')) return;
+    /* 深链进来先清掉上次保存的筛选，避免老师/题型/关键词条件把本章题目筛空 */
+    S.filters = {t:'all',ch:'all',form:'all',pri:'all',st:'all',q:'',flag:'all',ids:null};
     if(fch && CH[fch]) S.filters.ch = fch;
     if(fl === 'course' || fl === 'repeat') S.filters.flag = fl;
-    if(!sp.get('ch') && !sp.get('flag')) return;
     S.cur = null;
+    save();
     setTimeout(function(){
       if(fl === 'course') toast('已筛出：课件 / 文件原题' + (fch && CH[fch] ? ' · 第 '+CH[fch].num+' 讲' : ''));
       else if(fl === 'repeat') toast('已筛出：知识点反复提及' + (fch && CH[fch] ? ' · 第 '+CH[fch].num+' 讲' : ''));
