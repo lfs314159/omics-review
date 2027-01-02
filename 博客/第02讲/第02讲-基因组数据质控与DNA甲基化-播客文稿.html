@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基因组数据质控与 DNA 甲基化｜多组学导论·对话播客文稿</title>
+<style>
+:root{--paper:#f4eedf;--card:#fbf8ef;--ink:#1f2a26;--muted:#6b7a72;--pine:#173b34;--pine2:#23574c;
+--brick:#a6402c;--gold:#b7791f;--line:#ded3bd;--teal:#0f6b5c;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 56px}
+header.top{background:linear-gradient(160deg,#14332d 0%,#1d4a40 60%,#275a4d 100%);color:#f3ecda;
+padding:30px 22px 26px;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(20,51,45,.18)}
+.kicker{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.16em;color:#e7b98a;text-transform:uppercase}
+h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:30px;line-height:1.3;margin:10px 0 6px;font-weight:800;letter-spacing:.02em}
+.sub{color:#cfe0d8;font-size:14.5px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);
+border:1px solid rgba(255,255,255,.22);color:#f3ecda;border-radius:999px;padding:4px 12px;font-size:12.5px}
+.chip b{color:#ffd9a8;font-weight:700}
+.lead{margin:18px 0 4px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brick);border-radius:12px;font-size:15px;color:#3b463f}
+.lead b{color:var(--brick)}
+nav.toc{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+nav.toc a{display:block;text-decoration:none;color:var(--pine);background:#efe7d5;border:1px solid var(--line);
+border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:600;line-height:1.45}
+nav.toc a span{display:block;font:600 11px/1.2 ui-monospace,Consolas,monospace;color:var(--brick);letter-spacing:.08em;margin-bottom:2px}
+section.part{margin-top:26px}
+.sechead{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--pine);padding-bottom:6px;margin-bottom:14px}
+.sechead .n{font:800 20px/1 ui-monospace,Consolas,monospace;color:var(--brick)}
+.sechead h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;margin:0;color:var(--pine);font-weight:800}
+.line{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+.av{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-weight:800;font-size:14px;margin-top:2px;user-select:none}
+.line.q .av{background:#f3d9c8;color:#8f3624;border:1.5px solid #d9a48c}
+.line.a .av{background:#cfe3d9;color:#17453a;border:1.5px solid #8fb7a6}
+.bub{flex:1;border-radius:14px;padding:10px 14px;font-size:15.5px;position:relative}
+.line.q .bub{background:#fbf1e6;border:1px solid #e7cdb6}
+.line.a .bub{background:#fbf8ef;border:1px solid var(--line)}
+.who{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:2px}
+.line.q .who{color:#a6402c}
+.line.a .who{color:#1e5b4d}
+.line .bub p{margin:0}
+.bub strong{font-weight:800;color:#0b0f0e}
+.bub strong.key{background:linear-gradient(transparent 60%,#f3d98c 60%)}
+.note{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note h3{margin:0 0 8px;font-size:16px;color:var(--pine);font-family:"Noto Serif SC","Songti SC",serif}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:6px 0;font-size:14.5px}
+.note.trap{border-left:5px solid var(--brick)}
+.note.exam{border-left:5px solid var(--gold)}
+.exam-q{font-weight:700;color:#6f3a12;margin:8px 0 2px}
+.exam-a{color:#4a554e;font-size:14px;margin:0 0 8px}
+footer{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.next{color:var(--pine);font-weight:700}
+@media(max-width:520px){h1{font-size:25px}header.top{padding:24px 16px 20px}.bub{font-size:15px;padding:9px 12px}.av{flex-basis:30px;width:30px;height:30px;font-size:13px}}
+@media print{header.top{background:#14332d !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}}
+</style></head>
+<body>
+<header class="top">
+  <div class="wrap" style="padding:0">
+    <div class="kicker">Multi-Omics · Study Podcast · Episode 02</div>
+    <h1>基因组数据质控与 DNA 甲基化</h1>
+    <p class="sub">《多组学导论》期末复习 · 双人一问一答（文稿 · 详细版）</p>
+    <div class="chips"><span class="chip">🎙 <b>第 02 讲</b></span><span class="chip">👩‍🏫 <b>王萍</b> 副教授 · 2026-09-24</span><span class="chip">⏱ <b>约 16 分钟</b></span><span class="chip">🧑‍🎓 <b>零基础</b> 对话版</span><span class="chip">❓ 3 道章末必考</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <p class="lead">这一期把 <b>王萍老师第二讲</b> 讲透：BAM 里看什么 → 表观遗传与 5mC → <b>启动子和基因体方向为什么相反</b> → 重亚硫酸盐转化 → <b>WGBS / RRBS / 850K 芯片</b> 怎么选 → 甲基化数据从 FASTQ 到 DMC、DMR 的分析流程。老师亲口点名的“重点中的重点”，都会停下来单独讲。</p>
+  <nav class="toc"><a href="#p1"><span>PART 01</span>开场 + 先把基因组质控收尾：BAM 里看什么</a><a href="#p2"><span>PART 02</span>表观遗传学 + 5mC：不改序列，改变表达</a><a href="#p3"><span>PART 03</span>最易错的方向 + 重亚硫酸盐转化</a><a href="#p4"><span>PART 04</span>三种检测平台：WGBS、RRBS、850K 芯片怎么选</a><a href="#p5"><span>PART 05</span>甲基化分析流程 + 芯片思路 + 易错点 + 三题骨架</a></nav>
+  <section class="part" id="p1"><div class="sechead"><span class="n">01</span><h2>开场 + 先把基因组质控收尾：BAM 里看什么</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，第二讲是王萍老师接着讲吧？这一讲讲什么，考试怎么考？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，九月二十四号，上半场把上一讲的基因组数据质控收了个尾，下半场整堂课都给了 <strong>DNA 甲基化</strong>。官方配额还是一道题左右，大概十分。王老师亲口说了这一讲的重点：什么是<strong>表观遗传学</strong>、什么是 DNA 甲基化；重点是全基因组亚硫酸盐测序和 <strong>RRBS</strong> 的联系和区别；还有<strong>甲基化</strong>数据的基本分析流程。她说 RRBS 和 <strong>WGBS</strong> 的关系，是“重点中的重点”。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那咱们按老师上课的顺序来。先收尾：拿到 <strong>BAM</strong> 之后看什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>BAM 里最重要两条信息。第一，read 已经按染色体坐标排好序，才能按位置去查；第二，每一条 read 有一个 flag 列，记录它是不是双端、正链还是负链、是不是比对上了、是不是 PCR 重复。flag 含义不用死背，用 <strong>samtools</strong> 查一下就出来了。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>然后就是比对后质控？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>四个数，接着上一讲：<strong>比对率</strong>、<strong>重复率</strong>、深度、<strong>覆盖度</strong>。比对率就是能比到参考基因组上的 read 比例，百分之七十到八十比较理想；低于百分之六十要先排查——样本有没有污染，比如细菌、真菌、支原体；是不是降解了；参考版本对不对；接头去干净没有。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>重复率呢？为什么重复 reads 要标出来？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>PCR 扩增会把同一个 DNA 分子复制成很多份，测出来就是一堆起点终点一模一样的 read。随机打断的两条独立片段，起止位置完全一样几乎不可能，所以这种大概率是“同一份拷贝”。用 Picard 或者 samtools 标记出来，去重时同一个位置只留一条，别让它们虚增深度、误导变异检测。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>深度和覆盖度有什么区别？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>深度是平均每个碱基被测了多少次——设计一百倍，就要看到接近一百倍；覆盖度是多少比例的碱基被测到了。WES 特别要看靶区，大概三十兆碱基，有没有被均匀地覆盖到。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>过了质控，变异检测完就是硬过滤？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，老师又强调了一遍：“做硬性 filter，要求染色体的位置至少测了十次以上，我才会去考虑它是一个真的 variant；如果测的深度太低了，我根本就不考虑了。”所以第一条是深度至少十倍；再看 QUAL、链偏好、碱基质量、基因型质量。最后注释到基因、外显子或内含子、氨基酸怎么变、人群频率和致病性；可疑位点用 IGV 看 read 支撑，必要时 Sanger 验证。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>好，基因组这边收干净了。下面就是重头戏——DNA 甲基化。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>先问你一个问题：同卵双胞胎，DNA 一模一样，为什么年龄越大，长得、得的病越不一样？</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>环境？生活习惯？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，可环境怎么在“不改 DNA 字母”的前提下留下痕迹？这就引出了表观遗传学。</p></div></div></section><section class="part" id="p2"><div class="sechead"><span class="n">02</span><h2>表观遗传学 + 5mC：不改序列，改变表达</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那<strong>表观遗传学</strong>的定义怎么答才不丢分？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>三个关键词按顺序写：第一，DNA 碱基序列不变；第二，基因表达发生改变；第三，这种改变可以遗传。再补两个特点：它是可逆的，能响应环境。就像同一部剧本，每页内容刻得死死的，但导演决定哪几页翻出来演、哪几页不演——最后演出来的戏，完全不同。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师课上举了哪些例子？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>三个：同卵双胞胎，基因组几乎一样，年龄越大表型差异越明显；蜜蜂的蜂王和工蜂，基因相同，命运完全不同；还有大鼠，母亲的舔舐行为会影响子代应激相关基因的<strong>甲基化</strong>。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那 <strong>DNA 甲基化</strong>到底是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>在 DNA 甲基转移酶，英文缩写 <strong>DNMT</strong>，的催化下，由 S 腺苷甲硫氨酸，也就是 <strong>SAM</strong>，提供甲基；这个甲基被加到<strong>胞嘧啶</strong>的第 5 位碳上，变成 5 甲基胞嘧啶。一句话：给 DNA 的 C 戴了一顶小小的“甲基帽子”。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>戴在哪个 C 上？是随便哪个 C 吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不是，主要戴在 <strong>CpG</strong> 双核苷酸里的那个 C 上——就是一个 C 后面紧跟着一个 G。因为 C 后面跟着 G 的地方，甲基化可以在细胞分裂复制之后被维持甲基化酶认出来，两边对称地补上，所以能稳定地传下去。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>CpG 岛</strong>又是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>一段 DNA 里 CpG 特别密集的地方，就叫 CpG 岛，很多基因的<strong>启动子</strong>就落在 CpG 岛里。老师讲了：甲基化主要分布在 CpG 岛上，更加常见；non CpG 甲基化也有，但比较少、样本之间差别也小。所以我们分析 DNA 甲基化，主要就是分析 CpG 上的甲基化。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>甲基化的功能就是把基因关掉？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>远不止。它至少还有这几项功能：基因组印记，就是来自父亲和母亲的等位基因只表达其中一个；X 染色体失活，女性两条 X 只让一条工作；把重复序列和转座子沉默掉，防止它们乱跳；维持基因组稳定。另外它和发育、衰老、肿瘤、环境暴露都有关系。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那名词解释写“<strong>5mC</strong>”的时候，最容易漏什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>三个元素缺一不可：谁催化，DNMT；谁供甲基，SAM；加在哪，胞嘧啶第 5 位碳。有人写成“胞嘧啶第 5 号碱基”，那就不对了，是第 5 位碳原子。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那“印记、X 失活”这两个功能，是不是就靠甲基化把一串基因关掉？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，可以这么理解。印记区域和失活的那条 X 染色体上，大量启动子被高甲基化，于是整个区域被沉默。这也解释了为什么甲基化异常会导致疾病。</p></div></div></section><section class="part" id="p3"><div class="sechead"><span class="n">03</span><h2>最易错的方向 + 重亚硫酸盐转化</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那“<strong>甲基化</strong>等于抑制表达”，这句话对不对？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>小心，这正是本章最容易丢分的地方。老师说这题几乎必考。正确说法是：不能把 <strong>DNA 甲基化</strong>简单等同于抑制，要看它发生在哪个区域。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>哪个区域是高甲基化就抑制？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p><strong>启动子</strong>和 <strong>CpG 岛</strong>。高甲基化之后，有两条路把基因关掉。第一条：甲基这个基团直接挡在 DNA 上，转录因子认不出结合位点，结合不上。第二条：甲基会被 <strong>MBD</strong> 蛋白识别结合，MBD 再招募 <strong>HDAC</strong>，也就是组蛋白去乙酰化酶；组蛋白去乙酰化以后，染色质越缠越紧，转录机器进不来，转录就关闭了。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那<strong>基因体</strong>呢？gene body 是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>基因体就是基因从起始到结束的这一整段。这一段的甲基化和表达是正相关的——表达越高的基因，基因体甲基化往往越明显。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么方向就反过来了？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为它的任务不一样。基因体甲基化像“维持秩序”：第一，抑制基因内部隐蔽的、乱起头的转录起始，避免从中间胡乱开工；第二，维持转录延伸的稳定，别让聚合酶走一半掉下来。它常常和活跃转录的标记 H3K36me3 一起出现，所以是高表达基因的伴随特征，不是“关闭开关”。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那答题的时候怎么组织？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>三句话。第一句先摆结论：“不能简单等同抑制，要看区域。”第二句分两条讲：启动子高甲基化 → 挡 TF 加招募 MBD、HDAC → 染色质压缩 → 抑制；基因体甲基化 → 抑隐蔽起始、维持延伸 → 与表达正相关。第三句落到启示：差异甲基化分析必须注释到 CpG 岛、启动子、基因体分区看，不能只报一个全基因平均 <strong>β</strong> 值，否则正负抵消，得出“甲基化跟表达没关系”的错误结论；还要结合 RNA 测序一起解读。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>记下了。那实验室到底怎么“看到”甲基化？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>全靠一个化学反应：<strong>重亚硫酸盐转化</strong>。用<strong>重亚硫酸盐</strong>处理 DNA：没被甲基化的 C 会脱氨变成 U，PCR 之后变成 T；被甲基化的 <strong>5mC</strong> 保持不变，测序读出来还是 C。所以同一个位置，测序结果里 C 的比例，就代表甲基化水平；写成公式就是甲基化水平等于 C 除以 C 加 T。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>等等，为什么要先变 U 再变 T？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为测序仪读不出 U，它只认 A、T、C、G。U 跟 A 配对，PCR 复制以后 U 的位置就变成了 T。这样 C 和 T 就对应“甲基化”和“未甲基化”，普通测序就能区分了。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>这个转化有什么坑吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>两个大坑。第一，未甲基化的 C 转化不完全是会漏网的——<strong>转化率</strong>要求百分之九十九以上，否则未甲基化的 C 被误读成 C，甲基化水平就虚高。第二，重亚硫酸盐把参考序列里大量 C 也改成了 T，所以不能拿普通 BWA 直接比——要用 <strong>Bismark</strong> 或 <strong>BSMAP</strong> 这类甲基化专用比对器，先把参考基因组做 C 到 T 的转换，建特殊索引，正负链都要分别处理。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那芯片也要用这个转化吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>要，芯片探针就是针对重亚硫酸盐转化之后的序列设计的，原理相通；只是芯片不是测序，是看荧光信号。</p></div></div></section><section class="part" id="p4"><div class="sechead"><span class="n">04</span><h2>三种检测平台：WGBS、RRBS、850K 芯片怎么选</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那具体有哪几种方法？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>三种最常用：<strong>WGBS</strong>，全基因组亚硫酸盐测序；<strong>RRBS</strong>，简化代表性亚硫酸盐测序；还有 <strong>850K</strong>，又叫 EPIC，<strong>甲基化</strong>芯片。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>一个一个说，WGBS 是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>全基因组所有 <strong>CpG</strong> 都测。它是单碱基分辨率、无偏，能发现新的甲基化位点，还能看 non CpG 和远端的调控区；实际能稳定测到全基因组百分之七十以上的 CpG。缺点是贵、数据量大，对深度要求高，低覆盖区可能就没数据。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>RRBS 呢？名字里有个“简化”，简化了什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>简化的是基因组范围。它先用一种叫 <strong>MspI</strong> 的酶去切 DNA，MspI 只认 <strong>CCGG</strong> 这个序列——里面正好含一个 CpG。切出来的片段大概五百到一千个碱基，用这些片段建库，就把 CpG 密集的地方富集出来了，比如<strong>启动子</strong>和 <strong>CpG 岛</strong>。它只覆盖大约百分之五到十的基因组，但目标区域深度很深，便宜，适合大队列。缺点是只测酶切得到的区域，查不了非酶切位点。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那 <strong>850K 芯片</strong>呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>芯片是预先设计好探针，只测预设的位点，大概八十五万个 CpG，占基因组所有 CpG 的百分之一到二，老师口述约百分之一点五。它最便宜、最标准化，适合大样本；但只能测预设位点，发现不了新位点。它不是测序，是芯片。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师课上那个“画肖像”的比喻是怎么讲的？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>特别形象：把一个人的甲基化谱想成一张肖像画。RRBS 就是把眼睛、鼻子、嘴这些最有识别度的五官挑出来重点画，清晰度很高；芯片是提前印好一副模板，只能按模板填预设的点，覆盖率最低；WGBS 是把整幅画全画下来，最全，也最贵。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那考试问“WGBS 和 RRBS 的联系和区别”，按什么框架写？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>三段式。第一段共同点：都围绕 CpG 甲基化；都靠<strong>重亚硫酸盐转化</strong>把未甲基化 C 变 T、甲基化 C 保留；都是二代测序，都是单碱基分辨率。第二段区别：WGBS 是全基因组无偏地测所有 CpG；RRBS 用 MspI 酶切 CCGG，只富集 CpG 密集区，覆盖约百分之五到十的基因组。第三段各自优势加选型：要全基因组图谱、要找新位点，选 WGBS；预算有限、主要看启动子或 CpG 岛、样本来得多，选 RRBS；超大样本标准化筛查，用芯片。一句话总结：原理相同，WGBS 求全，RRBS 求重点区域的高性价比。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>有个坑：有人把 WGBS 和 RRBS 说成“用了两种不同的测序平台”。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，那是错的。两者都是亚硫酸盐转化加二代测序，不是平台不同，区别在于是否用 MspI 酶切富集、覆盖范围不同。芯片才是不测序。这句写错，会直接扣分。</p></div></div></section><section class="part" id="p5"><div class="sechead"><span class="n">05</span><h2>甲基化分析流程 + 芯片思路 + 易错点 + 三题骨架</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>最后一块：拿到<strong>甲基化</strong>数据怎么做分析？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>测序法主线七步：QC、去接头除低质量、甲基化专用比对、去重、位点甲基化水平、差异甲基化、注释和验证。关键不同在比对：前面说过，要用 <strong>Bismark</strong> 或 <strong>BSMAP</strong>，把 C 到 T 的转换考虑进去，普通 BWA 直接比会错一大堆。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>转化率</strong>在哪一步看？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>比对完之后先看。理论上未甲基化的 C 都该被转掉，剩下的未转化 C 应该极少，所以亚硫酸盐转化率一般要求大于百分之九十九；如果转化不完全，未甲基化的位点会被当成甲基化，结果就假了。之后去除 PCR 重复，再对每个 <strong>CpG</strong> 算 <strong>β</strong> 值：甲基化 reads 除以甲基化加未甲基化 reads 的总和，取值零到一。需要做统计模型时，还可以做 logit 变换得到 M 值。每个位点都要看深度，深度小于五倍的位点通常剔掉，不可信。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>差异分析是分哪两层？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>DMC 是单个 CpG 位点的差异甲基化；DMR 是一段区域的差异甲基化，用滑窗或者分段方法找连续差异。模型里必须校正协变量：年龄、性别、批次、细胞组成。特别是组织混合样本，你看到的“差异”可能只是两种组织的细胞比例不同，没校正就全是假阳性。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>找到差异以后呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>注释：把位点标到 <strong>CpG 岛</strong>分区，也就是 island、shore、shelf、sea；还有<strong>启动子</strong>、增强子、<strong>基因体</strong>。然后做基因集富集、和表达关联；关键位点用焦磷酸测序或亚硫酸盐 Sanger 验证。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>芯片数据的分析呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>读荧光信号 → 质控和归一化 → 算 β 值 → 过滤 → 差异位点 DMP 和区域 DMR → 注释和通路富集。统计逻辑跟测序一样，差别在输入：测序输入是 read 计数，芯片输入是探针信号。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>最后帮我过一遍易错点。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>五条：第一，甲基化等于抑制，只对启动子成立，基因体是正相关；第二，<strong>WGBS</strong> 和 <strong>RRBS</strong> 不是平台不同，是富集和不富集；第三，忘掉 C 到 T 转换，用普通比对器；第四，DMC 和 DMR 搞混，一个是点，一个是区域；第五，忘了细胞组成混杂，年龄、性别、批次都要放进模型。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>考前三十秒必背呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>六条：一，<strong>表观遗传</strong>三个关键词：序列不变、表达改变、可遗传；二，<strong>5mC</strong> 由 <strong>DNMT</strong> 催化、<strong>SAM</strong> 供甲基、加在<strong>胞嘧啶</strong>第 5 位碳，主要在 CpG 上；三，启动子高甲基化抑制、基因体正相关；四，<strong>重亚硫酸盐</strong>：未甲基化 C 变 U 变 T，5mC 仍读 C，β 等于 C 除以 C 加 T，转化率大于百分之九十九，深度小于五倍剔除；五，RRBS 用 <strong>MspI</strong> 切 <strong>CCGG</strong>，覆盖约百分之五到十，芯片约八十五万位点、约百分之一到二；六，甲基化比对用 Bismark 或 BSMAP。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>再帮我把三道章末题过一遍。第一题，方向相反及启示：先说方向相反，再分别讲机制，最后落到分区注释、不能只报平均 β、要和 RNA 联合；第二题，WGBS 和 RRBS 的联系和区别：共同点、区别、优势选型三段；第三题，分析流程：质控看转化效率、专用比对、去重、β 值或 M 值、DMC 和 DMR 校正协变量、注释与表达关联、焦磷酸测序验证。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>三题齐了。下一讲换高欣老师，转录组学第一部分，从中心法则讲到 RNA 测序的实验设计。</p></div></div></section>
+  <div class="note">
+    <h3>✅ 本期小抄 · 本章必背</h3>
+    <ul><li>BAM 两条信息：按染色体坐标排序 + FLAG 列（含义用 samtools 查）。比对后 QC 四数：比对率（70–80% 较理想）、重复率、深度、覆盖度。</li><li>表观遗传三个关键词：DNA 序列不变、基因表达改变、可以遗传（同时可逆、响应环境）。</li><li>5mC：DNMT 催化、SAM 提供甲基、加到胞嘧啶第 5 位碳；主要发生在 CpG 的 C 上，分析重点也是 CpG。</li><li>方向相反：启动子 / CpG 岛高甲基化 → 抑制（挡 TF；招募 MBD + HDAC → 染色质压缩）；基因体甲基化 → 与表达正相关（抑隐蔽起始、维持延伸）。</li><li>重亚硫酸盐：未甲基化 C → U →（PCR）T，5mC 不变仍读 C；β = C /（C + T）；转化率 >99%；位点深度 <5× 剔除；比对用 Bismark / BSMAP。</li><li>WGBS 求全（全基因组 CpG，发现新位点，贵）；RRBS 用 MspI 切 CCGG 富集 CpG 密集区（约 5–10% 基因组，便宜、密集区深）；850K 芯片预设约 85 万 CpG（约 1–2%，标准化、只测预设位点）。</li></ul>
+  </div>
+  <div class="note trap">
+    <h3>⚠️ 易错点 · 别在这里丢分</h3>
+    <ul><li><b>把“DNA 甲基化 = 抑制表达”当普适规律</b>——这只对启动子 / CpG 岛成立，基因体方向相反。</li><li><b>把 WGBS 和 RRBS 说成“测序平台不同”</b>——两者都是亚硫酸盐转化 + 二代测序，区别在是否用 MspI 酶切富集、覆盖范围不同；芯片不是测序。</li><li><b>忘记甲基化比对要处理 C→T 转换</b>——参考基因组要做 C→T 转换并建特殊索引（Bismark / BSMAP），普通 BWA 直接比会大量错配。</li><li><b>DMC 和 DMR 混为一谈</b>——DMC 是单个 CpG 位点的差异，DMR 是一段区域的差异甲基化。</li><li><b>忽略细胞组成混杂</b>——混合组织里的“差异”可能只是细胞比例不同，模型里要校正细胞组成、年龄、性别、批次。</li></ul>
+  </div>
+  <div class="note exam">
+    <h3>✍️ ✍️ 三道上考场前要能默写的题</h3>
+    <p class="exam-q">1. 启动子与基因体（gene body）区甲基化对表达的影响为何相反？有什么分析启示？</p><p class="exam-a">答题骨架：先写“方向相反”：启动子高甲基化 → 抑制（挡 TF + 招募 MBD/HDAC → 染色质压缩）；基因体 → 正相关（抑隐蔽起始、维持延伸）。启示：分区注释，不能只报全基因平均 β；与 RNA-seq 联合解读。</p><p class="exam-q">2. WGBS 与 RRBS 的联系和区别是什么？</p><p class="exam-a">答题骨架：共同点（亚硫酸盐转化 + NGS + 单碱基）→ 区别（WGBS 全基因组无偏；RRBS 用 MspI 切 CCGG 富集 CpG 密集区）→ 各自优势与选型。</p><p class="exam-q">3. DNA 甲基化数据的基本分析流程是什么？每一步关键点在哪？</p><p class="exam-a">答题骨架：QC（看转化效率）→ 甲基化专用比对（Bismark/BSMAP）→ 去重 → β 值 / M 值（深度 &lt;5× 剔除）→ DMC / DMR（校正协变量）→ 注释 + 与表达关联 → 焦磷酸测序验证。</p>
+  </div>
+  <footer>
+    <span>多组学导论 · 对话播客文稿｜依据《多组学导论-期末复习手册》第 02 讲整理</span>
+    <span class="next">下一讲预告：转录组学（一）从中心法则到 RNA-seq 设计 →</span>
+  </footer>
+</div>
+</body></html>

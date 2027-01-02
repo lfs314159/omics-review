@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蛋白质组学｜多组学导论·对话播客文稿</title>
+<style>
+:root{--paper:#f4eedf;--card:#fbf8ef;--ink:#1f2a26;--muted:#6b7a72;--pine:#173b34;--pine2:#23574c;
+--brick:#a6402c;--gold:#b7791f;--line:#ded3bd;--teal:#0f6b5c;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 56px}
+header.top{background:linear-gradient(160deg,#14332d 0%,#1d4a40 60%,#275a4d 100%);color:#f3ecda;
+padding:30px 22px 26px;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(20,51,45,.18)}
+.kicker{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.16em;color:#e7b98a;text-transform:uppercase}
+h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:30px;line-height:1.3;margin:10px 0 6px;font-weight:800;letter-spacing:.02em}
+.sub{color:#cfe0d8;font-size:14.5px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);
+border:1px solid rgba(255,255,255,.22);color:#f3ecda;border-radius:999px;padding:4px 12px;font-size:12.5px}
+.chip b{color:#ffd9a8;font-weight:700}
+.lead{margin:18px 0 4px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brick);border-radius:12px;font-size:15px;color:#3b463f}
+.lead b{color:var(--brick)}
+nav.toc{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+nav.toc a{display:block;text-decoration:none;color:var(--pine);background:#efe7d5;border:1px solid var(--line);
+border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:600;line-height:1.45}
+nav.toc a span{display:block;font:600 11px/1.2 ui-monospace,Consolas,monospace;color:var(--brick);letter-spacing:.08em;margin-bottom:2px}
+section.part{margin-top:26px}
+.sechead{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--pine);padding-bottom:6px;margin-bottom:14px}
+.sechead .n{font:800 20px/1 ui-monospace,Consolas,monospace;color:var(--brick)}
+.sechead h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;margin:0;color:var(--pine);font-weight:800}
+.line{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+.av{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-weight:800;font-size:14px;margin-top:2px;user-select:none}
+.line.q .av{background:#f3d9c8;color:#8f3624;border:1.5px solid #d9a48c}
+.line.a .av{background:#cfe3d9;color:#17453a;border:1.5px solid #8fb7a6}
+.bub{flex:1;border-radius:14px;padding:10px 14px;font-size:15.5px;position:relative}
+.line.q .bub{background:#fbf1e6;border:1px solid #e7cdb6}
+.line.a .bub{background:#fbf8ef;border:1px solid var(--line)}
+.who{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:2px}
+.line.q .who{color:#a6402c}
+.line.a .who{color:#1e5b4d}
+.line .bub p{margin:0}
+.bub strong{font-weight:800;color:#0b0f0e}
+.bub strong.key{background:linear-gradient(transparent 60%,#f3d98c 60%)}
+.note{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note h3{margin:0 0 8px;font-size:16px;color:var(--pine);font-family:"Noto Serif SC","Songti SC",serif}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:6px 0;font-size:14.5px}
+.note.trap{border-left:5px solid var(--brick)}
+.note.exam{border-left:5px solid var(--gold)}
+.exam-q{font-weight:700;color:#6f3a12;margin:8px 0 2px}
+.exam-a{color:#4a554e;font-size:14px;margin:0 0 8px}
+footer{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.next{color:var(--pine);font-weight:700}
+@media(max-width:520px){h1{font-size:25px}header.top{padding:24px 16px 20px}.bub{font-size:15px;padding:9px 12px}.av{flex-basis:30px;width:30px;height:30px;font-size:13px}}
+@media print{header.top{background:#14332d !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}}
+</style></head>
+<body>
+<header class="top">
+  <div class="wrap" style="padding:0">
+    <div class="kicker">Multi-Omics · Study Podcast · Episode 14</div>
+    <h1>蛋白质组学</h1>
+    <p class="sub">《多组学导论》期末复习 · 双人一问一答（文稿 · 详细版）</p>
+    <div class="chips"><span class="chip">🎙 <b>第 14 讲</b></span><span class="chip">👨‍🏫 <b>张锴</b> 教授 · 2026-12-24 下午</span><span class="chip">⏱ <b>约 18 分钟</b></span><span class="chip">🧑‍🎓 <b>零基础</b> 对话版</span><span class="chip">❓ 3 道章末必考</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <p class="lead">最后一讲讲 <b>张锴老师的蛋白质组学</b>：从“为什么有了转录组还要测蛋白”、三大挑战，到<b>质谱 bottom-up、DDA 与 DIA、SILAC 和 TMT</b>，再到生信全流程、<b>NMF 六步与肺腺癌案例</b>。张老师点名最可能出题的是 <b>泛素化三连：是什么、哪些酶、怎么鉴定</b>，这块我们一个数字都不漏。</p>
+  <nav class="toc"><a href="#p1"><span>PART 01</span>开场：什么是蛋白质组学，为什么必须测蛋白？</a><a href="#p2"><span>PART 02</span>质谱怎么测：TOF、bottom-up、DDA 与 DIA、三种定量</a><a href="#p3"><span>PART 03</span>蛋白质组生信：从重复性到临床关联</a><a href="#p4"><span>PART 04</span>NMF 六步与肺腺癌案例：老师点名要记</a><a href="#p5"><span>PART 05</span>翻译后修饰：磷酸化和老师点名的泛素化</a></nav>
+  <section class="part" id="p1"><div class="sechead"><span class="n">01</span><h2>开场：什么是蛋白质组学，为什么必须测蛋白？</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，最后一讲是张锴老师的<strong>蛋白质组学</strong>。老师是怎么定义蛋白质组的？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p><strong>proteome</strong> 等于 protein 加 genome，1994 年由 Marc Wikins 提出。蛋白质组是基因组表达的全部蛋白质，包括各种<strong>翻译后修饰</strong>、相互作用、亚细胞定位和动态变化。所以蛋白质组学不只是测“有多少蛋白”，而是研究特定细胞、组织或生物体在特定时间或状态下全部蛋白质的组成、丰度、翻译后修饰、相互作用、定位和动态变化。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>人类不是只有两万个基因吗？蛋白形式为什么更多？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>人类基因组约 20719 个蛋白编码基因，但一个基因可以可变剪接、翻译后修饰、蛋白酶切、形成不同复合物，所以蛋白形式远多于基因数。这也是 mRNA 不能代替蛋白的原因之一。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么有了转录组还要测蛋白？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>基因表达有转录、翻译、翻译后三个调控层次。mRNA 丰度和蛋白丰度相关性差，尤其低丰度蛋白；翻译效率、蛋白降解、翻译后修饰、亚细胞定位和蛋白互作，都不能从 mRNA 推断。蛋白是生命活动的直接执行者，也是标志物和药靶的主要来源。老师原话：“<strong class="key">我们做蛋白质组，最主要就是看蛋白质的动态变化，看看不同疾病状态下有没有差异，能不能作为标志物、治疗靶点。</strong>”</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>蛋白组学难在哪？老师说三大挑战。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>第一，<strong>动态范围</strong>与<strong>灵敏度</strong>。DNA 可以 PCR 扩增，蛋白不能扩增；低丰度蛋白信号就是弱。有的蛋白每个细胞只有几个拷贝，样本量又有限，所以对起始量、去高丰度蛋白、分离和<strong>质谱</strong>灵敏度要求很高。第二，条件的多样性。发育、疾病、用药、时间、微环境不同，蛋白表达、<strong>PTM</strong>、异构体、定位和互作都在变。第三，需要精确序列与异构体信息。同一个基因的不同剪接异构体、同一蛋白的不同修饰组合，bottom-up 酶切成肽段会丢失上下文，top-down 直接测完整蛋白能保留但难电离、通量低。</p></div></div></section><section class="part" id="p2"><div class="sechead"><span class="n">02</span><h2>质谱怎么测：TOF、bottom-up、DDA 与 DIA、三种定量</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>先看<strong>质谱</strong>的原理。<strong>TOF</strong> 的关系要记吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>要。质谱测离子的<strong>质荷比</strong> <strong>m/z</strong> 和丰度。飞行时间质量分析器里，离子在电场中获得动能，飞过固定长度管的时间是 t，理论推导得到 m/z 正比于 t 的平方。轻离子先到、重离子后到，所以测飞行时间就能换算 m/z。千万别把平方漏掉。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>主流路线为什么叫 bottom-up？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>bottom-up 是自下而上：先把蛋白切成肽段，因为肽段更容易溶解、分离、电离和碎裂；然后用液相色谱质谱测肽段的 m/z 和碎片，再<strong>搜库</strong>拼回蛋白。流程背成一条线：提取总蛋白 → 变性、还原、烷基化 → <strong>胰酶</strong>酶解，在<strong>赖氨酸</strong> K 或精氨酸 R 的 C 端切，后面是脯氨酸 P 时不切 → <strong>HPLC</strong> 分离 → <strong>ESI</strong> 电离 → <strong>MS1</strong> 测前体并选前体做 <strong>MS2</strong> → 搜库 → 人工核验。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>MS2 的 <strong>b 离子</strong>和 <strong>y 离子</strong>是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>肽键断裂后，靠近 N 端的碎片叫 b 离子，靠近 C 端的碎片叫 y 离子；相邻碎片峰的质量差对应一个氨基酸残基，像读阶梯一样读出序列。另外还有 PMF 肽质量指纹图谱：用胰酶切出一组肽段，测出这组肽段的精确质量，和数据库里理论酶切质量列表比对，像用指纹确认身份；PMF 适合较纯的单一蛋白，复杂样本更常用 MS2 碎片搜库。top-down 直接测完整蛋白，能保留异构体和组合修饰信息，但难电离、难碎裂、通量低。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>定量和采集各有哪些策略？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p><strong>Label-free</strong> 不标记、分别上机，便宜但对批次和缺失值敏感。<strong>SILAC</strong> 在细胞培养时用重同位素培养基标记蛋白，比如碳 13 标记的赖氨酸，两组按 1 比 1 早期混合后再处理，技术误差最小，但难用于临床组织。<strong>TMT</strong> 或 iTRAQ 是肽段水平的等重标签，有报告基团、平衡基团、反应基团，标记后混合上机，MS2 高质量区的<strong>报告离子</strong>用于定量、肽段碎片用于鉴定，可一次多样本，但有比值压缩。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>DDA</strong> 和 <strong>DIA</strong> 怎么记不反？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>DDA 是数据依赖采集，在 MS1 里挑信号最强的前体离子逐个做 MS2，谱图简单、传统主流，但偏高高丰度、缺失值多。DIA 是数据非依赖采集，把 m/z 分成窗口，对所有前体并行碎裂；老师课件明确列了四个优势：准确性高、重复性好、覆盖度广、适合临床样本；缺点是谱图复杂、计算解卷积难。现在深度学习 library-free 的 DIA 分析正在解决没有谱图库的问题。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>搜库工具记哪些？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>MaxQuant，算法 Andromeda，广泛用于 label-free 和标记定量；Mascot，基于概率打分；Sequest，基于互相关；pFind，中国科学院团队。靶向和定量还有 Skyline，用于 SRM 或 MRM；OpenMS 开源流程；Progenesis QI 做 LFQ 和标记定量。答题写出工具名很加分。</p></div></div></section><section class="part" id="p3"><div class="sechead"><span class="n">03</span><h2>蛋白质组生信：从重复性到临床关联</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>质谱</strong>下机以后，生信第一步看什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>先看数据可不可重复、可不可信。同一条件通常至少 3 个<strong>生物学重复</strong>。重复性看三个指标：<strong>PCA</strong> 主成分分析，看样本在低维空间是否按组分离、有无离群；<strong>PCC</strong> 皮尔逊相关系数，看样本间线性相关，越接近 1 越一致；<strong>RSD</strong> 相对标准偏差，看重复样本间定量波动。然后看蛋白强度分布、缺失比例，做归一化和缺失值处理，课件用 <strong>KNN</strong> 填补缺失值。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>差异蛋白怎么筛？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>两组比较用 Ratio，实验组除以对照组，加上重复样本的 T 检验 P 值。只有 Ratio 超过阈值并且 P 小于 0.05 才判为显著差异蛋白。可视化用火山图看整体差异和显著性，热图看样本和蛋白聚类模式，散点图看两组强度相关。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>拿到差异蛋白以后再做什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>按顺序写：功能分类 → 富集 → 互作网络 → 组织特异 → 通路和临床 → 多组学。功能分类用 <strong>GO</strong> 的 BP 生物学过程、CC 细胞组分、MF 分子功能，课件用 Level 2 层级统计；还有 COG 或 KOG、亚细胞定位、<strong>KEGG</strong> 分类。富集用 Fisher 精确检验，看某功能或通路是否比随机更多，要同时报 P 小于 0.05 和富集倍数，常用 GO、KEGG、Reactome、WikiPathways。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>PPI</strong> 和 <strong>GSEA</strong> 呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>PPI 把差异蛋白输入 <strong>STRING</strong>，设置信度大于 0.7 建网络，导出 <strong>Cytoscape</strong> 可视化，再用 MCODE 做模块分析，密集子网络往往对应复合物或核心调控蛋白。组织特异注释用 Human Protein Atlas 加 UniProt accession，帮助判断标志物或药靶的组织分布和毒性风险。GSEA 和 ssGSEA 不依赖差异蛋白阈值，用全部蛋白按差异程度排序，看基因集是否集中在排序表一端，能捕捉细微但协同的变化；ssGSEA 还给每个样本打分，便于分组比较。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>生存分析</strong>和多组学关联呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>生存分析把蛋白表达或亚型与临床结局关联，需要生存时间和生存状态两个变量，样本建议至少 50 例，常用 Kaplan-Meier 曲线加 log-rank 检验，或多变量 Cox 回归校正分期。蛋白组和转录组关联：两边分别做差异分析，用 Venn 取交集，再按转录上下调乘蛋白上下调分类，分别做 GO、KEGG，解释“转录不变但蛋白变”。蛋白组和代谢组关联：对差异蛋白和差异代谢物做 Spearman 相关，映射到 iPath、KEGG，做 KEGG 富集，在 Cytoscape 用 Metscape 构建蛋白代谢物网络。</p></div></div></section><section class="part" id="p4"><div class="sechead"><span class="n">04</span><h2>NMF 六步与肺腺癌案例：老师点名要记</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>NMF</strong> 是什么？老师专门点名“你们还是记住”。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>NMF 是非负矩阵分解，Non-negative Matrix Factorization。它要求输入矩阵非负，蛋白或<strong>磷酸化</strong>强度都大于等于 0，把蛋白乘样本的大矩阵分解成少数功能模块乘样本得分的叠加，从而在无监督的情况下把样本分成若干亚型。六步要按顺序默写：第一，数据质控和缺失值填补，去掉低质量样本或蛋白，课件用 <strong>KNN</strong> 填补并标准化；第二，特征筛选，用变异系数 CV 等挑高变蛋白或高变修饰位点；第三，无监督 NMF 或共识聚类，可单组学也可多组学联合；第四，看聚类一致性和 <strong>cophenetic</strong> 相关系数选最优 k；第五，提取各亚型特异分子特征并做 <strong>GO</strong>、<strong>KEGG</strong> 功能注释；第六，画带临床特征的热图和各亚型生存曲线，做临床关联，最好在独立队列验证。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>肺腺癌</strong>案例的样本量要记吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>记关键数：研究纳入 103 对肺腺癌肿瘤和癌旁正常组织，中国人群；其中蛋白组 103 对、磷酸化蛋白组 79 对、全外显子组 103 对、转录组 91 例肿瘤加 48 例癌旁。整合蛋白组、磷酸化组、基因组、转录组和临床特征，做分型、信号网络、预后标志物和治疗靶点。课件总结成八个词：宏观全景、聚类分析、挖掘细节、重点聚焦、逻辑清晰、层层深入、各部关联、相互印证。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>分出了几个亚型？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>课件展示三个蛋白质组亚型 S-I、S-II、S-III，老师课堂口头概括为代谢型、免疫型、增殖型，不同亚型在 ECM 和黏附、免疫、细胞周期和代谢等通路上各有特征，并与生存曲线等临床指标相关。还展示了亚型特异的信号网络、候选预后标志物，比如 HSP90AB1、IMPDH2、GAPDH，以及可干预靶点或磷酸化位点，比如 pCTNNB1。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>标志物和药靶怎么选？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>生物标志物流程：质控和特征矩阵整理 → 单变量统计检验粗筛差异蛋白 → 递归特征消除 RFE 等降维方法选最优组合 → ROC 曲线看敏感度、特异度、AUC，并在训练集和测试集分别验证。可药性分析不是“表达高就能成药”，要看蛋白大小、形状、表面拓扑、静电势、是否存在特定结合口袋或结构域；有明确口袋的酶和受体更容易设计小分子。答题时把“标志物”和“药靶”分开写。</p></div></div></section><section class="part" id="p5"><div class="sechead"><span class="n">05</span><h2>翻译后修饰：磷酸化和老师点名的泛素化</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>PTM</strong> 总览要记哪些数字？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>蛋白质<strong>翻译后修饰</strong>已报道超过 500 种，常见的有<strong>磷酸化</strong>、乙酰化、甲基化、<strong>泛素化</strong>、糖基化、GPI 锚定等。PTM 改变蛋白活性、定位、稳定性和相互作用，是蛋白功能复杂度和药靶的重要来源。鉴定靠两条信息：<strong>质谱</strong>碎片离子 b 和 y 决定序列和修饰位点，色谱保留时间也会因修饰改变。<strong>搜库</strong>时把相应质量偏移设为可变修饰。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>磷酸化怎么富集和检测？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>磷酸化由蛋白激酶把 ATP 的磷酸根加到 Ser、Thr、Tyr 上，磷酸酶负责去除，是可逆开关。比例记：pSer 约 90%，pThr 约 10%，pTyr 不到 0.05%，但 pTyr 虽然少，却常是生长因子受体等药物靶点。富集用 TiO2 或 IMAC，把磷酸肽抓出来，搜库设磷酸化正 80 Da 可变修饰。课件例子：DNA 损伤响应里 ATM、ATR 激酶级联调控 G2/M 检查点；EGF 刺激后用 <strong>SILAC</strong> 磷酸化组在 0 到 20 分钟动态看到 ERK、p38 变化。答题主线是：提取时加磷酸酶抑制剂 → <strong>胰酶</strong>酶解 → TiO2 或 Fe-IMAC 富集磷酸肽 → LC-MS/MS 定位位点 → 定量比较。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>重头戏：泛素化三连。老师原话：“<strong class="key">可能就考这一个。</strong>”</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>第一问，是什么。泛素是高度保守的 76 个氨基酸小蛋白；泛素化是泛素在一系列酶催化下对靶蛋白进行特异性共价修饰，泛素 C 端的 Gly76 与底物<strong>赖氨酸</strong> Lys 的 ε-氨基形成异肽键，所以是位点特异的，和磷酸化一样可逆、动态。泛素自身有 8 个连接位点：M1 线性链、K6、K11、K27、K29、K33、K48、K63。链型决定命运：K48 链经典导向蛋白酶体降解；K63 和 M1 主要参与信号转导、DNA 修复、自噬和免疫炎症；K11 参与细胞周期；K27、K29、K33 多为非降解信号或调节复合物组装。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>第二问，酶系。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>E1 泛素激活酶，UBA1 或 UBA6，消耗 ATP，泛素 C 端与 E1 半胱氨酸形成硫酯键，是级联的限速步；E2 泛素结合酶，人类约 40 种，承接泛素并影响链型；E3 泛素连接酶，人类超过 600 种，主要有 RING、HECT、RBR 三类，决定底物特异性，是调控核心；DUB 去泛素化酶，约 100 种，六大类 USP、OTU、UCH、MJD、JAMM、MINDY，负责切下泛素、逆转修饰。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>第三问，怎么鉴定？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>K-ε-GG 位点组学六步：第一，低温裂解细胞，加 DUB 抑制剂保留原位泛素化；第二，蛋白变性后用胰酶酶解，泛素被切掉，但泛素 C 端的两个甘氨酸会留在被修饰的赖氨酸上，形成 K-ε-GG，带来正 114 Da 的质量偏移；第三，用抗 K-ε-GG 特异性抗体富集泛素化肽段；第四，<strong>HPLC</strong>-MS/MS 分析；第五，搜库把赖氨酸上的 GlyGly 设为可变修饰；第六，位点定位概率大于 0.75，做 FDR 和重复性评估，最后做差异泛素化和通路富集。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>最后课堂拓展的乳酸化和 AlphaFold 要记吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>作为补充记一句。肿瘤细胞有氧糖酵解，也就是 Warburg 效应，产生大量乳酸；乳酸可以在赖氨酸上形成乳酰化 Kla，把代谢和蛋白功能、组蛋白表观调控连起来，还会抑制免疫微环境。AlphaFold 2 预测了约 2 亿个蛋白结构，以前实验解析的只有约 20 万个，可用于解释致病突变和药物设计；但预测结构是静态的，缺 PTM、配体和环境信息，仍需实验验证。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>最后一讲用一句话收尾？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>基因组是设计图，转录组是订单，蛋白质组是真正干活的机器和工人；机器会被磷酸化开关，被泛素化贴标签送去降解或改变位置。考试时把泛素化三连、<strong>NMF</strong> 六步、<strong>DDA</strong> 和 <strong>DIA</strong>、三大挑战写清楚，这章就稳了。另外正式考试按学校要求是闭卷纸质，全十四讲都要背熟，不能按课堂口头说法准备。</p></div></div></section>
+  <div class="note">
+    <h3>✅ 本期小抄 · 本章必背</h3>
+    <ul><li>蛋白质组学：研究特定细胞、组织或生物体在特定时间或状态下全部蛋白质的组成、丰度、翻译后修饰、相互作用、亚细胞定位及动态变化；1994 年 Marc Wikins 提出 proteome 等于 protein 加 genome；人类约 20719 个蛋白编码基因。</li><li>三大挑战：动态范围与灵敏度，蛋白不能像 PCR 那样扩增，低拷贝蛋白信号弱；条件的多样性，发育、疾病、用药、时间会改变表达、PTM、定位和互作；需要精确序列与异构体信息。</li><li>质谱测质荷比 m/z；TOF 中 m/z 与飞行时间 t 的平方成正比。Bottom-up 流程：提取蛋白、变性还原烷基化、胰酶切 Lys 或 Arg 的 C 端、HPLC 分离、ESI 电离、MS1 测前体、MS2 碎裂成 b 和 y 离子、数据库搜库。</li><li>DDA 挑最强前体逐个打 MS2，偏向高丰度、缺失值多；DIA 按窗口并行碎裂全部前体，准确性高、重复性好、覆盖广、适合临床样本。Label-free 不标记；SILAC 在细胞培养早期用重同位素标记后 1 比 1 混合；TMT 是肽段水平等重标签，用 MS2 报告离子定量。</li><li>生信流程：至少 3 个生物学重复；PCA、PCC、RSD 看重复性；差异用 Ratio 加重复 T 检验 P 小于 0.05；GO 分 BP、CC、MF；富集用 Fisher 精确检验并报 P 值和富集倍数；PPI 用 STRING 置信度大于 0.7 加 Cytoscape；GSEA 不依赖差异阈值；生存分析要样本至少 50 例。</li><li>NMF 六步：质控加缺失值 KNN 填补 → CV 选高变蛋白或位点 → 无监督 NMF 或共识聚类 → 一致性和 cophenetic 系数选最优 k → 提取亚型特异分子并功能注释 → 热图加各亚型生存曲线临床关联。</li><li>肺腺癌案例：103 对癌与癌旁；蛋白组 103 对、磷酸化组 79 对、WES 103 对、RNA-seq 91 例肿瘤加 48 例癌旁；分 S-I、S-II、S-III 三个蛋白质组亚型，课堂概括为代谢型、免疫型、增殖型。</li><li>泛素化：泛素是高度保守的 76 个氨基酸小蛋白，C 端 Gly76 与底物 Lys 的 ε-氨基形成异肽键，可逆共价修饰；8 个连接位点 M1、K6、K11、K27、K29、K33、K48、K63；K48 导向蛋白酶体降解，K63 和 M1 参与信号、修复、免疫，K11 参与细胞周期。</li><li>泛素化酶系：E1 泛素激活酶 UBA1 或 UBA6 消耗 ATP 形成硫酯键，是限速步；E2 约 40 种，影响链型；E3 超过 600 种，RING、HECT、RBR 三类，决定底物特异性；DUB 约 100 种，去除泛素。</li><li>K-ε-GG 位点组学：低温裂解加 DUB 抑制剂 → 变性后胰酶酶解 → 抗 K-ε-GG 抗体富集残留两个 Gly、质量偏移正 114 Da 的肽段 → LC-MS/MS → 搜库设 GlyGly 可变修饰 → 位点定位概率大于 0.75 → FDR、重复性和通路富集。</li></ul>
+  </div>
+  <div class="note trap">
+    <h3>⚠️ 易错点 · 别在这里丢分</h3>
+    <ul><li><b>把 TOF 的关系写成 m/z 正比于 t</b>——是正比于 t 的平方。</li><li><b>把 PMF 说成测碎片序列</b>——PMF 是肽质量指纹，MS2 的 b 和 y 离子才用来读序列。</li><li><b>把 DDA 和 DIA 写反</b>——DDA 挑最强前体逐个打，DIA 窗口全采。</li><li><b>把 SILAC 和 TMT 混在一起</b>——SILAC 是细胞培养早期蛋白水平标记混合，TMT 是肽段水平等重标签、MS2 报告离子定量。</li><li><b>把泛素化只说成降解</b>——K63、M1 是非降解信号；K-ε-GG 是胰酶切后留下的两个甘氨酸，不是完整泛素。</li><li><b>把差异蛋白直接当药靶</b>——可药性还要看结合口袋、形状、表面拓扑、静电势和正常组织毒性。</li></ul>
+  </div>
+  <div class="note exam">
+    <h3>✍️ ✍️ 三道上考场前要能默写的题</h3>
+    <p class="exam-q">1. 什么是泛素化？它由哪三种酶催化、各起什么作用？泛素链不同连接方式有什么不同结局？</p><p class="exam-a">答题骨架：泛素是 76 个氨基酸的小蛋白，C 端 Gly76 与底物赖氨酸 ε-氨基形成异肽键，是可逆共价修饰。E1 消耗 ATP 激活泛素，UBA1 或 UBA6，限速；E2 约 40 种，承接泛素并影响链型；E3 超过 600 种，RING、HECT、RBR，决定底物特异性；DUB 去泛素化。K48 链导向蛋白酶体降解，K63 和 M1 参与信号转导、DNA 修复、免疫，K11 参与细胞周期，K27、K29、K33 多为非降解信号。</p><p class="exam-q">2. 如何用质谱在全蛋白质组范围内鉴定泛素化位点？关键试剂和质控指标是什么？</p><p class="exam-a">答题骨架：低温裂解加 DUB 抑制剂保留原位泛素化 → 蛋白变性后胰酶酶解 → 抗 K-ε-GG 抗体富集泛素化肽段，残留两个 Gly 带来正 114 Da 偏移 → HPLC-MS/MS → 搜库把赖氨酸 GlyGly 设为可变修饰 → 位点定位概率大于 0.75，做 FDR 和重复性评估 → 差异泛素化与通路富集。关键试剂是 DUB 抑制剂和抗 K-ε-GG 抗体。</p><p class="exam-q">3. 用蛋白质组数据做肿瘤分子分型，NMF 的六步流程是什么？</p><p class="exam-a">答题骨架：质控并用 KNN 填补缺失值 → 用 CV 等选高变蛋白或修饰位点 → 无监督 NMF 聚类，可单组学也可多组学 → 看聚类一致性和 cophenetic 系数选最优 k → 提取各亚型特异分子并做功能注释 → 画带临床特征的热图和亚型生存曲线，做临床关联，并在独立队列验证。</p>
+  </div>
+  <footer>
+    <span>多组学导论 · 对话播客文稿｜依据《多组学导论-期末复习手册》第 14 讲整理</span>
+    <span class="next">全十四讲讲完了。考前把每讲的必背和易错点再过一遍，沉着答题 →</span>
+  </footer>
+</div>
+</body></html>

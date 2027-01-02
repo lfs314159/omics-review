@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>转录因子介导的染色质与转录调控｜多组学导论·对话播客文稿</title>
+<style>
+:root{--paper:#f4eedf;--card:#fbf8ef;--ink:#1f2a26;--muted:#6b7a72;--pine:#173b34;--pine2:#23574c;
+--brick:#a6402c;--gold:#b7791f;--line:#ded3bd;--teal:#0f6b5c;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 56px}
+header.top{background:linear-gradient(160deg,#14332d 0%,#1d4a40 60%,#275a4d 100%);color:#f3ecda;
+padding:30px 22px 26px;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(20,51,45,.18)}
+.kicker{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.16em;color:#e7b98a;text-transform:uppercase}
+h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:30px;line-height:1.3;margin:10px 0 6px;font-weight:800;letter-spacing:.02em}
+.sub{color:#cfe0d8;font-size:14.5px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);
+border:1px solid rgba(255,255,255,.22);color:#f3ecda;border-radius:999px;padding:4px 12px;font-size:12.5px}
+.chip b{color:#ffd9a8;font-weight:700}
+.lead{margin:18px 0 4px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brick);border-radius:12px;font-size:15px;color:#3b463f}
+.lead b{color:var(--brick)}
+nav.toc{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+nav.toc a{display:block;text-decoration:none;color:var(--pine);background:#efe7d5;border:1px solid var(--line);
+border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:600;line-height:1.45}
+nav.toc a span{display:block;font:600 11px/1.2 ui-monospace,Consolas,monospace;color:var(--brick);letter-spacing:.08em;margin-bottom:2px}
+section.part{margin-top:26px}
+.sechead{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--pine);padding-bottom:6px;margin-bottom:14px}
+.sechead .n{font:800 20px/1 ui-monospace,Consolas,monospace;color:var(--brick)}
+.sechead h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;margin:0;color:var(--pine);font-weight:800}
+.line{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+.av{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-weight:800;font-size:14px;margin-top:2px;user-select:none}
+.line.q .av{background:#f3d9c8;color:#8f3624;border:1.5px solid #d9a48c}
+.line.a .av{background:#cfe3d9;color:#17453a;border:1.5px solid #8fb7a6}
+.bub{flex:1;border-radius:14px;padding:10px 14px;font-size:15.5px;position:relative}
+.line.q .bub{background:#fbf1e6;border:1px solid #e7cdb6}
+.line.a .bub{background:#fbf8ef;border:1px solid var(--line)}
+.who{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:2px}
+.line.q .who{color:#a6402c}
+.line.a .who{color:#1e5b4d}
+.line .bub p{margin:0}
+.bub strong{font-weight:800;color:#0b0f0e}
+.bub strong.key{background:linear-gradient(transparent 60%,#f3d98c 60%)}
+.note{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note h3{margin:0 0 8px;font-size:16px;color:var(--pine);font-family:"Noto Serif SC","Songti SC",serif}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:6px 0;font-size:14.5px}
+.note.trap{border-left:5px solid var(--brick)}
+.note.exam{border-left:5px solid var(--gold)}
+.exam-q{font-weight:700;color:#6f3a12;margin:8px 0 2px}
+.exam-a{color:#4a554e;font-size:14px;margin:0 0 8px}
+footer{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.next{color:var(--pine);font-weight:700}
+@media(max-width:520px){h1{font-size:25px}header.top{padding:24px 16px 20px}.bub{font-size:15px;padding:9px 12px}.av{flex-basis:30px;width:30px;height:30px;font-size:13px}}
+@media print{header.top{background:#14332d !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}}
+</style></head>
+<body>
+<header class="top">
+  <div class="wrap" style="padding:0">
+    <div class="kicker">Multi-Omics · Study Podcast · Episode 11</div>
+    <h1>转录因子介导的染色质与转录调控</h1>
+    <p class="sub">《多组学导论》期末复习 · 双人一问一答（文稿 · 详细版）</p>
+    <div class="chips"><span class="chip">🎙 <b>第 11 讲</b></span><span class="chip">👩‍🏫 <b>黄丹丹</b> 教授 · 2026-12-03</span><span class="chip">⏱ <b>约 21 分钟</b></span><span class="chip">🧑‍🎓 <b>零基础</b> 对话版</span><span class="chip">❓ 3 道章末必考</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <p class="lead">这一期讲 <b>转录因子</b>：黄丹丹老师用“在书里找特定句子的人”比喻转录因子识别 <b>Motif</b>，并把考试重点划得特别清楚——<b>Motif 的识别、三种作用方式、MEME 和 HOMER</b>。最后把六种组蛋白修饰图和超级增强子拉回来，串成“谁把哪个基因打开、表达多少”的总图。</p>
+  <nav class="toc"><a href="#p1"><span>PART 01</span>开场：转录因子是什么，Motif 又是什么？</a><a href="#p2"><span>PART 02</span>数据库和工具：JASPAR、CIS-BP、MEME、HOMER、FIMO</a><a href="#p3"><span>PART 03</span>三种作用方式：协同、竞争、招募辅因子</a><a href="#p4"><span>PART 04</span>增强子、超级增强子，把组蛋白修饰和转录因子串起来</a><a href="#p5"><span>PART 05</span>课堂收尾：老师划的复习范围</a></nav>
+  <section class="part" id="p1"><div class="sechead"><span class="n">01</span><h2>开场：转录因子是什么，Motif 又是什么？</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，第十一讲黄丹丹老师讲<strong>转录因子</strong>。她说最重要的是哪几块？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>她反复说了三遍：第一，<strong>Motif</strong> 的识别；第二，转录因子的三种作用方式；第三，<strong>MEME</strong>、<strong>HOMER</strong> 这些工具。最后再把上节课六种组蛋白修饰的图拉回来做总结。所以这章复习不要撒太开，就围绕这三块。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>转录因子是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>转录因子是一类含 <strong>DNA 结合结构域</strong>的蛋白，能识别特定 DNA 序列并调控转录。常见结构域家族有<strong>锌指</strong>，其中 C2H2 锌指数量最多，还有 <strong>bHLH</strong>、<strong>bZIP</strong>、<strong>homeodomain</strong> 等。有的转录因子倾向结合 DNA 大沟，有的结合小沟。老师用了一个比喻：如果 DNA 是一本书，转录因子就是认识某个特定句子的人，它会去书里找这类句子并绑定。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那 Motif 就是那个句子？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，Motif 叫基序，是转录因子偏好结合的一段 DNA 序列模式，通常 6 到 12 bp。老师原话：“<strong class="key">Motif 叫基序，基序就是转录因子偏好结合的一段 DNA 序列模式。</strong>”注意两个关键词：偏好、模式。它不是要求每个位置百分之百固定的序列，而是每个位置 A、T、C、G 出现的概率不同；不同位点可以有简并，不同伙伴、不同细胞状态也可能改变转录因子的偏好。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那 Motif 怎么从数据里得到？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>把 ChIP-seq 或 CUT&amp;Tag 富集的 peak 区域序列拿出来，做多序列比对或统计，数每个位置 A、T、C、G 的频率，得到位置频率矩阵 <strong>PFM</strong>；再结合背景频率或信息量转成位置权重矩阵 <strong>PWM</strong>，最后可视化成 <strong>Sequence Logo</strong>。字母越高，表示这个位置越保守、信息量越大。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，转录因子识别 DNA，靠的是蛋白哪一部分？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>靠 DNA 结合结构域。常见家族有锌指，尤其是 C2H2 锌指，是数量最多的一类；bHLH 是碱性螺旋环螺旋转录因子，bZIP 是碱性亮氨酸拉链，homeodomain 是同源异型结构域。这些结构域通过氨基酸侧链和 DNA 碱基形成氢键，或者识别 DNA 大沟、小沟的形状和宽度。不同家族识别的序列不完全一样，但同一家族往往很相似，这也解释了为什么单凭 <strong>motif</strong> 很难确定具体是哪一个转录因子。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师说 DNA 是一本书、转录因子是找句子的人，这个比喻怎么展开？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>基因组是一本很厚的书，转录因子不认识整本书，它只认识某一类短句，也就是 motif。它翻到这句话附近，判断这里该不该打开哪个基因。但书页可能被合上，也就是染色质关闭；也可能有别的读者一起坐在旁边，也就是<strong>协同结合</strong>；还可能它本身不干活，只负责叫工人来，也就是招募<strong>辅因子</strong>。这样想，motif、染色质可及性和辅因子三条线就串起来了。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>Motif 为什么不是一段固定不变的序列？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为库里收录的 motif 是从很多真实结合位点统计出来的，每个位置 A、T、C、G 出现的概率不同。有的位置很保守，几乎总是同一个碱基；有的位置可以换，属于简并位点。不同转录因子伙伴、不同细胞状态、不同染色质环境，都会让偏好发生变化。所以 motif 是概率偏好，不是像引物那样必须一字不差的固定序列。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>PFM、PWM、Sequence Logo 三者是什么关系？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>先数峰序列里每个位置的碱基频率，得到位置频率矩阵 PFM；再结合背景碱基频率或信息量，转成位置权重矩阵 PWM，PWM 可以给任意序列打分；最后把每个位置信息量画成字母堆叠，就是 Sequence Logo，字母越高表示越保守。你答题时写“PFM 数频率，PWM 打分，logo 可视化”，再把三者顺序写对，就很有条理。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>Motif 一般从什么数据里找？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>从 ChIP-seq、CUT&amp;Tag 或 ATAC footprint 得到的峰区域序列里找。把峰序列和背景序列比较，看哪些短序列在峰里显著富集，再建 PFM。所以 motif 分析是“先有结合区域，再总结规律”；如果你只有一个基因的启动子，单凭序列猜 motif，证据就很弱。</p></div></div></section><section class="part" id="p2"><div class="sechead"><span class="n">02</span><h2>数据库和工具：JASPAR、CIS-BP、MEME、HOMER、FIMO</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那找已知 <strong>motif</strong> 或用什么数据库？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>两个要记：<strong>JASPAR</strong> 最常用，重点收录人和小鼠；<strong>CIS-BP</strong> 覆盖物种多，做果蝇、大鼠、植物这些可以用它。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>工具呢？<strong>MEME</strong> 和 <strong>HOMER</strong> 各自干什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>MEME 或 <strong>MEME-ChIP</strong> 是面向 ChIP 峰序列的组合流程，既可以从已知库做富集，也可以 <strong>de novo</strong> 从头发现，再把发现的 motif 和数据库比对。HOMER 有两种常见入口：<strong>findMotifsGenome.pl</strong> 输入基因组坐标或序列，<strong>findMotifs.pl</strong> 输入 fasta 序列；它也可以做已知和 de novo。<strong>FIMO</strong> 用已知 <strong>PWM</strong> 扫描序列，定位 motif 的具体位置。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师说 motif 富集最容易假阳性，为什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为要选对背景。如果某个区域 GC 含量本来就高，某些 GC 富集的 motif 自然会“命中”，这不是<strong>转录因子</strong>特异性。正确做法是用 GC 匹配的背景序列或打乱序列做对照，看的是相对背景的富集倍数，不是“有命中”就算。还要看 E-value 或 P 值并做多重检验校正。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>还有一个坑：motif 命中就能确定是哪个转录因子吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不能。同一家族的 motif 很相似，不能只凭 motif 命中就断定具体是哪个转录因子。还要结合细胞或组织表达谱、ChIP 或 CUT&amp;Tag 看是否真的占据、以及敲低或 CRISPRi 扰动验证。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>JASPAR 和 CIS-BP 两个数据库，考试怎么选？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>JASPAR 最常用，重点收录人和小鼠的转录因子 motif，做人类或小鼠课题优先用它；CIS-BP 覆盖的物种更多，做果蝇、大鼠、植物或者其他模式生物时更合适。数据库里的 motif 也是由实验数据或质谱数据汇总出来的，不是绝对真理，所以用的时候要注版本和阈值。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>MEME 和 HOMER 是不是重复的？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>功能有重叠，但入口和擅长不同。MEME 或 MEME-ChIP 面向峰序列，常把几个工具串起来：先做已知 motif 富集，再做 de novo 从头发现，再把新 motif 拿去和数据库比对。HOMER 更常用命令行，findMotifsGenome.pl 可以直接输入基因组坐标和参考基因组，findMotifs.pl 输入 fasta 序列；它也能做 known 和 de novo。考试写清“输入是什么、做 known 还是 de novo”比背参数更重要。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>FIMO 又是干嘛的？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>FIMO 用已知的 PWM 去扫描一段序列，告诉你哪个位置可能被这个转录因子结合、打分多少、显著性多少。它不负责发现新 motif，而是拿已知 motif 做定位。比如你在差异开放峰里富集到某个 motif，可以用 FIMO 把峰里所有该 motif 的具体坐标找出来，再结合 footprint 或 ATAC 信号看是否在开放区中央。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么 motif 富集一定要选背景？能不能直接看哪个 motif 命中最多？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不行。基因组不同区域 GC 含量、重复序列和长度差别很大，某些 GC 高的 motif 在任何 GC 高的序列里都容易命中，看起来排第一，其实是背景偏差。正确做法是选 GC 匹配的背景序列、打乱序列或 shuffle 的峰序列做对照，看富集倍数、E-value 或校正后的 P 值。还要注意峰长度和重复区，重复序列里的 motif 往往不可信。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>De novo 发现的 motif 和数据库比对不上怎么办？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>可能有几种情况：这是一个新 motif、数据库还没收录；也可能是峰里混了重复序列或测序噪声；还可能是多个转录因子复合体共同结合形成的复合 motif。处理方法是先看它是否有生物学重复、是否和开放峰或表达变化一致，再用 FIMO 扫描、看 motif 是否落在峰中央，最后通过突变 motif 的报告基因实验验证。计算发现只是候选，不能直接当结论。</p></div></div></section><section class="part" id="p3"><div class="sechead"><span class="n">03</span><h2>三种作用方式：协同、竞争、招募辅因子</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>接下来是老师点名的第二个重点：三种作用方式。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>第一种，<strong>协同结合</strong>，英文 cooperative binding。多个<strong>转录因子</strong>同时结合、互相帮助；有的转录因子必须有伙伴存在才更好地识别 DNA，可以是同源或异源二聚体、复合体，或者在 DNA 上出现相邻 <strong>motif</strong>。相邻 motif 共现只是提示协同，不能直接证明。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>第二种是与<strong>核小体竞争</strong>？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。染色质闭合时普通转录因子结合不上，但<strong>先锋因子</strong>，比如 <strong>FoxA</strong>、<strong>GATA</strong>，可以先结合闭合染色质，然后招募 ATP 依赖的染色质重塑复合物，把核小体移开，让其他转录因子进来。所以先锋因子是“先开门的人”。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>第三种是招募<strong>辅因子</strong>？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。转录因子本身常常没有酶活性，它把辅因子招来执行功能。比如招募共激活因子 <strong>p300</strong>、<strong>CBP</strong>，写 <strong>H3K27ac</strong>，打开增强子、激活转录；也可以招募共抑制因子，比如 <strong>HDAC</strong>、<strong>KDM</strong>，关闭转录。所以方向由辅因子决定。老师原话：“<strong class="key">共激活或者抑制都是通过这些辅因子起的作用，不是它本身起的作用。</strong>”</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>答题时怎么写才完整？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>可以写成一条逻辑：转录因子识别 motif 后，通过协同结合提高特异性和稳定性，通过与核小体竞争或先锋因子作用改变染色质可及性，通过招募辅因子执行激活或抑制。三种方式不是三个孤立名词，而是一条完整的调控逻辑。每种后面加一句例子：协同、FoxA 或 GATA、p300/CBP 或 HDAC。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>三种作用方式，能不能各举一个具体场景？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>协同结合：比如两个转录因子形成异源二聚体，单独谁都不太稳，合在一起识别相邻的复合 motif，结合稳定性和特异性都提高；同源二聚体也一样。先锋因子：FoxA 和 GATA 可以在染色质还比较闭合的时候先结合上去，然后招募染色质重塑复合物，把核小体挪开，让别的转录因子进来，所以它们被称为“先锋”。招募辅因子：转录因子结合后，把 p300 或 CBP 招来写 H3K27ac，增强子打开；或者把 HDAC、KDM 招来擦除乙酰化、去掉激活甲基化，起抑制。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>协同结合里，怎么判断两个转录因子是真的协同，而不是碰巧 motif 相邻？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>看三点：第一，两个 motif 在峰里是否显著共现且间距有偏好；第二，是不是形成二聚体或复合物，比如免疫共沉淀能证明物理互作；第三，单独突变一个 motif 或敲低一个因子，另一个因子的结合是否下降、靶基因是否受影响。只有 motif 相邻只能算线索，不能直接证明协同。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>先锋因子和普通转录因子，差别到底在哪？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>普通转录因子通常需要染色质已经开放，才能稳定结合到 DNA 上；先锋因子能在核小体还覆盖或者染色质比较闭合的区域先结合，然后改变局部染色质状态，给后面的因子铺路。FoxA 和 GATA 是课件点名的例子。它们也有 <strong>DNA 结合结构域</strong>，能识别 motif，但功能上多了一个“先破门”的角色，所以常和染色质重塑复合物一起工作。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>招募辅因子这里，为什么强调不是转录因子自己催化？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为绝大多数转录因子没有酶活性，它只负责识别位置和招募。写 H3K27ac 的是 p300 或 CBP，去乙酰化的是 HDAC，去甲基化的是 KDM。你把“转录因子招来 p300，p300 写 H3K27ac，H3K27ac 招募 reader 并打开染色质”这条链写清楚，就不会把功劳全算在转录因子头上。这也解释了为什么同一个转录因子在不同细胞里可能激活或抑制：看它招来的辅因子是谁。</p></div></div></section><section class="part" id="p4"><div class="sechead"><span class="n">04</span><h2>增强子、超级增强子，把组蛋白修饰和转录因子串起来</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那<strong>转录因子</strong>结合的地方就是增强子或启动子？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。增强子的标志是 <strong>H3K4me1</strong> 加 <strong>H3K27ac</strong>、<strong>p300</strong>/<strong>CBP</strong> 结合、ATAC 开放、转录出 eRNA。活性增强子是 H3K4me1 高加 H3K27ac 高；待命或 primed 增强子是 H3K4me1 高但 H3K27ac 低。启动子则是：活性启动子 H3K4me3 加 H3K27ac；二价或待命启动子 H3K4me3 加 H3K27me3。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>超级增强子</strong>又是什么？名字听起来像一种序列。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>它不是一种新的 DNA 序列，而是一簇增强子或调控元件的组合。多个增强子成簇，富集大量 <strong>Mediator</strong>、<strong>BRD4</strong> 和谱系特异转录因子，H3K27ac 和 H3K4me1 信号很强，<strong>ROSE</strong> 等算法常以信号超过背景约 4 倍作为阈值。它控制<strong>细胞身份</strong>基因，比如干细胞里的 Oct4、Sox2；肿瘤里常被劫持去驱动致癌基因过度表达。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>所以整章的总图是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>DNA 上先看六种组蛋白修饰，判断这里是增强子、启动子、基因体还是抑制区；再看谁能结合——转录因子通过 <strong>motif</strong> 找到位置，通过三种方式影响染色质和转录。两者合起来决定“哪个基因被打开、表达多少”。这也解释了为什么考试总把组蛋白修饰图和转录因子三种方式放在一起问。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>如果题目问“转录因子如何调控基因表达”，答题顺序是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>先写转录因子通过 <strong>DNA 结合结构域</strong>识别 6 到 12 bp 的 motif，是偏好模式，用 <strong>PFM</strong>、<strong>PWM</strong>、logo 表示，数据库和工具是 <strong>JASPAR</strong>、<strong>CIS-BP</strong>、<strong>MEME</strong>、<strong>HOMER</strong>、<strong>FIMO</strong>；再写三种作用方式；最后写结果：改变染色质开放性、组蛋白修饰和转录机器招募，从而激活或抑制靶基因。再加一句“motif 富集只是候选，需要 ChIP 或扰动验证”。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>增强子和超级增强子，怎么用组蛋白修饰和转录因子一起判断？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>先看位置和染色质状态：ATAC 有开放峰，H3K4me1 高，说明这是增强子区；再看 H3K27ac，如果也高，就是活性增强子；如果只有 H3K4me1 高、H3K27ac 低，就是待命或 primed 增强子。还可以看 p300/CBP 结合、eRNA 转录，以及转录因子 motif 富集。多证据合在一起，才能比较有把握地说这是活跃增强子。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>超级增强子为什么能控制细胞身份？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为超级增强子往往是一大簇增强子，富集了高密度的 Mediator、BRD4、p300 和谱系特异转录因子，H3K27ac 和 H3K4me1 信号非常强。它们常常控制决定细胞身份的基因，比如干细胞里的 Oct4、Sox2，或者某个谱系的特异基因。一个基因要维持高水平、细胞类型特异的表达，就需要多个增强子协同工作，所以超级增强子像“总控台”，而不是单个开关。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>ROSE 的阈值为什么是四倍背景？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>ROSE 是把增强子信号按强度排序，寻找信号陡然上升的拐点，常把高于背景数倍的区域定义为超级增强子；课件提到约四倍背景作为阈值。你要记住的是“它不是一条固定的 DNA 序列，而是根据信号强度定义的一簇调控元件”，阈值只是算法参数，不同算法和样本会有差异，不是绝对标准。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>肿瘤里超级增强子被“劫持”是什么意思？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>癌细胞会利用超级增强子去驱动致癌基因的过度表达，比如把原本属于某个细胞身份的强增强子簇，用来维持肿瘤细胞的增殖或存活。因为超级增强子对 BRD4、Mediator 这些<strong>辅因子</strong>依赖很强，所以 BET 抑制剂或 CDK7 抑制剂在部分肿瘤里有治疗思路。这也说明转录调控异常不只靠 DNA 突变，还可以通过增强子重编程实现。</p></div></div></section><section class="part" id="p5"><div class="sechead"><span class="n">05</span><h2>课堂收尾：老师划的复习范围</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>最后老师怎么收尾？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>下课前十来分钟她划了范围：第一，常见组蛋白修饰的种类，甲基化、乙酰化、磷酸化、泛素化要知道；第二，六种关键修饰在增强子、启动子、基因体、抑制区的分布图要能画；第三，Writer 和 Eraser 不考六种修饰之外的，最多考 <strong>H3K27ac</strong>、<strong>H3K4me1</strong>、H3K4me3 这些常见修饰；第四，<strong>转录因子</strong>的 <strong>motif</strong>、三种作用方式和 <strong>MEME</strong>、<strong>HOMER</strong>。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师说考试不要问她，复习她给的文档就行了？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，这句话不是“只背文档”，而是告诉我们范围很明确：围绕她的重点图、重点概念和工具名，不要迷失在冷门转录因子家族和几十个 writer、eraser 名单里。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那 motif 到功能验证的完整证据链怎么补一句？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>motif 富集只说明这组峰里某段序列偏多；接着结合表达谱和 <strong>JASPAR</strong>、<strong>CIS-BP</strong> 找候选转录因子；用 <strong>FIMO</strong> 定位 motif、ATAC footprint 或 ChIP、CUT&amp;Tag 看是否占据；最后用敲低、CRISPRi 或报告基因，野生型和 motif 突变做对比，验证靶基因表达。记住：相关不等于因果，计算推断只能提出候选。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>这一章用三句话总结？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>第一，<strong>Motif</strong> 是 6 到 12 bp 的偏好模式，不是固定序列，用 <strong>PFM</strong>、<strong>PWM</strong>、logo 表示。第二，三种作用方式是<strong>协同结合</strong>、与<strong>核小体竞争</strong>、招募<strong>辅因子</strong>。第三，工具记 MEME、HOMER、FIMO，富集必须选背景，命中不等于确定转录因子。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>从 motif 到功能验证，完整的证据链怎么排？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>第一步，从 ChIP-seq、CUT&amp;Tag 或 ATAC 峰里做 motif 富集，得到候选转录因子；第二步，用 JASPAR、CIS-BP 比对，FIMO 定位 motif，结合表达谱看这个转录因子在样本里是否表达；第三步，用 ATAC footprint、ChIP 或 CUT&amp;Tag 看它是否真的占据这些位点；第四步，做敲低、CRISPRi 或敲除，看靶基因表达和细胞表型是否改变；第五步，用报告基因比较野生型 motif 和突变型 motif，证明这个序列本身是必要的。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么说 motif 命中只是相关，不是因果？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为 motif 只是一段序列偏好，基因组里可能有很多地方都有类似序列，但不是每个位置都有转录因子结合；同一个家族的不同成员也识别相似 motif，你无法只凭序列知道是哪一个蛋白。而且转录因子结合不一定改变转录，可能只是“路过”。所以必须做占据实验和扰动实验，把“可能结合”变成“确实结合并且有功能”。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师划的复习范围，怎么转化成答题模板？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>可以准备三个模板。第一，解释 motif：定义、长度六到十二 bp、概率偏好不是固定序列、PFM 到 PWM 到 logo、JASPAR 或 CIS-BP 数据库。第二，解释三种作用方式：协同结合提高稳定性；<strong>先锋因子</strong>与核小体竞争、招募重塑复合物；招募辅因子 <strong>p300</strong>/<strong>CBP</strong> 或 <strong>HDAC</strong>/<strong>KDM</strong> 执行激活或抑制。第三，解释工具：MEME 或 <strong>MEME-ChIP</strong> 做已知和 <strong>de novo</strong>，HOMER 输入坐标或序列，FIMO 用 PWM 扫描定位。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>如果题目把组蛋白修饰和转录因子放在一起问，怎么答才不散？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>用一条主线：转录因子通过 <strong>DNA 结合结构域</strong>识别 motif，结合到启动子或增强子；它可能先与核小体竞争，改变染色质可及性，也可能招募 p300/CBP 或 HDAC/KDM 改变组蛋白修饰；组蛋白修饰反过来又招募 reader 或重塑复合物，改变染色质状态；最后 RNA 聚合酶被招募或释放，决定基因表达。你把“TF、motif、染色质、组蛋白修饰、转录输出”五步串起来，题目问哪一块都能接上。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>最后用三句话收尾这一章？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>第一，motif 是六到十二 bp 的概率偏好，用 PFM、PWM 和 logo 表示，数据库记 JASPAR 和 CIS-BP。第二，三种作用方式是协同结合、与核小体竞争、招募辅因子，例子记 <strong>FoxA</strong> 或 <strong>GATA</strong> 和 p300/CBP。第三，工具记 MEME、HOMER、FIMO，motif 富集要选对背景，命中只是候选，最后要靠 ChIP、CUT&amp;Tag 和扰动实验验证。</p></div></div></section>
+  <div class="note">
+    <h3>✅ 本期小抄 · 本章必背</h3>
+    <ul><li>转录因子含 DNA 结合结构域，能识别特定序列并调控转录；常见结构域家族有锌指、bHLH、bZIP、homeodomain。</li><li>Motif 是转录因子偏好结合的 DNA 序列模式，通常 6 到 12 bp；它是概率偏好，不是固定不变的序列，不同位点可以简并。</li><li>PFM 位置频率矩阵 → 加入背景或信息量转成 PWM 位置权重矩阵 → Sequence Logo 可视化；字母越高表示该位置越保守。</li><li>数据库：JASPAR 最常用，主要人和小鼠；CIS-BP 物种更广。工具：MEME 或 MEME-ChIP 做已知库富集和 de novo 发现；HOMER 的 findMotifsGenome.pl 输入基因组坐标、findMotifs.pl 输入 fasta；FIMO 用 PWM 扫描定位。</li><li>三种作用方式：协同结合；与核小体竞争，先锋因子如 FoxA、GATA 先结合闭合染色质并招募重塑复合物；招募辅因子，如 p300/CBP 写 H3K27ac 激活，或 HDAC、KDM 抑制。</li><li>超级增强子是多个增强子成簇、富集 Mediator、BRD4 和谱系特异转录因子的调控区域，H3K27ac 和 H3K4me1 信号很强，ROSE 阈值约 4 倍背景，控制细胞身份基因，不是一种新的 DNA 序列。</li></ul>
+  </div>
+  <div class="note trap">
+    <h3>⚠️ 易错点 · 别在这里丢分</h3>
+    <ul><li><b>把 Motif 说成固定不变的序列</b>——它是概率偏好，存在简并，不同伙伴和细胞状态会改变偏好。</li><li><b>做 motif 富集不看背景</b>——GC 高或重复区容易假阳性，要跟 GC 匹配或打乱序列比较富集倍数。</li><li><b>凭 motif 命中就断定某个转录因子</b>——同一家族 motif 很相似，要结合表达、ChIP 或 CUT&Tag 和扰动验证。</li><li><b>把招募辅因子说成转录因子自己催化乙酰化</b>——p300/CBP 才是乙酰转移酶，转录因子只是把它招来。</li><li><b>把超级增强子当成一种新的 DNA 序列</b>——它是一簇增强子或调控元件的组合。</li><li><b>把增强子只按离 TSS 近来判断</b>——增强子可以远距离、方向不严格，需要 H3K4me1、H3K27ac、ATAC 开放、eRNA 等多证据。</li></ul>
+  </div>
+  <div class="note exam">
+    <h3>✍️ ✍️ 三道上考场前要能默写的题</h3>
+    <p class="exam-q">1. 转录因子有哪三种作用方式？请各写一句机制和一个例子。</p><p class="exam-a">答题骨架：第一，协同结合：多个转录因子互相帮助，同源或异源二聚体、复合体或相邻 motif 共现提高稳定性和特异性。第二，与核小体竞争：先锋因子如 FoxA、GATA 先结合闭合染色质，招募 ATP 依赖的染色质重塑复合物移开核小体。第三，招募辅因子：转录因子本身常无酶活性，招募 p300/CBP 写 H3K27ac 激活，或招募 HDAC、KDM 抑制。</p><p class="exam-q">2. 什么是 motif？为什么说它不是一段固定不变的序列？它通常多长、通过 DNA 的什么结构识别？</p><p class="exam-a">答题骨架：Motif 是转录因子偏好结合的 DNA 序列模式，通常 6 到 12 bp；每个位置 A、T、C、G 出现概率不同，所以是偏好和概率模式，不是固定序列，不同位点可以简并。转录因子通过 DNA 结合结构域识别 DNA 大沟或小沟中的碱基和形状特征。</p><p class="exam-q">3. Motif 分析有哪三类方法？MEME、HOMER、FIMO 各是做什么的？</p><p class="exam-a">答题骨架：三类是已知 motif 富集、de novo 从头发现、用 PWM 扫描定位。MEME 或 MEME-ChIP 面向峰序列，既能从已知库做富集，也能 de novo 发现；HOMER 的 findMotifsGenome.pl 输入基因组坐标或序列，可 known 或 de novo；FIMO 用已知 PWM 扫描序列，定位 motif 的具体位置。</p>
+  </div>
+  <footer>
+    <span>多组学导论 · 对话播客文稿｜依据《多组学导论-期末复习手册》第 11 讲整理</span>
+    <span class="next">下一讲预告：单细胞转录组测序原理与标准分析流程 →</span>
+  </footer>
+</div>
+</body></html>

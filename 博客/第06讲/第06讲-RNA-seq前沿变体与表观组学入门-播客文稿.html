@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RNA-seq 前沿变体与表观组学入门｜多组学导论·对话播客文稿</title>
+<style>
+:root{--paper:#f4eedf;--card:#fbf8ef;--ink:#1f2a26;--muted:#6b7a72;--pine:#173b34;--pine2:#23574c;
+--brick:#a6402c;--gold:#b7791f;--line:#ded3bd;--teal:#0f6b5c;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 56px}
+header.top{background:linear-gradient(160deg,#14332d 0%,#1d4a40 60%,#275a4d 100%);color:#f3ecda;
+padding:30px 22px 26px;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(20,51,45,.18)}
+.kicker{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.16em;color:#e7b98a;text-transform:uppercase}
+h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:30px;line-height:1.3;margin:10px 0 6px;font-weight:800;letter-spacing:.02em}
+.sub{color:#cfe0d8;font-size:14.5px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);
+border:1px solid rgba(255,255,255,.22);color:#f3ecda;border-radius:999px;padding:4px 12px;font-size:12.5px}
+.chip b{color:#ffd9a8;font-weight:700}
+.lead{margin:18px 0 4px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brick);border-radius:12px;font-size:15px;color:#3b463f}
+.lead b{color:var(--brick)}
+nav.toc{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+nav.toc a{display:block;text-decoration:none;color:var(--pine);background:#efe7d5;border:1px solid var(--line);
+border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:600;line-height:1.45}
+nav.toc a span{display:block;font:600 11px/1.2 ui-monospace,Consolas,monospace;color:var(--brick);letter-spacing:.08em;margin-bottom:2px}
+section.part{margin-top:26px}
+.sechead{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--pine);padding-bottom:6px;margin-bottom:14px}
+.sechead .n{font:800 20px/1 ui-monospace,Consolas,monospace;color:var(--brick)}
+.sechead h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;margin:0;color:var(--pine);font-weight:800}
+.line{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+.av{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-weight:800;font-size:14px;margin-top:2px;user-select:none}
+.line.q .av{background:#f3d9c8;color:#8f3624;border:1.5px solid #d9a48c}
+.line.a .av{background:#cfe3d9;color:#17453a;border:1.5px solid #8fb7a6}
+.bub{flex:1;border-radius:14px;padding:10px 14px;font-size:15.5px;position:relative}
+.line.q .bub{background:#fbf1e6;border:1px solid #e7cdb6}
+.line.a .bub{background:#fbf8ef;border:1px solid var(--line)}
+.who{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:2px}
+.line.q .who{color:#a6402c}
+.line.a .who{color:#1e5b4d}
+.line .bub p{margin:0}
+.bub strong{font-weight:800;color:#0b0f0e}
+.bub strong.key{background:linear-gradient(transparent 60%,#f3d98c 60%)}
+.note{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note h3{margin:0 0 8px;font-size:16px;color:var(--pine);font-family:"Noto Serif SC","Songti SC",serif}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:6px 0;font-size:14.5px}
+.note.trap{border-left:5px solid var(--brick)}
+.note.exam{border-left:5px solid var(--gold)}
+.exam-q{font-weight:700;color:#6f3a12;margin:8px 0 2px}
+.exam-a{color:#4a554e;font-size:14px;margin:0 0 8px}
+footer{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.next{color:var(--pine);font-weight:700}
+@media(max-width:520px){h1{font-size:25px}header.top{padding:24px 16px 20px}.bub{font-size:15px;padding:9px 12px}.av{flex-basis:30px;width:30px;height:30px;font-size:13px}}
+@media print{header.top{background:#14332d !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}}
+</style></head>
+<body>
+<header class="top">
+  <div class="wrap" style="padding:0">
+    <div class="kicker">Multi-Omics · Study Podcast · Episode 06</div>
+    <h1>RNA-seq 前沿变体与表观组学入门</h1>
+    <p class="sub">《多组学导论》期末复习 · 双人一问一答（文稿 · 详细版）</p>
+    <div class="chips"><span class="chip">🎙 <b>第 06 讲</b></span><span class="chip">👨‍🏫 <b>高欣</b> 教授 · 2026-10-29</span><span class="chip">⏱ <b>约 20 分钟</b></span><span class="chip">🧑‍🎓 <b>零基础</b> 对话版</span><span class="chip">❓ 3 道章末必考</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <p class="lead">这一期讲 <b>高欣老师 10 月 29 日</b> 的课：前半段补齐常规 RNA-seq 的盲区——<b>新生 RNA、RNA 结合蛋白、翻译、RNA 修饰</b>；后半段进入表观组学，回答<b>染色质可及性</b>是什么，以及 DNase-seq、MNase-seq、ATAC-seq 怎么选。高老师反复提醒：前沿技术不用背试剂步骤，但必须知道它<b>测的是什么层面、能解决什么问题</b>。</p>
+  <nav class="toc"><a href="#p1"><span>PART 01</span>开场：常规 RNA-seq 到底漏掉了什么？</a><a href="#p2"><span>PART 02</span>动态转录组：PRO-seq、GRO-seq 与 TT-seq</a><a href="#p3"><span>PART 03</span>RNA-蛋白互作、翻译与 RNA 修饰</a><a href="#p4"><span>PART 04</span>其他 RNA-seq 变体：一张表按“测什么”记</a><a href="#p5"><span>PART 05</span>转入表观组学：染色质可及性是什么？</a></nav>
+  <section class="part" id="p1"><div class="sechead"><span class="n">01</span><h2>开场：常规 RNA-seq 到底漏掉了什么？</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，第六讲还是高欣老师吗？前面几讲都在讲常规 RNA-seq，这一讲为什么突然叫“前沿变体”？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，这是高欣老师 10 月 29 日的课，官方还是四道题、大约四十分。前半段讲 RNA-seq 的各种变体，后半段开始进表观组学。老师一开头就强调“问题意识”：不是先背技术名，而是先提出生物学问题，再想清楚我要测哪一层，才决定用哪种技术。今天所有内容都围绕这一句话展开。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那常规 RNA-seq 到底有什么盲区？我们平时不是觉得它已经很全面了吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>常规 RNA-seq 测的是成熟、稳定的 RNA，把不同时间、不同状态的分子混在一起取平均，所以它给的是“稳态结果”。但细胞里的转录是动态的：RNA 聚合酶在基因上启动、暂停、延伸、终止；RNA 一边合成，一边加工、出核、翻译、降解。稳态结果看不到“正在发生什么”。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师是怎么把这个问题提出来的？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>她问了一连串问题：RNA 聚合酶是在基因的 5 撇端匀速跑到 3 撇端吗？在起始端会不会停一下？在末尾会不会停一下？在中间都是匀速的吗？你想想，如果聚合酶在启动子附近暂停，常规 RNA-seq 里成熟 RNA 已经一大批了，这点暂停信号就被淹没了。所以必须测<strong>新生 RNA</strong>。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>RNA 的一生可以怎么拆？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>按层面拆：第一层，正在转录的新生 RNA；第二层，成熟<strong>稳态 RNA</strong>；第三层，正在翻译的核糖体；第四层，RNA 修饰和降解。再加上 RNA 和蛋白的结合。你可以把它想成一条流水线：常规 RNA-seq 拍的是仓库里的成品，前沿变体拍的是流水线上正在加工的、贴了标签的、正在装箱的各个环节。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师对前沿技术的要求是什么？要背试剂盒步骤吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不用。老师原话：“<strong class="key">我没有要求大家记住特别细致的细节，但至少应该知道组学测了什么、能解决什么问题。</strong>”考试答题按四格来：测哪个层面、一句话原理、解决什么问题、局限是什么。这样即使遇到没背过的技术，也能按逻辑推。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，能不能用一个生活类比，把“稳态”和“动态”讲得更透一点？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>把细胞想成一个水池：RNA 聚合酶转录是进水龙头，RNA 降解是出水口，常规 RNA-seq 测的是池子里的水位。水位是稳态，等于合成和降解相互抵消后的结果。如果进水突然开大、出水也同时开大，水位可能没变，但你只看水位就发现不了调控；<strong>PRO-seq</strong> 和 <strong>TT-seq</strong> 是直接看水龙头开多大、水流多快，所以能更早抓到变化。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那常规 RNA-seq 建库到底测了什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>常规流程是提取总 RNA，去除核糖体 RNA 或按 polyA 尾富集 mRNA，再片段化、反转录成 cDNA、加接头测序。也就是说它主要测的是已经加工成熟、带 polyA 尾的稳态 RNA。细胞里大量核糖体 RNA 和新生前体 RNA 会被去掉或占比很低，所以合成和降解混在一起，不能分开。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>所以遇到一个前沿 RNA 技术，答题先写什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>先写四格：第一，测哪个层面，是新生转录、成熟 RNA、翻译、RNA 修饰，还是 RNA 与蛋白结合；第二，一句话原理，抓住生物素、<strong>4sU</strong>、RNase 保护、抗体富集这些关键词；第三，解决什么生物学问题；第四，局限在哪里，比如分辨率、起始细胞量、是否需要活细胞。四格写完，基本分就稳了。</p></div></div></section><section class="part" id="p2"><div class="sechead"><span class="n">02</span><h2>动态转录组：PRO-seq、GRO-seq 与 TT-seq</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那先看第一层：正在转录的<strong>新生 RNA</strong>，用什么技术？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>三个名字：<strong>PRO-seq</strong>、<strong>GRO-seq</strong>、<strong>TT-seq</strong>。先记 PRO-seq，全称 Precision Run-On sequencing。它的原理是：把细胞核分离出来，让里面的 RNA 聚合酶继续往前跑一小段，同时掺入带生物素的核苷酸；新合成的 RNA 就被生物素标记了；再用链霉亲和素把带标记的新生 RNA 富集下来测序。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>它为什么能定位到<strong>单碱基</strong>？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为它测的是聚合酶“刚走过的那一小段”的 3 撇端。把带标记的 reads 比对回去，信号峰就对应聚合酶当前所在的位置，精度可以到单碱基。这样你能看到聚合酶在启动子附近暂停、在基因体延伸，还能看到增强子产生的 <strong>eRNA</strong>。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>GRO-seq 又是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>GRO-seq 是 Global Run-On sequencing，思路类似，也是测全局新生 RNA，用 BrdU 标记。它比常规 RNA-seq 更早看到瞬时转录变化，但分辨率不如 PRO-seq。你就记：它看的是“全基因组正在转录的基因和增强子”。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>TT-seq 呢？名字里那个 T 是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>TT-seq 用 <strong>4sU</strong>，也就是 4-硫尿苷，做短时间脉冲标记。新合成的 RNA 会带上 4sU，在不同时间点取样、富集、测序。它最大的特点是“时间梯度”：因为标记时间很短，你可以看新 RNA 随时间累积多少，从而计算<strong>合成速率</strong>；再看它衰减多快，计算<strong>降解速率</strong>。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>所以 PRO-seq 和 TT-seq 的区别在哪？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>这是必考的易错点。PRO-seq 回答“聚合酶在哪里、停在哪里”；TT-seq 回答“合成多快、降解多快”。GRO-seq 回答“全局哪些地方在转录”。三个都叫新生 RNA 测序，但问题不一样。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么常规 RNA-seq 看不到这些？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>常规 RNA-seq 测的是<strong>稳态 RNA</strong>，合成和降解的净结果。比如一个基因转录暂停了，但原来的成熟 RNA 还在、降解也慢，你测总 RNA 可能几乎不变。只有测新生 RNA，才能抓到这种瞬时调控。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>PRO-seq 的实验能不能讲得再具体一点？我总记不住它为什么能定到单碱基。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>按顺序想：先分离细胞核，让染色质上的 RNA 聚合酶留在原位；然后加含有生物素标记的核苷酸，让原本暂停或正在延伸的聚合酶只往前再走一小段；新合成 RNA 的 3 撇端就带上了生物素。接着用链霉亲和素珠子把带标签的新生 RNA 抓下来，再测序。把 reads 的 3 撇端比对回基因组，这个端点就是聚合酶当时所在的位置，所以能到单碱基。链霉亲和素抓生物素，就像磁铁吸铁珠，抓完洗一洗，背景少很多。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那 GRO-seq 和 PRO-seq 的关系怎么理解？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>GRO-seq 是更早的全局核连转录测序，用 BrdU 标记新生 RNA，能看全基因组哪些基因和增强子在转录。PRO-seq 是在这个思路上的改进，富集更精确、定位能到单碱基。所以答题可以写：GRO-seq 看全局新生转录，PRO-seq 把聚合酶位置精确到单碱基；两者都属于 run-on，都是让聚合酶在体外再跑一小段。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>TT-seq 的时间梯度又是怎么算出合成和降解速率的？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>用 4sU 短时间标记新合成的 RNA，然后在零到几十分钟不同时间点取样。标记时间内新 RNA 的信号随时间的上升速度，反映合成速率；停止标记或换掉标记后，信号随时间下降的速度，反映降解速率。本质上就是看“新来的有多少、走掉的有多快”。它不直接告诉聚合酶停在哪个碱基，它强在动力学。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>这些技术能解决什么真实问题？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>比如启动子近端暂停：很多基因在启动子下游不远处就停着聚合酶，常规 RNA-seq 只能看到下游成熟 RNA；PRO-seq 能直接看到聚合酶堆在暂停位点，刺激后向基因体延伸。又比如增强子会产生 eRNA，半衰期很短，常规 RNA-seq 很难看清，新生 RNA 测序就能抓到。局限也要知道：需要分离完整细胞核、操作难度高、起始材料较多，4sU 还有一定细胞毒性。</p></div></div></section><section class="part" id="p3"><div class="sechead"><span class="n">03</span><h2>RNA-蛋白互作、翻译与 RNA 修饰</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>第二层，RNA 和蛋白的结合，用什么测？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p><strong>RIP-seq</strong> 和 <strong>CLIP-seq</strong>。RNA 不是裸露的，它和很多 <strong>RNA 结合蛋白</strong>，简称 RBP，结合在一起，决定剪接、出核、稳定性和翻译。RIP-seq 用抗体把目标 RBP 拉下来，再把和它结合的 RNA 一起测序。操作相对简单，但分辨率有限。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>CLIP-seq 强在哪？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>CLIP-seq 家族先用紫外线交联，把蛋白和 RNA 共价锁住，再酶切、富集、测序。因为交联把结合位点固定住了，经过严格洗涤也能保留，分辨率比 RIP 高。常见的有 HITS-CLIP、PAR-CLIP、eCLIP，考概念的话记“<strong>紫外交联</strong>加酶切，定位结合位点更精确”就够了。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那翻译这一层呢？<strong>Ribo-seq</strong> 测的是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>Ribo-seq 叫核糖体印记测序。原理很形象：用 RNase 把没有被核糖体保护住的 RNA 全部消化掉，剩下的就是核糖体包裹的那约 30 个核苷酸的片段，再拿去测序。它直接告诉你哪些 RNA 正在被翻译，以及核糖体在 RNA 上的占位和滑动。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那它能不能代表蛋白丰度？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不能，这是高频易错点。Ribo-seq 测的是翻译位置和<strong>翻译效率</strong>，蛋白丰度还受蛋白降解速度影响。老师专门补了一句：mRNA 转录出来不等于一定翻译，还要看翻译效率、降解速度，这正是转录组不等于蛋白质组的原因。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>RNA 修饰呢？老师重点讲的是 <strong>m6A</strong> 吧？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。老师原话：“<strong class="key">RNA 也有很多种类型的修饰，最常见、研究最深入的就是 m6A 修饰。</strong>”m6A 就是 RNA 上的 N6-甲基腺苷，主要发生在 mRNA 上，调控 RNA 的稳定性、翻译和剪接。检测用 <strong>MeRIP-seq</strong>，也叫 <strong>m6A-seq</strong>：用抗体富集含 m6A 的片段，再测序定位修饰区域。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>这个能定位到哪个碱基吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>标准 m6A-seq 是<strong>片段级</strong>，通常几百个碱基的峰，不是<strong>单碱基</strong>。要单碱基定位得用 miCLIP 这类交联方法。答题时写“抗体富集、片段级定位”就不会错。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>RIP 或 CLIP 和 Ribo-seq 会不会混？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>记住一句话：RIP 或 CLIP 测“某个 RNA 结合蛋白和哪些 RNA 在一起”；Ribo-seq 测“核糖体正在翻译哪些 RNA”。一个看 RNA-蛋白互作，一个看翻译，不是一回事。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>RIP-seq 和 CLIP-seq 的差别，能不能再用“找谁和 RNA 牵手”来讲？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>可以。RIP-seq 像用抗体把某个 RNA 结合蛋白连它周围的 RNA 一起捞下来，操作简单，但可能把间接关联的 RNA 也带下来，而且片段长、分辨率低。CLIP-seq 是先用紫外线把蛋白和直接接触的 RNA 共价焊住，再酶切掉没被保护的 RNA，最后把蛋白-RNA 复合物跑胶、回收、测序。紫外交联只锁直接接触，所以它更接近真实结合位点，分辨率也更高。HITS-CLIP、PAR-CLIP、eCLIP 都是这个家族的改进版本。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>Ribo-seq 的 RNase 消化为什么能留下<strong>核糖体保护片段</strong>？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>核糖体像一个罩子，正卡在 RNA 上翻译，大约覆盖三十个核苷酸；裸露在外的 RNA 会被 RNase 切碎，而罩子里面的那段被保护下来。把这些片段测出来、比对回去，就看到核糖体当时站在哪。它测的是翻译正在发生的位置和密度，不是蛋白的最终数量，因为蛋白还受降解和翻译后修饰影响。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>m6A-seq 的原理和分辨率要写到什么程度？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>m6A 是 mRNA 上 N6 位腺苷的甲基化，是动态可逆的修饰，会影响 RNA 稳定性、剪接、出核和翻译。检测时用识别 m6A 的抗体把带修饰的 RNA 片段富集下来，再做测序。它看到的是包含修饰位点的一段区域，通常是一百到两百个碱基的峰，所以叫片段级分辨率；要精确到单个碱基，需要 miCLIP 这类紫外交联方法。答题一定要主动写“不是单碱基”，这是老师反复强调的坑。</p></div></div></section><section class="part" id="p4"><div class="sechead"><span class="n">04</span><h2>其他 RNA-seq 变体：一张表按“测什么”记</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>除了这些，还有一大堆 RNA-seq 变体，怎么记不混？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>别按名字记，按“测什么”分类。看表达量：常规 RNA-seq 或 3 撇端 RNA-seq。看转录起始位点：5 撇 CAGE。看 polyA 尾长度：专门的尾部测序。看完整异构体、融合基因、可变多聚腺苷酸化：PacBio Iso-Seq 或 ONT 长读长。看 RNA 修饰：<strong>m6A-seq</strong>。看翻译：<strong>Ribo-seq</strong>。看 RNA-蛋白：RIP 或 CLIP。看动态转录：PRO、TT、GRO。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师课上还讲了临床应用？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>讲了两个方向，不用背全部数字。一个是液体活检早筛：取健康人和多类癌症患者外周血的血小板做转录组，用机器学习分类，准确率可以超过百分之九十，说明血小板转录组有早筛潜力。另一个是分子分型指导治疗：三阴性乳腺癌用转录组结合外显子或拷贝数分成几个亚型，帮助判断预后和免疫治疗。答题用“技术加解决的问题”一句话带过就行。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>RNA 结构、RNA 修饰、polyA 尾这些，其实都是 RNA-seq 变体？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。老师对应课件第 12 页提醒过：重点讲了 RNA 修饰，也提到 polyA 尾测序、RNA 结构，其实这些通过 RNA-seq 的变体都可以测到。核心还是那句话：技术是为了回答问题存在的。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>如果考试给你一个没背过的技术名，怎么办？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>按四格拆：它测哪一层，是新生转录、成熟 RNA、翻译还是修饰；它的原理关键词是什么，比如生物素标记、<strong>4sU</strong>、RNase 保护、抗体富集；它解决什么问题；局限是什么，比如分辨率、细胞量、动态范围。这样写，比空着强太多。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>除了前面这些，老师还提了 5 撇 CAGE、polyA 尾和 RNA 结构，这些怎么归类？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>还是按“测什么”归。CAGE 专门抓带帽子结构的 RNA 的 5 撇端，用来定位转录起始位点；polyA 尾测序看尾巴长短，因为尾巴长度影响 RNA 稳定性和翻译；RNA 结构探测看 RNA 怎么折叠，结构会影响蛋白结合和翻译；长读长 Iso-Seq 或纳米孔测序不用把 RNA 打断，能看完整异构体、融合基因和选择性多聚腺苷酸化。名字很多，但都落在 RNA 生命周期的一个环节上。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>临床应用老师举的两个例子，答题要展开到什么程度？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>写清“技术加用途”就行，不用背数字。第一，液体活检：从外周血血小板里提取 RNA 做转录组，用机器学习区分健康人和癌症患者，优点是取样方便、创伤小；第二，分子分型：对三阴性乳腺癌做转录组，并结合基因组或拷贝数信息，把患者分成不同亚型，为预后判断和免疫治疗选择提供依据。这里的关键是说明转录组能补充分型，而不是“一个基因就能确诊”。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>如果考试忘了某个变体的名字，有没有万能补救写法？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>可以按中心法则从左到右推：转录起点用什么、<strong>新生 RNA</strong> 用什么、成熟 RNA 用什么、翻译用什么、修饰用什么、RNA 与蛋白结合用什么。比如转录起点对应 CAGE，新生 RNA 对应 PRO、GRO、TT，翻译对应 Ribo，修饰对应 m6A-seq，结合对应 RIP 和 CLIP。先把逻辑坐标搭好，名字就不容易串。</p></div></div></section><section class="part" id="p5"><div class="sechead"><span class="n">05</span><h2>转入表观组学：染色质可及性是什么？</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>下半场怎么从 RNA 转到 DNA 了？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师把话题拉回 DNA 的包装。DNA 不是裸奔的，它缠在组蛋白八聚体上形成<strong>核小体</strong>，再折叠成染色质。松散的常染色质容易被转录因子和 RNA 聚合酶结合，转录活跃；高度压缩的异染色质转录沉默。老师原话：“<strong class="key">转录过程是要打开双链的，所以它就不能特别紧凑，一定要松散，有些地方甚至没有核小体在上面，它才能打开双螺旋。这就是<strong>染色质可及性</strong>。</strong>”</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>所以染色质可及性就是“开放不开放”？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>更准确说：基因组上那些没有被核小体紧密包裹、能被调控蛋白接触的开放区域。它决定了基因有没有机会被转录。检测方法有三类经典的，一定要对比记。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>哪三类？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>第一，<strong>DNase-seq</strong>：用 DNase I 切裸露的 DNA，早期一直是<strong>金标准</strong>，信号最准，但实验复杂、费力、细胞量要求高。第二，<strong>MNase-seq</strong>：用微球菌核酸酶切核小体之间的连接 DNA，专门看核小体占位和位置。第三，<strong>ATAC-seq</strong>：用改造的 <strong>Tn5</strong> 转座酶切开放 DNA，同时加上测序接头，细胞量少、快速、灵敏、成本低，是当前主流。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>FAIRE-seq 呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>FAIRE-seq 用甲醛交联后苯酚抽提，取非交联的开放 DNA，分辨率低、背景高，现在用得少，了解即可。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>ATAC 为什么能取代 DNase？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>三句话：原理上都是测开放染色质；ATAC 用改造 Tn5 在切口同时加接头，切和加接头一步完成，省去常规建库；细胞量少、时间短、成本低、背景低，还能做单细胞。DNase 信号仍准，常作为历史金标准对照。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>这一讲只是入个门？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。ATAC 为什么能切开放区、9 bp 偏移怎么校正、片段长度分布怎么读、peak 怎么 call，是下一讲第 7 章的主体。这一讲你只要把“测什么”和几种方法的区别记牢。最后用老师的话收尾：组学测了什么、能解决什么问题，这是最低要求，也是考试最常问的。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>染色质的包装层次能不能先讲清楚，我总把“开放”和“裸露”混在一起。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>先记最核心的一层：DNA 缠在组蛋白八聚体外面，大约一百四十七个碱基绕一圈多，形成核小体，核小体之间有一小段连接 DNA，像一串珠子。珠子排得紧，转录因子和聚合酶进不去，就是关闭；珠子松开、连接区露出来，就是开放。开放不等于完全没有蛋白，转录因子和转录机器本来就结合在那里，所以 ATAC 的开放峰里还会有足迹。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>DNase-seq、MNase-seq、ATAC-seq 三者的切法，能不能用一句话分开？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>DNase-seq 用 DNase I 切裸露 DNA，测开放区；MNase-seq 用微球菌核酸酶切核小体之间的连接 DNA，剩下的核小体保护片段用来定位核小体；ATAC-seq 用改造的 Tn5 切开放区并在两端直接加接头。前两个是“切”，ATAC 是“切完顺手贴标签”，所以步骤少、所需细胞少。FAIRE-seq 靠甲醛交联后用苯酚抽提开放 DNA，背景高，现在只要求了解。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>ATAC 这么好，有没有局限？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>有。第一，线粒体 DNA 没有核小体，Tn5 很容易切，所以线粒体 reads 比例高，比对后必须去 chrM；第二，Tn5 序列偏好，不同序列可能被切的效率不一样；第三，实验需要完整细胞核，样本降解或细胞太少会影响信号；第四，开放只是“可及”，不代表一定转录活跃，增强子是否活跃还要结合组蛋白修饰和功能实验。这样答才完整。</p></div></div></section>
+  <div class="note">
+    <h3>✅ 本期小抄 · 本章必背</h3>
+    <ul><li>常规 RNA-seq 测的是稳态成熟 RNA，是合成与降解平衡后的结果，看不到聚合酶正在哪里暂停或延伸。</li><li>PRO-seq 用生物素标记新生 RNA，定位 RNA 聚合酶 II 的单碱基位置；GRO-seq 做全局新生转录；TT-seq 用 4sU 短脉冲加时间梯度，计算合成速率与降解速率。</li><li>Ribo-seq 用 RNase 消化裸露 RNA，测约 30 nt 的核糖体保护片段，反映翻译位置与翻译效率，不等于蛋白丰度。</li><li>RIP-seq 拉下目标 RNA 结合蛋白再测结合的 RNA；CLIP-seq 用紫外交联把蛋白-RNA 锁住，分辨率更高。</li><li>m6A 是 mRNA 上研究最深入的甲基化修饰；MeRIP-seq 或 m6A-seq 用抗体富集含修饰片段，是片段级分辨率，不是单碱基。</li><li>染色质可及性指未被核小体紧密包裹、可被转录因子和转录机器结合的开放区域；DNase-seq 是早期金标准，MNase-seq 测核小体占位，ATAC-seq 用 Tn5 切割并加接头，当前最主流。</li></ul>
+  </div>
+  <div class="note trap">
+    <h3>⚠️ 易错点 · 别在这里丢分</h3>
+    <ul><li><b>把常规 RNA-seq 当成实时转录活性</b>——它测的是稳态 RNA，差异里既有合成变化也有降解变化。</li><li><b>混淆 PRO-seq 和 TT-seq</b>——PRO-seq 看聚合酶在哪里、停在哪里；TT-seq 用时间梯度算合成和降解速率。</li><li><b>把 Ribo-seq 当成测蛋白丰度</b>——它测核糖体占位和翻译位置，蛋白丰度还受降解影响。</li><li><b>把 m6A-seq 说成单碱基分辨率</b>——抗体富集是片段级，单碱基定位需要 miCLIP 等另一类方法。</li><li><b>把 DNase-seq、MNase-seq、ATAC-seq 混为一类</b>——DNase 切开放区，MNase 切核小体之间测占位，ATAC 用 Tn5 切开放区并一步加接头。</li></ul>
+  </div>
+  <div class="note exam">
+    <h3>✍️ ✍️ 三道上考场前要能默写的题</h3>
+    <p class="exam-q">1. 常规 RNA-seq 有哪些盲区？请从稳态与动态、RNA-蛋白互作、翻译、RNA 修饰四个角度说明，并各举一种对应的测序方法。</p><p class="exam-a">答题骨架：常规 RNA-seq 测稳态成熟 RNA；动态转录用 PRO-seq、GRO-seq、TT-seq 测新生 RNA；RNA-蛋白互作用 RIP-seq、CLIP-seq；翻译用 Ribo-seq；RNA 修饰用 m6A-seq 或 MeRIP-seq。答题时按“测什么层面、一句话原理、解决什么问题”展开。</p><p class="exam-q">2. PRO-seq、GRO-seq 与 TT-seq 都属于新生 RNA 测序，它们各自测什么、能回答什么生物学问题？为什么常规 RNA-seq 看不到这些信息？</p><p class="exam-a">答题骨架：PRO-seq 用生物素标记新生 RNA，把正在转录的聚合酶定位到单碱基，看暂停、延伸和增强子 eRNA；GRO-seq 看全局新生转录；TT-seq 用 4sU 脉冲加时间梯度，算合成速率和降解速率。常规 RNA-seq 测的是稳态成熟 RNA，瞬时变化会被平均掉。</p><p class="exam-q">3. Ribo-seq、RIP-seq 或 CLIP-seq 与 m6A-seq 分别测什么？结合中心法则说明为什么 mRNA 丰度高不一定蛋白丰度高。</p><p class="exam-a">答题骨架：Ribo-seq 测核糖体正在翻译的位置；RIP 或 CLIP 测某个 RNA 结合蛋白和哪些 RNA 在一起；m6A-seq 测含 m6A 修饰的 RNA 片段。mRNA 只代表转录层，还要经过翻译效率、翻译后修饰和蛋白降解，所以 mRNA 高不等于蛋白高。</p>
+  </div>
+  <footer>
+    <span>多组学导论 · 对话播客文稿｜依据《多组学导论-期末复习手册》第 06 讲整理</span>
+    <span class="next">下一讲预告：ATAC-seq 原理与信号——Tn5 怎么切、9 bp 偏移怎么校正 →</span>
+  </footer>
+</div>
+</body></html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATAC 下游与多组学整合｜多组学导论·对话播客文稿</title>
+<style>
+:root{--paper:#f4eedf;--card:#fbf8ef;--ink:#1f2a26;--muted:#6b7a72;--pine:#173b34;--pine2:#23574c;
+--brick:#a6402c;--gold:#b7791f;--line:#ded3bd;--teal:#0f6b5c;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 56px}
+header.top{background:linear-gradient(160deg,#14332d 0%,#1d4a40 60%,#275a4d 100%);color:#f3ecda;
+padding:30px 22px 26px;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(20,51,45,.18)}
+.kicker{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.16em;color:#e7b98a;text-transform:uppercase}
+h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:30px;line-height:1.3;margin:10px 0 6px;font-weight:800;letter-spacing:.02em}
+.sub{color:#cfe0d8;font-size:14.5px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);
+border:1px solid rgba(255,255,255,.22);color:#f3ecda;border-radius:999px;padding:4px 12px;font-size:12.5px}
+.chip b{color:#ffd9a8;font-weight:700}
+.lead{margin:18px 0 4px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brick);border-radius:12px;font-size:15px;color:#3b463f}
+.lead b{color:var(--brick)}
+nav.toc{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+nav.toc a{display:block;text-decoration:none;color:var(--pine);background:#efe7d5;border:1px solid var(--line);
+border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:600;line-height:1.45}
+nav.toc a span{display:block;font:600 11px/1.2 ui-monospace,Consolas,monospace;color:var(--brick);letter-spacing:.08em;margin-bottom:2px}
+section.part{margin-top:26px}
+.sechead{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--pine);padding-bottom:6px;margin-bottom:14px}
+.sechead .n{font:800 20px/1 ui-monospace,Consolas,monospace;color:var(--brick)}
+.sechead h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;margin:0;color:var(--pine);font-weight:800}
+.line{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+.av{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-weight:800;font-size:14px;margin-top:2px;user-select:none}
+.line.q .av{background:#f3d9c8;color:#8f3624;border:1.5px solid #d9a48c}
+.line.a .av{background:#cfe3d9;color:#17453a;border:1.5px solid #8fb7a6}
+.bub{flex:1;border-radius:14px;padding:10px 14px;font-size:15.5px;position:relative}
+.line.q .bub{background:#fbf1e6;border:1px solid #e7cdb6}
+.line.a .bub{background:#fbf8ef;border:1px solid var(--line)}
+.who{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:2px}
+.line.q .who{color:#a6402c}
+.line.a .who{color:#1e5b4d}
+.line .bub p{margin:0}
+.bub strong{font-weight:800;color:#0b0f0e}
+.bub strong.key{background:linear-gradient(transparent 60%,#f3d98c 60%)}
+.note{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note h3{margin:0 0 8px;font-size:16px;color:var(--pine);font-family:"Noto Serif SC","Songti SC",serif}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:6px 0;font-size:14.5px}
+.note.trap{border-left:5px solid var(--brick)}
+.note.exam{border-left:5px solid var(--gold)}
+.exam-q{font-weight:700;color:#6f3a12;margin:8px 0 2px}
+.exam-a{color:#4a554e;font-size:14px;margin:0 0 8px}
+footer{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.next{color:var(--pine);font-weight:700}
+@media(max-width:520px){h1{font-size:25px}header.top{padding:24px 16px 20px}.bub{font-size:15px;padding:9px 12px}.av{flex-basis:30px;width:30px;height:30px;font-size:13px}}
+@media print{header.top{background:#14332d !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}}
+</style></head>
+<body>
+<header class="top">
+  <div class="wrap" style="padding:0">
+    <div class="kicker">Multi-Omics · Study Podcast · Episode 08</div>
+    <h1>ATAC 下游与多组学整合</h1>
+    <p class="sub">《多组学导论》期末复习 · 双人一问一答（文稿 · 详细版）</p>
+    <div class="chips"><span class="chip">🎙 <b>第 08 讲</b></span><span class="chip">👨‍🏫 <b>高欣</b> 教授 · 2026-11-12</span><span class="chip">⏱ <b>约 19 分钟</b></span><span class="chip">🧑‍🎓 <b>零基础</b> 对话版</span><span class="chip">❓ 3 道章末必考</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <p class="lead">这一期讲 <b>ATAC 的下游和单细胞 ATAC</b>：一个开放 peak 到底调控哪个基因？为什么老师反复敲<b>只有 24.3% 的峰调控最近基因</b>；怎么用相关性、Hi-C、eQTL 和 CRISPR 把候选变成证据；以及单细胞 ATAC 为什么不能一个细胞一个 peak，必须合并成 pseudo-bulk。</p>
+  <nav class="toc"><a href="#p1"><span>PART 01</span>开场：拿到一堆 peak，第一问是“它调控谁”？</a><a href="#p2"><span>PART 02</span>泛癌 ATAC 的大数据：24.3% 这个数字怎么用？</a><a href="#p3"><span>PART 03</span>单细胞 ATAC：为什么不能一个细胞一个 peak？</a><a href="#p4"><span>PART 04</span>增强子调控建模：距离、数量与金标准</a><a href="#p5"><span>PART 05</span>把多组学整合写成一条答题主线</a></nav>
+  <section class="part" id="p1"><div class="sechead"><span class="n">01</span><h2>开场：拿到一堆 peak，第一问是“它调控谁”？</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，第八讲是接着 ATAC 往下讲吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，高欣老师 11 月 12 日的课。她先把上节课收了个口：ATAC 数据能读出开放区域、核小体占位、转录因子足迹、启动子和<strong>增强子</strong>活性；分析流程是质控、比对、过滤、shift、peak calling、差异、注释、motif。今天就接着问一个最实际的问题：拿到这么多开放 peak，它到底调控哪个基因？</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>最直觉的做法不就是注释给最近的基因吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师在这泼了一盆冷水。她说先注释给<strong>最近基因</strong>只是最粗的起点，因为增强子可以远距离、甚至跨过好几个基因，通过染色质环去调控靶基因。所以“离得最近”不等于“管的就是你”。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那怎么办？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>先从数据上找候选：在基因上下游限定一个窗口，把每个样本里 peak 的开放强度和这个基因的表达量做<strong>相关性</strong>。窗口不能开得太大，太大计算量爆炸、假阳性也多。只有多组学样本或多个细胞，而且 peak 和基因确实同向变化，才值得进一步验证。老师原话：“<strong class="key">其实就是简单的相关性，二者到底相不相关，但这个要求你可能得做多个样本，你一个样本是做不了这个事情的。</strong>”</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>一个样本为什么做不了？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>一个样本里每个基因组只有一个数，没法做相关；至少要有多个样本、多个细胞状态，才能看它们是不是一起变化。而且还要小心细胞组成的混杂：如果疾病样本里某类细胞比例高了，<strong>开放峰</strong>和基因表达一起升高，看起来相关，其实只是细胞比例不同。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，先把概念捋一下：开放峰可能落在哪些地方？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>开放峰可以落在启动子区、增强子区、沉默子区、绝缘子区，也可能在基因体内或基因间区。启动子通常在转录起始位点附近，增强子可以离靶基因很远，甚至跨过好几个基因。<strong>泛癌</strong> ATAC 研究里，大部分开放峰位于内含子和基因间区，而 RNA-seq 信号主要集中在外显子，这正说明调控元件大多不在编码区，所以不能拿“峰离谁近”就认定靶基因。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那为什么大家一开始还是先注释最近基因？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为最近基因注释最简单、最直观，可以作为候选列表的起点，但它只是最粗的基线。老师的意思是：你可以先这样注释，但千万不要把它当成最终答案。真正写作业或答题时，要把最近基因当作待验证候选，后面接相关性、三维互作和功能实验，否则整条证据链就断了。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>多样本相关分析，具体是怎么算的？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>先把每个样本的 ATAC 定量成 peak 乘样本的开放强度矩阵，RNA-seq 定量成基因乘样本的表达矩阵。对某个候选 peak 和它附近窗口内的每个基因，拿所有样本配对，算开放强度和表达量的相关系数。相关性高说明它们在同向变化，值得优先验证。窗口通常限定在基因上下游一定范围，不能无限扩大，否则计算量太大，假阳性也会增加。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>这种相关分析最大的坑是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>是混杂因素。比如肿瘤样本里免疫细胞比例高，免疫相关基因表达高，免疫细胞的开放峰也强，两者相关，但不一定是这个峰直接调控这个基因，而是细胞组成变了。还有拷贝数变异、批次效应、肿瘤纯度和分化状态都会造成假相关。所以必须控制细胞组成、批次，最好在同一细胞类型里比较，再用三维和扰动实验验证。</p></div></div></section><section class="part" id="p2"><div class="sechead"><span class="n">02</span><h2>泛癌 ATAC 的大数据：24.3% 这个数字怎么用？</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师用一个<strong>泛癌</strong>研究举例？数字要背吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>要背，这是论述题最有说服力的证据。研究分析了 410 个肿瘤样本，鉴定出大量<strong>开放峰</strong>，发现开放峰大量位于内含子和基因间区，而 RNA-seq 信号主要集中在外显子，说明调控元件大多不在编码区。最关键的是：只有 <strong>24.3%</strong> 的开放峰调控距离最近的基因。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那剩下的都跳过基因了？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，中位要跳过 2 个基因，均值跳过 5 个基因，才到真正的靶基因。所以<strong>最近基因</strong>注释的错误率不是个别例外，而是常态。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>一个 peak 会调控几个基因？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>平均一个 peak 调控 1.6 个基因；反过来，一个基因通常受 10 个以内的开放峰调控。所以既不是“一个 peak 只对应一个基因”，也不是“一个基因只受一个 enhancer 管”。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>这组数字答题时怎么用？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>只要题目问“如何确定 ATAC peak 的靶基因”或者“为什么不能简单注释最近基因”，你就写：410 个肿瘤样本、24.3%、中位跳过 2 个、单 peak 平均 1.6 个、单基因不超过 10 个峰，然后接“<strong>相关性</strong> + <strong>Hi-C</strong> + <strong>eQTL</strong> + <strong>CRISPR</strong> 验证”。数字把问题量化了，答案立刻有分量。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>泛癌研究还提醒了什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不同癌种、同一癌种的不同亚型有各自特异的开放区域和上游转录因子。做<strong>多组学整合</strong>前，要先把样本亚型、细胞组成分清楚，否则“泛癌差异”可能只是癌种构成不同。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那个泛癌研究的数字，我想再确认一下每个数字分别说明什么。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>四百一十个肿瘤样本说明样本量够大、结论有普遍性；开放峰大量在内含子和基因间区，说明调控区离编码区远；只有百分之二十四点三的峰调控最近基因，说明“最近”经常不是“真正靶标”；中位要跳过两个基因、均值跳过五个基因，说明远端调控很常见；一个峰平均调控一点六个基因，说明一个<strong>增强子</strong>可以同时管多个基因；一个基因通常受十个以内的峰调控，说明多个增强子共同控制一个基因。这些数字不是让你堆砌，而是用来支撑论证。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么中位数和均值不一样？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>中位数说明一半左右的峰只需要跳过两个基因以内，均值更大是因为有一些峰跳得非常远，把平均值拉高了。两个数一起写，说明大部分是中等距离，但存在少数超远距离调控，这也解释了为什么不能用一个固定距离窗口一刀切。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>单峰调控多个基因，这一点对实验设计有什么影响？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>如果一个增强子同时调控多个基因，你敲掉它以后，不一定只影响你最关心的那个基因，可能会同时影响一串基因，甚至产生补偿效应。所以做 CRISPR 验证时要检测附近多个基因的表达，看主要受影响的是哪个，还要结合 Hi-C 看它和哪些启动子接触。反过来说，一个基因受多个增强子调控，敲掉单个增强子可能只让表达下降一部分，不一定完全沉默，这也是实验阴性结果的一种解释。</p></div></div></section><section class="part" id="p3"><div class="sechead"><span class="n">03</span><h2>单细胞 ATAC：为什么不能一个细胞一个 peak？</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那<strong>单细胞 ATAC</strong> 呢？它看起来更高级。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>单细胞 ATAC 确实能在单个细胞分辨率看开放染色质的异质性，2015 年就出现了。但它的数据极其稀疏：每个细胞只有几千个 Tn5 片段，一个开放区域在单个细胞里常常只有 0 条或几条 reads，所以细胞乘 peak 的矩阵绝大多数是 0。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那能不能对每个细胞单独 call peak？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不行，太稀疏了。正确思路是“先聚合、再 call peak”：按细胞类型或聚类把同类细胞合并成 <strong>pseudo-bulk</strong>，或者用滑窗 tile 矩阵做统计。大量单细胞的信号累积起来，<strong>开放峰</strong>分布和 bulk ATAC 是一致的。然后才能做降维聚类、注释、差异开放和 motif 富集。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么单细胞 ATAC 的峰往往比 bulk 宽、边界糊？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为单细胞数据稀疏、噪声大，加上常用 tile 或滑窗，分辨率不如 bulk。但它的价值在于看细胞异质性，不是替代 bulk 的精细边界。老师原话：“<strong class="key">在 bulk 里面看到的是这样一个一个峰，在单细胞里它其实比较稀疏，每一个细胞可能只在一小块区域捕捉到信号；把这些单个细胞累加之后，最后统计效应也是这个 bulk。</strong>”</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>单细胞 ATAC 的详细流程下一讲再讲？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，第 13 章会讲 ArchR、TF-IDF、迭代 LSI、gene activity score。这一讲只要把“<strong>极稀疏</strong>、要 pseudo-bulk、聚合后和 bulk 一致”这三个关键词记住。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>单个细胞只有几千个片段，这个“稀疏”到底稀疏到什么程度？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>人类的二倍体细胞一个位点最多只有两份 DNA，所以单个细胞在某个开放区域的片段读数通常是零、一或二，绝大多数位点是零。你想想，全基因组有那么多调控区，而一个细胞只测到几千个片段，平均下来很多峰在单个细胞里根本采不到样。这就是为什么细胞乘峰的矩阵几乎是空的，直接按单个细胞 call peak 没有统计功效。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>pseudo-bulk 具体怎么合并不丢信息？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>先对单细胞做质控、去双细胞、降维聚类和细胞类型注释，然后把同一类细胞的所有 reads 合并到一起，当作一个 bulk 样本来 call peak 或定量。也可以按 500 个碱基左右的滑动窗口把基因组切成 tile，先统计每个细胞在每个 tile 里的片段数，再做 TF-IDF 和降维。两种思路本质都是“向同类细胞借信号”，把太稀疏的单细胞矩阵变成有统计效力的矩阵。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那 <strong>scATAC</strong> 还有什么不可替代的价值？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>它的价值是细胞异质性。bulk ATAC 是一群细胞的平均，如果肿瘤里只有一小群耐药细胞开放了某个调控元件，bulk 可能被大部分细胞稀释掉；单细胞就能把这一小群找出来。它还能做细胞类型特异的差异开放、motif 和转录因子调控网络，还能和单细胞 RNA-seq 或 CITE-seq 做<strong>多组学整合</strong>。缺点是稀疏、噪声大、带线粒体读段比例高、峰边界不如 bulk 清楚。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>单细胞和 bulk 的结论不一致时怎么办？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>先想是不是细胞组成差异：bulk 里某类细胞多了，信号自然高。再看测序深度和峰定义是否一致。最后用细胞类型特异的 pseudo-bulk 和单细胞标记基因去对照。不要把两者当成互相替代，它们是互补的：bulk 精细、覆盖深，适合看调控边界和整体图谱；单细胞看异质性、找稀有群体和细胞类型特异调控。</p></div></div></section><section class="part" id="p4"><div class="sechead"><span class="n">04</span><h2>增强子调控建模：距离、数量与金标准</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那怎么更系统地预测<strong>增强子</strong>调控哪个基因？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师把它当成一个预测问题：训练模型需要<strong>金标准</strong>。正好有一组实验，在 K562 细胞里做了 472 个 <strong>CRISPR</strong> 增强子敲除，看哪些基因表达发生变化，这就是 gold standard。再用 <strong>eQTL</strong>、<strong>GWAS</strong> 数据做多轮验证。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>模型里用什么特征？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>最关键的是染色质开放性、三维互作、增强子到转录起始位点的距离，还可以加 H3K27ac、进化保守性、eQTL 等。老师给了几个结论数字：0 到 10 kb 内增强子对靶基因的调控最强；100 kb 以外明显减弱；但远距离也可能通过三维环调控，不能用固定窗口一刀切。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>数量上有什么规律？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>单个基因平均受 3 到 4 个增强子调控，而且增强子和靶基因的配对有很强的样本或细胞类型特异性。同一个增强子在一种细胞里调控 A 基因，在另一种细胞里可能不调控，或者调控 B 基因。所以“一个增强子对应一个固定靶基因”的静态注释是不准确的。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那做预测时怎么验证？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>分三层：计算上做<strong>相关性</strong>、回归或机器学习模型找候选；三维上做 <strong>Hi-C</strong> 或 <strong>ChIA-PET</strong> 看空间接触；功能上用 <strong>CRISPRi</strong> 抑制增强子、CRISPR 敲除、报告基因验证。还可以用 eQTL 和 GWAS 看增强子区域的变异是否影响该基因表达或疾病风险。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师特别强调<strong>多组学整合</strong>不是拼图？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>她说多组学整合不是把每个组学各做各的，最后把图拼在一起，那不是整合，是“多科室会诊各说各话”。真正的整合要围绕同一个生物学问题互相验证：同一样本或同一细胞类型配对，分别质控和标准化，然后相关、模型找候选，再用独立队列或实验验证。最后一定要补一句“相关不等于<strong>因果</strong>”。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>CRISPR 增强子敲除为什么能当金标准？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为前面那些方法大多只证明相关或空间接触，不能证明因果。在 K562 细胞里用 CRISPR 去抑制或敲除预设的增强子，再测基因表达，哪个基因下降，就说明这个增强子功能上影响了那个基因。老师提到四百七十二个增强子敲除，等于给预测模型提供了四百七十二个带标签的样本，模型就可以学习哪些特征能预测调控关系。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>预测模型里为什么距离特征仍然重要？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>虽然远距离也能调控，但距离越近，概率总体越高。课件里的规律是零到十 kb 内调控最强，一百 kb 以外明显减弱，但不是完全没有。所以模型会把距离当成一个重要特征，同时再加入染色质开放强度、H3K27ac 活性标记、三维接触、序列保守性和 eQTL 信息。只靠距离会漏掉远距离调控，只靠相关性又会被混杂骗，所以要多特征、多证据。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>一个基因平均三到四个增强子，这个数量怎么理解？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>说明增强子对靶基因的调控是“多对多”的：一个基因通常有几个增强子协同或分工，可能在不同组织、不同发育阶段分别起作用；一个增强子也可能同时调控几个基因。所以你不能以为找到一个增强子就结束了，也不能以为一个增强子只属于一个基因。课件还强调增强子与靶基因配对有很强的细胞类型特异性，同一个增强子在别种细胞里可能完全换了靶基因。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>做机器学习预测要注意什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>第一，训练集和测试集要按样本或染色体分开，不能把同一个增强子的信息泄漏到测试集；第二，要有独立队列或细胞类型验证；第三，模型输出是候选排序，不是因果结论，最后还要 CRISPR 或报告基因实验验证。答题时写“用金标准训练模型，用独立数据评估，最终用扰动实验证明因果”就很完整。</p></div></div></section><section class="part" id="p5"><div class="sechead"><span class="n">05</span><h2>把多组学整合写成一条答题主线</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>如果考试让你用 ATAC、RNA-seq 和 <strong>Hi-C</strong> 论述怎么从<strong>开放峰</strong>推断靶基因，怎么答？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>按五步写。第一，同批样本分别做 ATAC、RNA-seq 和 Hi-C，各自质控、标准化，控制细胞组成和批次。第二，在基因上下游窗口内计算 peak 开放度与基因表达的<strong>相关性</strong>，找出候选的 peak 到基因对。第三，用 Hi-C 或 <strong>ChIA-PET</strong> 看这个<strong>增强子</strong>和靶基因启动子是否在空间上接触，是否在同一拓扑结构域里。第四，用 <strong>eQTL</strong>、<strong>GWAS</strong> 或 <strong>CRISPR</strong> 增强子敲除提供遗传和功能证据。第五，做报告基因或 <strong>CRISPRi</strong> 验证<strong>因果</strong>，并在独立队列重复。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>每一步分别在排除什么问题？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>相关性解决“一起变不变”，但会被细胞组成和间接效应骗；Hi-C 解决“空间上够不够得着”；eQTL 解决“遗传上是否连着”；CRISPR 解决“敲掉它基因是不是真的降”。一层比一层强，最后才是因果。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>如果只能写三句话呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>第一，峰值注释<strong>最近基因</strong>只有 <strong>24.3%</strong> 正确，不能直接当靶基因。第二，先用多样本相关性和 Hi-C 找候选，再用 eQTL 和 CRISPR 做验证。第三，<strong>多组学整合</strong>要同样本、同问题、多证据，相关不等于因果。背下这三句，再加关键数字，足够拿下这类论述题。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>多组学整合的实际操作顺序，能不能按数据流再说一遍？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>可以。第一步，样本配对：同一批样本或同一细胞类型分别做 ATAC、RNA-seq、Hi-C 等，记录临床和批次信息。第二步，各自质控和标准化：ATAC 做过滤、shift、peak calling 和 FRiP、TSS 质控；RNA-seq 做比对、定量、差异分析；Hi-C 做质控、建互作矩阵。第三步，统一坐标和样本标签，在基因上下游窗口里做 peak 与基因表达的相关性，得到候选 peak-gene 对。第四步，用 Hi-C、eQTL、GWAS 做过滤和排序。第五步，用 CRISPRi、增强子敲除或报告基因做因果验证，最好在独立样本中重复。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么说“多组学不是拼图”？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为把 ATAC 的火山图、RNA-seq 的热图、Hi-C 的环各放一页，只是分别描述每个层面，没有回答同一个问题。真正的整合是围绕一个明确的假设，比如“这个增强子是否调控这个致癌基因”，让不同组学互相验证：ATAC 说这里开放，RNA-seq 说基因高表达，Hi-C 说两者空间接触，eQTL 说变异影响表达，CRISPR 说敲掉会下降。每一层都在排除一种替代解释，这才能从相关走向因果。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>如果考试时间有限，这一段怎么压缩成得分点？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>按“问题—数据—证据—验证”四步写：明确要推断哪个 peak 调控哪个基因；用同样本 ATAC、RNA-seq、Hi-C 做相关和三维接触找候选；用 eQTL、GWAS 提供遗传支持；用 CRISPRi、敲除或报告基因验证因果，并说明最近基因注释只有百分之二十四点三正确，所以不能偷懒。最后补一句“相关不等于因果，细胞组成和批次要控制”，这题就答得很稳。</p></div></div></section>
+  <div class="note">
+    <h3>✅ 本期小抄 · 本章必背</h3>
+    <ul><li>泛癌 ATAC 研究：410 个肿瘤样本，只有 24.3% 的开放峰调控距离最近的基因；中位要跳过 2 个基因，均值跳过 5 个。</li><li>一个开放 peak 平均调控 1.6 个基因；一个基因通常受 10 个以内的开放峰调控，不是一对一。</li><li>peak 与基因关联：在基因上下游限定窗口内，计算多个样本中 peak 开放度与基因表达的相关性；窗口不能无限大。</li><li>最近基因注释不可靠，证据层级：相关性找候选 → Hi-C 或 ChIA-PET 看三维接触 → eQTL 或 GWAS 看遗传关联 → CRISPRi 或敲除增强子看因果。</li><li>scATAC 单个细胞只有几千片段、矩阵极稀疏，不能每个细胞单独 call peak；要按 cluster 合并成 pseudo-bulk 再 call，合并后峰与 bulk ATAC 一致。</li><li>增强子到基因的距离：0 到 10 kb 内调控最强，100 kb 以外明显减弱；单个基因平均受 3 到 4 个增强子调控，增强子与靶基因配对有很强细胞类型特异性。</li></ul>
+  </div>
+  <div class="note trap">
+    <h3>⚠️ 易错点 · 别在这里丢分</h3>
+    <ul><li><b>把每个 peak 直接注释给最近基因当靶基因</b>——大数据显示只有 24.3% 成立，中位要跳过 2 个基因。</li><li><b>看到 peak 开放度和基因表达相关就宣布因果</b>——可能来自细胞组成差异、开放协同或间接效应，需要三维、遗传和扰动证据。</li><li><b>以为单细胞 ATAC 能像 bulk 一样每个细胞 call peak</b>——单细胞极稀疏，必须先合并或做伪 bulk。</li><li><b>把整合理解成各做各的分析最后拼图</b>——真正的整合要同批样本、围绕同一问题、相互验证。</li><li><b>把开放等同于激活</b>——开放只是可及，还要看增强子修饰、转录因子结合和靶基因表达。</li></ul>
+  </div>
+  <div class="note exam">
+    <h3>✍️ ✍️ 三道上考场前要能默写的题</h3>
+    <p class="exam-q">1. 泛癌 ATAC 研究中“仅 24.3% 的峰调控最近基因”带来什么启示？</p><p class="exam-a">答题骨架：开放峰大多位于内含子和基因间区，而最近基因注释是最粗的起点。中位跳过 2 个基因，说明增强子可以越过多个基因远程调控；单 peak 平均调控 1.6 个基因，单基因受 10 个以内峰调控；必须用多组学相关性、三维基因组、eQTL 和 CRISPR 扰动找真实靶基因。</p><p class="exam-q">2. 请以 ATAC-seq、RNA-seq 与 Hi-C 为例论述多组学整合从开放峰推断靶基因和调控机制的逻辑、证据层级及实验验证；为什么只按最近基因注释不可靠？</p><p class="exam-a">答题骨架：同批样本分别质控和标准化 → 在窗口内做 peak 开放度与 RNA 表达相关性找候选 → Hi-C 看空间接触 → eQTL 或 GWAS 看遗传证据 → CRISPRi 或敲除增强子、报告基因做因果验证。最近基因注释只有 24.3% 正确，且远端增强子可跨多个基因。</p><p class="exam-q">3. ATAC peak 的靶基因预测有哪些策略？为什么直接把 peak 注释给最近基因不可靠？</p><p class="exam-a">答题骨架：策略包括峰到最近基因注释、窗口内表达相关性、三维基因组互作、eQTL 或 GWAS、增强子 CRISPR 筛选和模型预测。最近基因只凭线性距离，忽略染色质环、方向和细胞类型特异性，实际只有 24.3% 成立。</p>
+  </div>
+  <footer>
+    <span>多组学导论 · 对话播客文稿｜依据《多组学导论-期末复习手册》第 08 讲整理</span>
+    <span class="next">下一讲预告：黄丹丹老师表观遗传调控基础与组蛋白修饰 →</span>
+  </footer>
+</div>
+</body></html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>转录组学（一）：从中心法则到 RNA-seq 设计｜多组学导论·对话播客文稿</title>
+<style>
+:root{--paper:#f4eedf;--card:#fbf8ef;--ink:#1f2a26;--muted:#6b7a72;--pine:#173b34;--pine2:#23574c;
+--brick:#a6402c;--gold:#b7791f;--line:#ded3bd;--teal:#0f6b5c;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 56px}
+header.top{background:linear-gradient(160deg,#14332d 0%,#1d4a40 60%,#275a4d 100%);color:#f3ecda;
+padding:30px 22px 26px;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(20,51,45,.18)}
+.kicker{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.16em;color:#e7b98a;text-transform:uppercase}
+h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:30px;line-height:1.3;margin:10px 0 6px;font-weight:800;letter-spacing:.02em}
+.sub{color:#cfe0d8;font-size:14.5px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);
+border:1px solid rgba(255,255,255,.22);color:#f3ecda;border-radius:999px;padding:4px 12px;font-size:12.5px}
+.chip b{color:#ffd9a8;font-weight:700}
+.lead{margin:18px 0 4px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brick);border-radius:12px;font-size:15px;color:#3b463f}
+.lead b{color:var(--brick)}
+nav.toc{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+nav.toc a{display:block;text-decoration:none;color:var(--pine);background:#efe7d5;border:1px solid var(--line);
+border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:600;line-height:1.45}
+nav.toc a span{display:block;font:600 11px/1.2 ui-monospace,Consolas,monospace;color:var(--brick);letter-spacing:.08em;margin-bottom:2px}
+section.part{margin-top:26px}
+.sechead{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--pine);padding-bottom:6px;margin-bottom:14px}
+.sechead .n{font:800 20px/1 ui-monospace,Consolas,monospace;color:var(--brick)}
+.sechead h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;margin:0;color:var(--pine);font-weight:800}
+.line{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+.av{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-weight:800;font-size:14px;margin-top:2px;user-select:none}
+.line.q .av{background:#f3d9c8;color:#8f3624;border:1.5px solid #d9a48c}
+.line.a .av{background:#cfe3d9;color:#17453a;border:1.5px solid #8fb7a6}
+.bub{flex:1;border-radius:14px;padding:10px 14px;font-size:15.5px;position:relative}
+.line.q .bub{background:#fbf1e6;border:1px solid #e7cdb6}
+.line.a .bub{background:#fbf8ef;border:1px solid var(--line)}
+.who{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:2px}
+.line.q .who{color:#a6402c}
+.line.a .who{color:#1e5b4d}
+.line .bub p{margin:0}
+.bub strong{font-weight:800;color:#0b0f0e}
+.bub strong.key{background:linear-gradient(transparent 60%,#f3d98c 60%)}
+.note{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note h3{margin:0 0 8px;font-size:16px;color:var(--pine);font-family:"Noto Serif SC","Songti SC",serif}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:6px 0;font-size:14.5px}
+.note.trap{border-left:5px solid var(--brick)}
+.note.exam{border-left:5px solid var(--gold)}
+.exam-q{font-weight:700;color:#6f3a12;margin:8px 0 2px}
+.exam-a{color:#4a554e;font-size:14px;margin:0 0 8px}
+footer{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.next{color:var(--pine);font-weight:700}
+@media(max-width:520px){h1{font-size:25px}header.top{padding:24px 16px 20px}.bub{font-size:15px;padding:9px 12px}.av{flex-basis:30px;width:30px;height:30px;font-size:13px}}
+@media print{header.top{background:#14332d !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}}
+</style></head>
+<body>
+<header class="top">
+  <div class="wrap" style="padding:0">
+    <div class="kicker">Multi-Omics · Study Podcast · Episode 03</div>
+    <h1>转录组学（一）：从中心法则到 RNA-seq 设计</h1>
+    <p class="sub">《多组学导论》期末复习 · 双人一问一答（文稿 · 详细版）</p>
+    <div class="chips"><span class="chip">🎙 <b>第 03 讲</b></span><span class="chip">👨‍🏫 <b>高欣</b> 教授 · 2026-10-08</span><span class="chip">⏱ <b>约 17 分钟</b></span><span class="chip">🧑‍🎓 <b>零基础</b> 对话版</span><span class="chip">❓ 3 道章末必考</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <p class="lead">这一期进入 <b>高欣老师</b> 的转录组学，官方配额 <b>4 题、约 40 分</b>，分量很重。按老师上课顺序讲：为什么要测转录组 → 基因结构和剪接 gap → 建库两条路线 → 实验设计六参数 → 质控 / 比对 / 定量 / 归一化 / 样本 QC。老师说“我主要讲理念，每一步都会影响你的分析”，所以每一步都讲清楚目的和不做的后果。</p>
+  <nav class="toc"><a href="#p1"><span>PART 01</span>开场提问：为什么有了基因组还要测转录组</a><a href="#p2"><span>PART 02</span>基因结构与剪接 gap：为什么 RNA 比对要劈开 read</a><a href="#p3"><span>PART 03</span>RNA-seq 建库：两条路线和几个关键选项</a><a href="#p4"><span>PART 04</span>实验设计六参数：重复、深度、读长、批次</a><a href="#p5"><span>PART 05</span>上游分析五步 + 归一化 + 样本 QC + 易错点 + 三题</a></nav>
+  <section class="part" id="p1"><div class="sechead"><span class="n">01</span><h2>开场提问：为什么有了基因组还要测转录组</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，第三讲换高欣老师了吧？听说她这儿分值很重。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，十月八号，高欣老师开讲<strong>转录组学</strong>。这一块官方是四道题，大概四十分，前三讲里分量最重。她上课第一句话不是翻开课件，而是点人提问：“什么是中心法则？”</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>DNA 到 RNA 再到蛋白质，对吧？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。老师顺势就接：DNA 这一层是基因组学，RNA 这一层，就是今天要讲的转录组学。然后追问：既然基因组已经把遗传物质测清楚了，为什么还要测转录组？</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>因为同一套 DNA，不同细胞表达的基因不一样？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>就是这个意思。同一套 DNA，在不同细胞、不同时间，只表达一部分基因，而且表达量是动态变化的。所以转录组学的定义要背全：用高通量方式，测某一时刻、某一细胞或某一组织里，全部转录出来的 RNA 的种类和丰度。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>全部 RNA，只是 mRNA 吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不只。既包括编码蛋白的 mRNA，也包括 <strong>lncRNA</strong>、<strong>miRNA</strong>、<strong>circRNA</strong> 这些非编码 RNA。它像个“中间层”，把基因型和表型连起来：发育、分化、环境刺激、疾病，都会在转录组上留下变化。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师说“组学”必须高通的，这里也是？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，老师原话：“<strong class="key">一个组学应该尽可能包括多的转录出来的 RNA，去测量整个细胞内正在发生的所有的转录事件，这样才能叫转录组学。</strong>”你要只测一个基因，那叫定量 PCR，不叫组学。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那为什么非要经过 RNA 这一层？DNA 直接决定蛋白不就行了？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不行，中间还有好几道关口：转录调控决定 DNA 要不要转录成 RNA、转录产生的前体 RNA 还要<strong>剪接</strong>加工、RNA 的寿命和降解速度不同、翻译还受调控。同一套 DNA，最后能出来多少蛋白，很大程度在这些中间环节就定下来了。所以转录组是最动态、最能反映“细胞此刻正在干什么”的一层。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>能不能举个生活点的例子？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>可以想成同一间厨房、同一本菜谱，也就是基因组；早餐、午餐、晚餐做出来的东西完全不一样——今天哪些菜被点、各做多少份，就是转录组。DNA 没变，但“正在做哪些菜、做多少”每个时间都不同。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那转录组主要研究哪些应用方向？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师概括成两类最常用：第一是表达变化，也就是差异表达，这是基本盘；第二是<strong>可变剪接</strong>。此外还有融合基因、新转录本发现、等位基因特异表达、RNA 编辑或修饰、非编码 RNA 等等。这学期后面三讲，就是照这个顺序展开的。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师有没有说这一讲的学习方法？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>她说得很直白：“我主要给大家讲理念——要做一个转录组的分析，从哪些地方去思考？需要注意哪些问题？这种分析思路是通用的；每一步都会影响你的分析步骤。”所以后面答题，不要只堆软件名，每一步都要答出“目的”和“不做的后果”。</p></div></div></section><section class="part" id="p2"><div class="sechead"><span class="n">02</span><h2>基因结构与剪接 gap：为什么 RNA 比对要劈开 read</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那接下来老师讲什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>先带大家读基因结构图，因为不懂结构，就不知道 RNA 比对为什么和 DNA 不一样。基因里有编码区，叫<strong>外显子</strong>；非编码区有<strong>内含子</strong>、5 撇 UTR、3 撇 UTR、启动子、增强子；基因和基因之间还有大片基因间区。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>真核基因的结构是外显子和内含子相间的？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，像“外显子、内含子、外显子”这样交替排。但是转录出来以后，内含子会被剪掉，成熟的 mRNA 只剩外显子拼在一起。所以成熟 mRNA 上的 read，有可能正好跨在两个外显子的连接处，这个连接处叫 exon exon junction。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那基因里那些“不编码”的部分就没用吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不能当垃圾。启动子、增强子、沉默子是调控元件，决定基因什么时候开、开多大；5 撇和 3 撇 UTR 影响 mRNA 的稳定性和翻译效率；内含子里也有调控序列。基因间区看着远，里面也藏着大量调控信息。这跟上一讲说过的“非编码不等于没用”是一个道理。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那“<strong>剪接</strong>”是不是就是切掉内含子？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，真核基因转录出来的是前体 mRNA，里面外显子和内含子都有；经过剪接，内含子被切掉，外显子连起来，变成成熟 mRNA。注意，剪接不是随便切的——有的外显子可以被“选择性”保留或者跳过，这就是后面要讲的“<strong>可变剪接</strong>”，也是蛋白质多样性的一大来源。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>哦，所以正常剪接和可变剪接不是一回事？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>可以这么理解：正常剪接保证 mRNA 成型，可变剪接让同一个基因能产出好几种不同版本的成熟 mRNA。现在先把“外显子连在一起、内含子被切掉”这个基础记住。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>跨连接处的 read 长什么样？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>它的前半段来自前一个外显子，后半段来自后一个外显子。你拿它去和参考基因组比，基因组上这两个外显子中间隔着一个内含子，所以这条 read 和参考之间就出现一段“gap”。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那普通比对器就比不上了？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。普通 DNA 比对器，比如 <strong>BWA</strong>，它不允许这么大的 gap，遇到这种 read 要么判失败，要么当成错配硬塞进去。老师说：“RNA 的比对要考虑 gap 的问题，read 有一部分是需要被劈开的，分成两半，分别比对；后面涉及可变剪接分析，这就是一个关键点。”</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>所以要用专门的比对器？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，叫 <strong>splice aware</strong> 比对器，中文叫“剪接感知”的比对器，代表是 <strong>HISAT2</strong> 和 <strong>STAR</strong>。它的思路是：先把 read 切成一段段种子去定位，然后允许中间跨过一个内含子长度的大 gap，把两头接起来，同时在 <strong>CIGAR</strong> 字符串里用一个字母 N 表示这段跨越。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>HISAT2 和 STAR 有什么区别？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>HISAT2 基于 FM index 和已知剪接位点的先验信息，内存小、速度比较快；STAR 用后缀数组，速度更快，但非常吃内存，要几十个 G。考试问“思路”，答“先局部定位，再允许跨内含子的大 gap 拼接，同时识别剪接位点”就够了。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>如果偷懒用 DNA 的 BWA 直接比，会怎样？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>三个后果：跨剪接的 reads 全丢了，基因表达被低估；覆盖度不均，外显子边界读不到；剪接事件漏检，后面的可变剪接分析就做不了。所以注意：RNA 比对输出的是 BAM，还带着跨 junction 的信息，这正是后面剪接分析的原料。</p></div></div></section><section class="part" id="p3"><div class="sechead"><span class="n">03</span><h2>RNA-seq 建库：两条路线和几个关键选项</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>结构讲完，就是<strong>建库</strong>了吧？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，老师用一条主线串起来：提 RNA 并质检 → 选择 RNA 类型 → 片段化 → 反转录成 cDNA → 加接头和 PCR 扩增 → 上机测序。她说要记住：每一步都会影响后面的分析。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>每一步怎么影响，能具体说说吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>比如 RNA 降解了，会带来 3 撇端偏好；建库方式决定你能测到 mRNA 还是非编码 RNA；PCR 扩增会带来重复序列和定量偏差；接头去不干净会影响比对。老师说，这些不是“上机以后让生信同学擦屁股”能解决的。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>主线里“片段化”和“反转录”是为了什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>测序仪一次读的片段长度有限，太长的 RNA 读不到底，所以要先把 RNA 片段化，切成大小合适的片段；反转录是用逆转录酶把 RNA 抄成更稳定的 cDNA，因为测序建库的酶都是在 DNA 上干活的。顺序不能反：先选择 RNA 类型，再片段化、反转录。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那“选择 RNA 类型”有哪两条路？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>第一条是 <strong>polyA</strong> 富集：用 <strong>oligo dT</strong> 磁珠去抓带 polyA 尾的成熟 mRNA。最常见、最便宜，mRNA 占比高、数据利用率高。局限是抓不到没有 polyA 尾的 <strong>lncRNA</strong>、pre mRNA、组蛋白 mRNA 和一部分非编码 RNA；如果 RNA 降解了，3 撇端偏好也会很明显。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>第二条呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p><strong>rRNA 去除</strong>。因为细胞里 rRNA 占了百分之八十到九十，先花力气把它去掉，剩下的 mRNA、lncRNA、pre mRNA 都保留下来。用探针杂交加 RNase H 或者磁珠去 rRNA。它适合 FFPE 样本、降解样本，还有你要研究非编码 RNA 的项目；缺点是成本更高，rRNA 可能还有残留。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那什么时候选哪种？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>常规 mRNA 表达谱、样本质量好，选 polyA；要做非编码 RNA、样本降解、或者不确定，选 rRNA 去除。这是一个常见问答题，答的时候两条路线各自原理、局限、适用样本都要写到。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么降解样本用 polyA 不行？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>polyA 抓的是 RNA 尾巴上的 polyA 尾。RNA 降解的时候从前面开始断，尾巴还在，抓上来一堆断掉的 3 撇端片段，越靠 3 撇端数据越多，这就是 3 撇偏好，表达定量会偏。rRNA 去除不依赖尾巴，所以 FFPE 这种降解样本更稳。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>还有链特异、单<strong>双端</strong>、<strong>spike in</strong>，这些是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>链特异性建库能保留 read 来自正链还是负链，研究重叠的反义转录本时必须用；<strong>单端</strong>还是双端，决定你能不能方便地跨<strong>剪接</strong>点和重复区；spike in 是外源已知量的标准物，跟着样本一起提取、建库、测序。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师还专门问了 spike in？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，她问：“假如我是用人类样本去测序，这个金标准应该加什么？”答案是加外源的标准物，比如 ERCC spike in，可不是人源 RNA。它用来评估技术波动、<strong>批次</strong>效应和全局表达变化。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>有人把 GAPDH 这种内参基因叫 spike in，对吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不对，这是易错点。内参基因是样本自己的，受处理和批次影响，不能校正全局变化；ERCC 是外源加的、量已知，这才是 spike in。</p></div></div></section><section class="part" id="p4"><div class="sechead"><span class="n">04</span><h2>实验设计六参数：重复、深度、读长、批次</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>接下来就是实验设计了，老师说这是重点？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。老师用课堂互动开场：如果你做两个 RNA seq，结果完全不一样，你信谁？答案是——只做两个根本没法判断，至少要做三个<strong>生物学重复</strong>。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>生物学重复和<strong>技术重复</strong>怎么区分？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>生物学重复是独立的个体、独立的培养、独立的处理；技术重复只是同一样本测了好几次。技术重复只能衡量测量误差，估不出个体之间的差异；而统计检验要估计组内方差，靠的正是生物学重复。所以技术重复不能代替生物学重复。预期差异越小、样本异质性越大，比如临床样本，重复就要更多。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师还说了哪几个设计参数？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>六个。第一，生物学重复至少三个，想检出一点五倍以内的小变化要五个以上。第二，<strong>建库</strong>类型：mRNA 用 <strong>polyA</strong>，非编码或降解样本用去 rRNA。第三，<strong>测序深度</strong>：常规 bulk mRNA 每个样本一千到两千万条 reads；低表达基因或差异小的还要更深。第四，<strong>读长</strong>和单<strong>双端</strong>：只做表达定量，<strong>单端</strong>五十 bp 就够；要做<strong>可变剪接</strong>、融合基因，必须双端，而且读长要一百到一百五十左右。第五，<strong>随机化</strong>和<strong>批次</strong>：别让分组和批次完全重合，记录批次给后面模型校正。第六，<strong>spike in</strong> 和对照：外源标准物、对照组。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>深度为什么常规说一千到两千万条，不是越深越好吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>一般基因表达定量，五百万条 reads 左右就接近饱和了，再往上加，对“判断有没有表达”帮助有限；但低表达基因、差异很小的基因、<strong>剪接</strong>事件、融合基因，本来信号就弱，需要更深。而且深度翻倍，钱也翻倍。所以要按研究目的和预算来定。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>批次效应是什么？为什么强调随机化？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>假设第一批样本全是对照，第二批全是处理，那么“处理效应”和“批次”完全绑死了，你分不清是药物起作用，还是机器、试剂、操作员、日期不同造成的。所以样本要混着上机、随机分组，同时把批次记下来，后面模型里当协变量校正。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>单个、双端怎么理解？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>单端只从片段一头读一条 read；双端从同一个片段的两头各读一条。要判断一条 read 是不是跨过剪接点，双端信息特别有用。老师提醒：要做剪接就选双端测序的数据。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>公共数据也要挑吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>要。老师专门提醒：“我要分析剪接，我就专门得去挑双端测序的数据；我要分析非编码，我就得去挑那些不是 polyA 尾测序的数据。从数据库里挑数据也是一样。”不是从数据库随便下一套都能用。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么老师反复说生信人员要提前参与？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为前期设计的缺陷，是单纯用生物信息学补救不了的。要看的剪接或融合，直接决定选单端还是双端、测多深。这句话写进方案题，非常加分。</p></div></div></section><section class="part" id="p5"><div class="sechead"><span class="n">05</span><h2>上游分析五步 + 归一化 + 样本 QC + 易错点 + 三题</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>最后一块：拿到 FASTQ 之后的上游分析？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>五步：质检、比对、定量、归一化、样本水平 QC。质控用 FastQC 看碱基质量、GC 含量、接头，再用 fastp 或 Trimmomatic 去接头、去低质量碱基。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>然后比对？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，用 <strong>splice aware</strong> 比对器，<strong>HISAT2</strong> 或 <strong>STAR</strong>，把 read 定位到基因组，允许跨<strong>外显子</strong>连接处分段比对。刚刚说过，DNA 用的 <strong>BWA</strong> 直接套用，会漏掉跨<strong>剪接</strong>的 read。比对完用 featureCounts 或 HTSeq，把 read 数到每个基因上，得到基因乘样本的<strong>原始 counts</strong> 矩阵。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>counts</strong> 就是数 reads 吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，就是落到每个基因上的 reads 数。也可以用 StringTie 做转录本水平的定量。这个 counts 矩阵，下一讲做差异分析的时候是主角。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>归一化怎么理解？<strong>CPM</strong>、<strong>FPKM</strong>、<strong>TPM</strong> 老是混。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>记住各自校正了什么。CPM 只校正<strong>测序深度</strong>；FPKM 和 <strong>RPKM</strong> 校正深度加基因长度；TPM 先按基因长度校正，再按测序深度归一，让样本之间可比。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那做差异表达用哪个？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>这是重点：差异表达的统计模型必须用原始 counts，不能用 FPKM 或 TPM。因为这些连续值会破坏计数数据的均值和方差关系，统计模型就不成立了。它只适合做样本内或样本间的描述性比较。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>最后是样本水平 QC？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，一定要做。两种图：样本之间的相关性热图，Pearson 或 Spearman，看重复是不是聚在一起；PCA，看分组、<strong>批次</strong>和离群样本。老师举了个真实项目的例子：正常情况下 KD 的聚在一起、WT 聚在一起，结果两个 WT 在一块，中间一个 KD3 结果不好，还有一个 WT3 跟 KD3 混了。老师说这种样本不能认为它是好的，要查原因，能解释才剔除，并在方法里说明。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>易错点帮我串一下。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>六个：中心法则别写成 DNA 直接决定蛋白；<strong>polyA</strong> 和 <strong>rRNA 去除</strong>别混着答；<strong>单端</strong>不能准确做剪接；FPKM 和 TPM 不能做差异检验；<strong>spike in</strong> 不是内参基因；不能只看 PCA 就下结论，先看相关性和重复。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>必背和章末三题呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>必背：转录组是动态层，测种类加丰度；<strong>建库</strong>两条路；<strong>生物学重复</strong>至少三个；RNA 比对必须 splice aware；三种归一化的区别；统计必须回归原始 counts。三题：一，polyA 和 rRNA 去除两条路线；二，为什么必须 splice aware、HISAT2 和 STAR 的思路；三，实验设计六参数。按今天讲的答，一道都不虚。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>好！那下一讲是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>下一讲高老师接着讲：差异表达的统计模型，为什么不能直接拿 counts 做检验、DESeq2 怎么一步步算。</p></div></div></section>
+  <div class="note">
+    <h3>✅ 本期小抄 · 本章必背</h3>
+    <ul><li>转录组学：某一时刻、某细胞或组织里全部转录出来的 RNA 的种类和丰度（mRNA + lncRNA/miRNA/circRNA 等），是动态层，连接基因型和表型。</li><li>RNA 比对必须 splice-aware：read 跨 exon–exon junction 要劈成两半比对，用 HISAT2 / STAR；CIGAR 里的 N 表示跨内含子；BWA 不行。</li><li>建库两条路：polyA 用 oligo(dT) 抓成熟 mRNA（便宜，抓不到无 polyA 的 lncRNA/pre-mRNA）；rRNA 去除保留 mRNA、lncRNA、pre-mRNA（适合降解样本、非编码研究，成本高）。</li><li>生物学重复 ≥3；技术重复不能代替；小变化（1.5 倍内）要 5 个以上；前期设计缺陷，生信补救不了。</li><li>设计六参数：重复、建库类型、深度（常规 bulk 10–20M reads）、读长单双端（剪接/融合必须双端）、随机化与批次、spike-in/对照。</li><li>归一化：CPM 只校深度；FPKM/RPKM 校深度 + 长度；TPM 先长度再深度；差异表达统计必须用原始 counts。</li></ul>
+  </div>
+  <div class="note trap">
+    <h3>⚠️ 易错点 · 别在这里丢分</h3>
+    <ul><li><b>把中心法则当成“DNA 直接决定蛋白”</b>——中间还有转录调控、RNA 加工、翻译和降解，转录组是动态中间层。</li><li><b>把 polyA 和 rRNA 去除混着答</b>——polyA 抓不到无 polyA 的 lncRNA、pre-mRNA 和降解的 RNA；非编码或降解样本选 rRNA 去除。</li><li><b>以为单端也能准确做可变剪接</b>——剪接需要跨 junction 的 read，优先双端、够长读长和深度。</li><li><b>拿 FPKM/TPM 去做差异表达的统计检验</b>——它们只适合描述性比较，DESeq2/edgeR 要用原始 counts。</li><li><b>把 spike-in 说成内参基因（GAPDH）</b>——内参基因受处理和批次影响；ERCC 是外源已知量标准物。</li><li><b>只看 PCA 就下结论</b>——要先看相关性热图和重复是否聚在一起，离群样本先查原因。</li></ul>
+  </div>
+  <div class="note exam">
+    <h3>✍️ ✍️ 三道上考场前要能默写的题</h3>
+    <p class="exam-q">1. RNA-seq 文库构建有哪两条主要路线（polyA 选择 vs rRNA 去除）？各自适合什么样本与 RNA 类型？</p><p class="exam-a">答题骨架：polyA：oligo(dT) 抓带 polyA 尾的成熟 mRNA，便宜、利用率高，但抓不到 lncRNA/pre-mRNA，降解时 3 撇端偏好；rRNA 去除：去掉占 80–90% 的 rRNA，保留 mRNA/lncRNA/pre-mRNA，适合 FFPE/降解样本和非编码研究，成本高、rRNA 可能残留。</p><p class="exam-q">2. 为什么 RNA-seq 比对必须用 splice-aware 比对器？HISAT2 和 STAR 的基本思路是什么？</p><p class="exam-a">答题骨架：内含子被剪掉，read 跨 exon–exon junction，需要劈开分段比对；HISAT2 用 FM-index + 剪接先验，省内存；STAR 用后缀数组，快但吃内存；输出 BAM + junction 信息；不用会导致表达低估、覆盖不均、漏剪接。</p><p class="exam-q">3. RNA-seq 实验设计要预先确定哪些参数？</p><p class="exam-a">答题骨架：读长与单双端、建库类型、生物学重复（≥3，小变化 5+）、深度（5M 接近饱和，常规 10–20M）、随机化与批次、spike-in/对照；生信人员要在实验开始前参与设计。</p>
+  </div>
+  <footer>
+    <span>多组学导论 · 对话播客文稿｜依据《多组学导论-期末复习手册》第 03 讲整理</span>
+    <span class="next">下一讲预告：转录组学（二）差异表达的统计模型与 DESeq2 →</span>
+  </footer>
+</div>
+</body></html>

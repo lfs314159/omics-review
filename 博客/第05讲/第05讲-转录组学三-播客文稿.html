@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>转录组学（三）：可变剪接与 3′ 端测序｜多组学导论·对话播客文稿</title>
+<style>
+:root{--paper:#f4eedf;--card:#fbf8ef;--ink:#1f2a26;--muted:#6b7a72;--pine:#173b34;--pine2:#23574c;
+--brick:#a6402c;--gold:#b7791f;--line:#ded3bd;--teal:#0f6b5c;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 56px}
+header.top{background:linear-gradient(160deg,#14332d 0%,#1d4a40 60%,#275a4d 100%);color:#f3ecda;
+padding:30px 22px 26px;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(20,51,45,.18)}
+.kicker{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.16em;color:#e7b98a;text-transform:uppercase}
+h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:30px;line-height:1.3;margin:10px 0 6px;font-weight:800;letter-spacing:.02em}
+.sub{color:#cfe0d8;font-size:14.5px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);
+border:1px solid rgba(255,255,255,.22);color:#f3ecda;border-radius:999px;padding:4px 12px;font-size:12.5px}
+.chip b{color:#ffd9a8;font-weight:700}
+.lead{margin:18px 0 4px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brick);border-radius:12px;font-size:15px;color:#3b463f}
+.lead b{color:var(--brick)}
+nav.toc{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+nav.toc a{display:block;text-decoration:none;color:var(--pine);background:#efe7d5;border:1px solid var(--line);
+border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:600;line-height:1.45}
+nav.toc a span{display:block;font:600 11px/1.2 ui-monospace,Consolas,monospace;color:var(--brick);letter-spacing:.08em;margin-bottom:2px}
+section.part{margin-top:26px}
+.sechead{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--pine);padding-bottom:6px;margin-bottom:14px}
+.sechead .n{font:800 20px/1 ui-monospace,Consolas,monospace;color:var(--brick)}
+.sechead h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;margin:0;color:var(--pine);font-weight:800}
+.line{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+.av{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-weight:800;font-size:14px;margin-top:2px;user-select:none}
+.line.q .av{background:#f3d9c8;color:#8f3624;border:1.5px solid #d9a48c}
+.line.a .av{background:#cfe3d9;color:#17453a;border:1.5px solid #8fb7a6}
+.bub{flex:1;border-radius:14px;padding:10px 14px;font-size:15.5px;position:relative}
+.line.q .bub{background:#fbf1e6;border:1px solid #e7cdb6}
+.line.a .bub{background:#fbf8ef;border:1px solid var(--line)}
+.who{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:2px}
+.line.q .who{color:#a6402c}
+.line.a .who{color:#1e5b4d}
+.line .bub p{margin:0}
+.bub strong{font-weight:800;color:#0b0f0e}
+.bub strong.key{background:linear-gradient(transparent 60%,#f3d98c 60%)}
+.note{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note h3{margin:0 0 8px;font-size:16px;color:var(--pine);font-family:"Noto Serif SC","Songti SC",serif}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:6px 0;font-size:14.5px}
+.note.trap{border-left:5px solid var(--brick)}
+.note.exam{border-left:5px solid var(--gold)}
+.exam-q{font-weight:700;color:#6f3a12;margin:8px 0 2px}
+.exam-a{color:#4a554e;font-size:14px;margin:0 0 8px}
+footer{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.next{color:var(--pine);font-weight:700}
+@media(max-width:520px){h1{font-size:25px}header.top{padding:24px 16px 20px}.bub{font-size:15px;padding:9px 12px}.av{flex-basis:30px;width:30px;height:30px;font-size:13px}}
+@media print{header.top{background:#14332d !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}}
+</style></head>
+<body>
+<header class="top">
+  <div class="wrap" style="padding:0">
+    <div class="kicker">Multi-Omics · Study Podcast · Episode 05</div>
+    <h1>转录组学（三）：可变剪接与 3′ 端测序</h1>
+    <p class="sub">《多组学导论》期末复习 · 双人一问一答（文稿 · 详细版）</p>
+    <div class="chips"><span class="chip">🎙 <b>第 05 讲</b></span><span class="chip">👨‍🏫 <b>高欣</b> 教授 · 2026-10-22</span><span class="chip">⏱ <b>约 15 分钟</b></span><span class="chip">🧑‍🎓 <b>零基础</b> 对话版</span><span class="chip">❓ 3 道章末必考</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <p class="lead">这一期把 <b>高欣老师转录组学第三讲</b> 讲透：可变剪接的意义和五类事件 → <b>junction reads 与 PSI</b> 怎么定量 → rMATS 等工具怎么选 → <b>3′ 端 RNA-seq</b> 为什么又便宜又通量高、却做不了剪接 → 单细胞 3′ 建库的逻辑。老师贯穿全课的一句话是“讲任何内容之前先讲意义”，所以我们每一块都先问“为什么”。</p>
+  <nav class="toc"><a href="#p1"><span>PART 01</span>开场：可变剪接的意义和五类事件</a><a href="#p2"><span>PART 02</span>定量核心：junction reads、PSI 和长度校正</a><a href="#p3"><span>PART 03</span>工具地图：StringTie 了解、rMATS 重点，流程怎么走</a><a href="#p4"><span>PART 04</span>3′ 端测序：便宜、通量高，但看不到剪接</a><a href="#p5"><span>PART 05</span>易错点 + 必背 + 三道章末题</a></nav>
+  <section class="part" id="p1"><div class="sechead"><span class="n">01</span><h2>开场：可变剪接的意义和五类事件</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，第五讲还是高欣老师？这一讲是不是转录组最后一讲？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，十月二十二号，高欣老师转录组第三讲，官方还是四道题左右、四十分。上一讲讲的是“基因表达多少”，这一讲往前推一层：同一个基因，能怎么剪出不同版本——<strong>可变剪接</strong>；最后用 3 撇端测序，把转录组和单细胞连起来。整堂课的中心问题就一个：怎么用 reads 定量一个剪接事件？</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师一上来先问什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>她先让大家回忆上节课，然后问：可变剪接有什么意义？大家答出三句话：蛋白质多样性、参与功能调控、跟疾病有关。老师顺势总结：人类基因只有两万个左右，但蛋白质组要复杂得多；一个基因通过不同的剪接方式，能产生好几种成熟 mRNA 和蛋白<strong>异构体</strong>，这是“有限基因组、无限可能”的重要来源。它在发育、组织特异性，还有肿瘤、神经肌肉疾病里都很常见。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师说“讲任何内容之前先讲意义”，就是提醒答题要先写这一段？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。她的原话是：“我们讲任何内容之前，都会讲讲它的意义：为什么要讲这个？有没有用？确定有意义，才会继续讲后面的内容。”所以论述题结构就是：先写是什么、有什么意义，再写怎么定量、怎么分析，最后写局限与验证。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那可变剪接具体有哪几类事件？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>五类，缩写和中文要一一对上。第一，SE，<strong>外显子跳跃</strong>：某个外显子被跳过，上游直接接下游。第二，<strong>A5SS</strong>，可变 5 撇<strong>剪接位点</strong>：外显子的 5 撇端变长或者变短。第三，<strong>A3SS</strong>，可变 3 撇剪接位点：外显子的 3 撇端变长或变短。第四，<strong>RI</strong>，<strong>内含子保留</strong>：内含子没被切掉，留在成熟 mRNA 里。第五，<strong>MXE</strong>，<strong>互斥外显子</strong>：两个外显子二选一。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>还有别的吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>还可以补可变的首外显子或末外显子、可变启动子、可变 polyA。但考试先写这五类，答题框架稳了再补。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>剪接是受什么调控的？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>两类因素。<strong>顺式元件</strong>在 RNA 自己身上：5 撇和 3 撇剪接位点、<strong>分支点</strong>、剪接增强子和沉默子。<strong>反式因子</strong>是蛋白：<strong>SR</strong> 蛋白和 <strong>hnRNP</strong> 这类剪接因子。它们一起决定哪个位点被认出、哪个外显子被保留。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>好，意义和五类事件有了。那到底怎么定量？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师接着问：你怎么知道某个外显子“跳了没跳”？同学说，看这个外显子上的 reads。老师追问：只数外显子内部的 reads 够不够？</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>应该不够吧？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不够。外显子内部的 reads 只能说明这个外显子“有表达”，分不清它接在哪个版本上。真正要数的是跨在外显子和外显子连接处的 reads，叫 <strong>junction reads</strong>，也就是剪接断裂点上的 reads。</p></div></div></section><section class="part" id="p2"><div class="sechead"><span class="n">02</span><h2>定量核心：junction reads、PSI 和长度校正</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>junction reads</strong> 怎么区分“包含”和“跳过”？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>拿<strong>外显子跳跃</strong>来举例：要判断中间那个外显子是被保留还是被跳过，要看两种跨越连接处的 read。第一种，支持包含的：上游外显子接到这个外显子，这个外显子再接下游外显子——两条 junction；第二种，支持跳过的：上游外显子直接连下游外显子——一条 junction。数这两种 reads 的数量，比值就出来了。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>这个比值就是 <strong>PSI</strong>？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。PSI 的英文全称是 Percent Spliced In，意思是“被剪进来的比例”。公式是：PSI 等于包含该外显子的<strong>异构体</strong> reads，除以包含加跳过的总 reads。取值 0 到 1，也可以写成 0 到 100%。PSI 高，说明这个外显子在成熟 mRNA 里更容易被保留；PSI 低，说明更容易被跳过。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那<strong>内含子保留</strong>怎么算？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>同理：保留的内含子 reads，除以保留加已剪接的总 reads。注意，公式里分母永远是“包含加跳过”这两种转录本，不是整个基因的所有 reads。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>比较两组的时候看什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>看 PSI 的差，叫 <strong>ΔPSI</strong>，同时要做统计检验和 FDR 校正。常用阈值是 ΔPSI 的绝对值大于等于 0.1，有的场景用 0.05，而且 FDR 要达标。因为 PSI 是个比例，两组差多少个百分点，比 p 值更能说明生物学意义。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师强调的<strong>长度校正</strong>是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>外显子越长、内含子越长，随机打断以后落到上面的 reads 就越多——哪怕包含和跳过的分子数量一样，长的那个也会数出更多 reads。所以 <strong>rMATS</strong> 这类方法会做长度校正，老师原话：“<strong class="key">GAP 越长，或者内含子越长，可能拿到的 reads 就越多，所以它做了一个长度的校正；它的理念就是通过被 gap 的 reads 去定量<strong>可变剪接</strong>。</strong>”</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那做可变剪接对测序有什么要求？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师列了几条：优先<strong>双端</strong>测序，两条 read 更容易跨过 junction；读长要够，至少一百 bp 更好；深度要够，因为 junction reads 本身稀疏，常要三千万到五千万条 reads 每个样本；要有生物学重复；比对要用 <strong>splice aware</strong> 的比对器，还要注意<strong>剪接位点</strong>附近的重复和同源序列，小心多重比对。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>如果只有单端、或者深度不够，会怎样？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>单端只从一头读，跨 junction 的证据少；深度不够，某个事件只有一两条 read 支持，PSI 就是 0 或 1 的跳变，不稳定；3 撇端测序就更看不到远端外显子之间的 junction。所以测序策略必须和生物学问题匹配。</p></div></div></section><section class="part" id="p3"><div class="sechead"><span class="n">03</span><h2>工具地图：StringTie 了解、rMATS 重点，流程怎么走</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那分析<strong>可变剪接</strong>用什么软件？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师专门做了取舍。<strong>StringTie</strong>，了解一下就行：它用图的方式组装转录本、拼剪接图，效率高，但不是本课重点。重点掌握外显子水平的差异剪接，代表工具是 <strong>rMATS</strong>。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>rMATS 具体干什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>rMATS 对五类事件分别建模：SE、<strong>A5SS</strong>、<strong>A3SS</strong>、<strong>RI</strong>、<strong>MXE</strong>。它比较两组之间每个事件的 <strong>PSI</strong> 差异，输出 <strong>ΔPSI</strong>、p 值和 FDR，然后把显著事件筛出来。这是最常考的工具，答题时写“rMATS 做外显子水平差异剪接 + PSI + <strong>junction reads</strong>”，就已经抓住核心。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>StringTie“图组装转录本”是什么意思？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>就是把所有 reads 比对到基因组之后，看哪些外显子之间有 junction reads 连在一起，像画一张路线图一样，把可能的转录本路径拼出来。它擅长发现没被注释过的新转录本、新剪接方式，是做转录本组装和定量的常用工具。但本课不深挖，知道它管“组装”，不管“两组比较差异剪接”就够了。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>rMATS 用什么做输入？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>一般是每个样本比对好的 BAM 文件，加上基因注释文件 GTF，再告诉它哪几组比哪几组。它按注释把事件定义好，然后数每个事件的支持 reads，做<strong>长度校正</strong>，输出每个事件的 PSI 和两组差值 ΔPSI，还有 p 值和 FDR。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>还有其他工具呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p><strong>MAJIQ</strong> 和 <strong>SUPPA2</strong>，看的是局部剪接变异 LSV 或者转录本<strong>异构体</strong>层面的差异；<strong>LeafCutter</strong> 基于 junction reads 做剪接定量；<strong>DEXSeq</strong> 看外显子使用差异；<strong>IRFinder</strong> 专门看<strong>内含子保留</strong>。记的时候按层次分：转录本组装、外显子水平、局部剪接、外显子使用、内含子保留。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>完整的分析流程怎么写成一条线？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>七步：RNA seq 质控 → <strong>splice aware</strong> 比对，比如 STAR 或 HISAT2，保留 junction 信息 → 提取 junction reads 并计数 → PSI 定量，带长度校正 → 组间差异剪接检验，得到 ΔPSI、p、FDR → 事件注释，看阅读框变没变、会不会触发 NMD 降解，再做功能富集 → 用 IGV 的 sashimi 图看弧线，用 RT PCR 验证。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>验证一定要做吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师说，可变剪接相对于笼统的基因表达，是更细致的转录组分析角度；“最后还要用实验去验证。”常见验证是 RT PCR 加琼脂糖凝胶或毛细管电泳，看两种产物条带；或者 minigene 报告基因；长读长测序直接读全长异构体也可以。生信预测再漂亮，也得有实验支持。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>如果问“用 RNA seq 分析差异可变剪接的流程和工具”，答题顺序就是这些？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对：先流程，再工具定位，再结果和验证；最后如果题目问 3 撇端行不行，就把下一段搬上去。</p></div></div></section><section class="part" id="p4"><div class="sechead"><span class="n">04</span><h2>3′ 端测序：便宜、通量高，但看不到剪接</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那最后一块：3 撇端测序？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>常规 RNA seq 测的是全长转录本；3 撇端 RNA seq 只捕获和测序 mRNA 靠近 polyA 尾的那一段 3 撇端。每个转录本只产生一个 3 撇端计数。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>它图什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>图便宜、建库简单、通量高。特别适合大队列、只关心“基因表达量”的场景；10x 单细胞的 3 撇建库就是同一个逻辑——每个细胞只测 3 撇端，用 UMI 计数，把有限的测序量分给更多细胞、更多基因。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师说的“又想细胞多、又想基因多”是什么意思？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>她的原话是：“你又想细胞多、又想基因多，那你只能一个基因少测一点……测一半，测基因的一半，这是一些不得已而为之的办法。”测序总量就那么多，想多测细胞，每个细胞只能少测；少测就只测 3 撇端这一头，不测全长。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那代价是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>只测 3 撇端，就看不到<strong>可变剪接</strong>、融合基因、可变多聚腺苷酸化 APA 和完整的<strong>异构体</strong>；而且不同转录本的 3 撇端可能不一样，所以 3 撇端的计数不一定等于“总基因表达”。所以说它“只适合基因水平定量”，不是“简化版 RNA seq 什么都能做”。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>UMI 是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>UMI 是分子标签，一小段随机序列，在建库前就贴到每个 mRNA 分子上。PCR 扩增以后，同一个分子会变成很多拷贝，但它们带着同一个 UMI；数的时候按 UMI 去重，只算一个分子。这样能减少 PCR 扩增带来的假阳性，单细胞 3 撇端定量基本都靠它。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>APA 又是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>APA 是可变多聚腺苷酸化：同一个基因的转录本，可以在不同的位置加上 polyA 尾巴，3 撇端长短不同。这会影响 mRNA 的稳定性和翻译效率，也是 3 撇端测序本身想看的东西；但常规只测 3 撇端，反而看不清异构体的完整结构。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那老师说“3 撇计数不一定等于总基因表达”，怎么理解？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为一个基因可能有多种转录本，它们的 3 撇端位置、长度、检测效率都不一样；3 撇端测序只数每个转录本的尾巴附近，所以它给的是“3 撇端标签的计数”，只能近似代表基因层面的表达，不能当成转录本水平的精确表达。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那单细胞想做剪接怎么办？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>常规 10x 的 3 撇 scRNA seq 只有 3 撇端，做不了全转录本剪接；要做单细胞剪接，得用 5 撇 scRNA seq、Smart seq2 或 Smart seq3 这种全长方法，或者长读长测序。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那什么时候选 3 撇端，什么时候选全长？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>只关心基因表达量的大队列、单细胞，选 3 撇端更划算；关心可变剪接、融合、异构体、APA，就选全长转录组——<strong>双端</strong>短读长高深度，或者 PacBio、ONT 长读长。本质上考的是“测序策略要匹配生物学问题”。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>长读长有什么代价？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>长读长能直接读全长异构体，看得最清楚；但贵、通量低、错误率相对高。所以日常大队列还是短读长加 3 撇端，特定问题才上长读长。</p></div></div></section><section class="part" id="p5"><div class="sechead"><span class="n">05</span><h2>易错点 + 必背 + 三道章末题</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>最后过一遍易错点。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>六条：第一，把 <strong>PSI</strong> 当成“外显子表达量除以基因表达量”，PSI 的分母是包含加跳过，不是全基因 reads；第二，以为读得深就能做剪接，单端、短读长、3 撇端、低深度都不行；第三，忽略<strong>长度校正</strong>；第四，把 3 撇端当万能；第五，把 <strong>StringTie</strong>、<strong>rMATS</strong>、<strong>MAJIQ</strong> 混成一回事；第六，忘了剪接发生在 RNA 水平、<strong>剪接位点</strong>附近有重复和同源序列，比对要看多重比对和质量。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>考前必背呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>六条：一，五类事件 SE、<strong>A5SS</strong>、<strong>A3SS</strong>、<strong>RI</strong>、<strong>MXE</strong>；二，PSI 等于包含 reads 除以包含加跳过；三，定量核心是 <strong>junction reads</strong>，不是外显子内部 reads；四，研究剪接优先<strong>双端</strong>、够读长够深度，3 撇端看不了剪接；五，rMATS 是最常用的外显子水平差异剪接工具；六，单细胞 10x 的 3 撇计数用 UMI，只适合看基因表达量。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>三道章末题怎么答？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>第一题，<strong>可变剪接</strong>定义、五类事件、PSI 定义和为什么依赖 junction reads：定义和意义 → 五类事件英文缩写配中文 → 写公式 inclusion 除以 inclusion 加 exclusion，0 到 1 → 外显子内部 reads 只反映表达，不能区分保留还是跳过 → <strong>ΔPSI</strong> 加 FDR，需要双端、深度、读长，长读长可以直接读全长。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>第二题呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>流程加工具加 3 撇端局限：<strong>splice aware</strong> 比对保留 junction → 按注释定义事件、数 inclusion 和 exclusion junction reads → 差异检验，ΔPSI 加 p 和 FDR → 过滤低覆盖低 ΔPSI、注释阅读框和 NMD → sashimi 图、RT PCR 验证。工具：StringTie 组装，rMATS 外显子水平，MAJIQ、<strong>SUPPA2</strong> 转录本和局部剪接，<strong>DEXSeq</strong>、<strong>LeafCutter</strong>、<strong>IRFinder</strong>。3 撇端只测 polyA 附近，看不到远端 exon junction，不能重建<strong>异构体</strong>；单细胞要做剪接得用 5 撇、Smart seq 全长或长读长。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>第三题是测序策略要求？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对：必须双端；读长至少一百 bp 更好；深度三千万到五千万以上，加生物学重复；splice aware 比对，注意多重比对；3 撇端 RNA seq 只测靠近 polyA 的三撇末端，每个转录本只产生一个读段，只能做基因水平定量，不能做可变剪接、融合、完整异构体；替代是长读长 Iso Seq 或 ONT，能直接读全长，但通量低、错误率高。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>好，五讲都听完了，帮我收个尾吧？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>整条线串起来：第一讲讲基因组，第二讲甲基化，第三讲 RNA seq 建库和设计，第四讲差异表达统计，第五讲可变剪接和 3 撇端。每一讲都在回答同一个问题：测什么、怎么测、怎么算、算什么。复习时先默写每讲的三道章末题，再回去听对应的段落，基本就稳了。</p></div></div></section>
+  <div class="note">
+    <h3>✅ 本期小抄 · 本章必背</h3>
+    <ul><li>可变剪接意义：一个基因产生多种成熟 mRNA 异构体 → 蛋白质多样性、功能调控、与疾病相关；受顺式元件（5′/3′ 剪接位点、分支点、增强子/沉默子）和反式因子（SR、hnRNP）调控。</li><li>五类事件：SE 外显子跳跃、A5SS 可变 5′ 位点、A3SS 可变 3′ 位点、RI 内含子保留、MXE 互斥外显子。</li><li>定量核心是 junction reads（跨外显子连接处），不是外显子内部 reads。</li><li>PSI = 包含该外显子的 reads ÷（包含 + 跳过 reads），0–1；组间比较看 ΔPSI + 统计检验 + FDR；要长度校正（rMATS）。</li><li>工具：StringTie 了解（图组装转录本）；rMATS 最常考（外显子水平 SE/A5SS/A3SS/RI/MXE，输出 ΔPSI、p、FDR）；MAJIQ/SUPPA2、LeafCutter、DEXSeq、IRFinder。</li><li>测序要求：双端、读长 ≥100 bp、深度 30–50M+、生物学重复、splice-aware 比对、注意多重比对；3′ 端 RNA-seq 只测 polyA 附近，不能看剪接、融合、APA、完整异构体。</li></ul>
+  </div>
+  <div class="note trap">
+    <h3>⚠️ 易错点 · 别在这里丢分</h3>
+    <ul><li><b>把 PSI 当成“外显子表达量 ÷ 基因表达量”</b>——PSI 是异构体比例，分母是包含 + 跳过两种转录本的 reads。</li><li><b>以为读得深就能做可变剪接</b>——单端、短读长、3′ 端测序或低深度都会丢失 junction 信息。</li><li><b>忽略长度校正</b>——外显子或内含子越长，落到上面的 reads 越多，直接比 raw reads 会偏。</li><li><b>把 3′ 端测序当成“简化版 RNA-seq 什么都能做”</b>——它只适合基因表达定量，看不到剪接、融合、APA、完整异构体。</li><li><b>把 StringTie、rMATS、MAJIQ 当成一回事</b>——StringTie 组装转录本；rMATS 外显子水平差异剪接；MAJIQ/SUPPA 局部剪接/转录本层面。</li><li><b>忘记剪接发生在 RNA 水平、剪接位点附近有重复/同源序列</b>——比对时要注意多重比对和比对质量。</li></ul>
+  </div>
+  <div class="note exam">
+    <h3>✍️ ✍️ 三道上考场前要能默写的题</h3>
+    <p class="exam-q">1. 什么是可变剪接？列出五类常见事件，并说明 PSI 的定义、计算方式以及为什么依赖 junction reads。</p><p class="exam-a">答题骨架：定义与意义 → 五类事件 SE/A5SS/A3SS/RI/MXE → PSI = inclusion /（inclusion + exclusion），0–1 → 外显子内部 reads 只能看表达，只有 junction reads 能区分保留/跳过 → ΔPSI + FDR；需双端、深度、读长。</p><p class="exam-q">2. 用 RNA-seq 分析差异可变剪接的基本流程和常用工具是什么？为什么 3′ 端 RNA-seq（包括 10x 3′ scRNA-seq）不适合做可变剪接和异构体分析？</p><p class="exam-a">答题骨架：splice-aware 比对 → 提取 junction → PSI（长度校正）→ 差异检验 FDR → 注释（阅读框/NMD）→ IGV sashimi / RT-PCR 验证；工具 rMATS、MAJIQ/SUPPA2 等；3′ 端只测 polyA 附近，看不到远端 exon junction，不能重建异构体。</p><p class="exam-q">3. 研究可变剪接对测序策略有什么要求？为什么 3′ 端 RNA-seq 不能用于可变剪接分析？</p><p class="exam-a">答题骨架：双端；读长 ≥100 bp；深度 30–50M+ 和生物学重复；splice-aware 比对、注意多重比对；3′ 端只测 3′ 末端一段 → 只能基因水平定量；替代方案：长读长 Iso-Seq/ONT 直接读全长。</p>
+  </div>
+  <footer>
+    <span>多组学导论 · 对话播客文稿｜依据《多组学导论-期末复习手册》第 05 讲整理</span>
+    <span class="next">下一讲预告：高欣老师 10-29 前沿变体课堂（单细胞与空间转录组）→</span>
+  </footer>
+</div>
+</body></html>

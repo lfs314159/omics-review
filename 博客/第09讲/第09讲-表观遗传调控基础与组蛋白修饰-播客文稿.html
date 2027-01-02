@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>表观遗传调控基础与组蛋白修饰｜多组学导论·对话播客文稿</title>
+<style>
+:root{--paper:#f4eedf;--card:#fbf8ef;--ink:#1f2a26;--muted:#6b7a72;--pine:#173b34;--pine2:#23574c;
+--brick:#a6402c;--gold:#b7791f;--line:#ded3bd;--teal:#0f6b5c;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 56px}
+header.top{background:linear-gradient(160deg,#14332d 0%,#1d4a40 60%,#275a4d 100%);color:#f3ecda;
+padding:30px 22px 26px;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(20,51,45,.18)}
+.kicker{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.16em;color:#e7b98a;text-transform:uppercase}
+h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:30px;line-height:1.3;margin:10px 0 6px;font-weight:800;letter-spacing:.02em}
+.sub{color:#cfe0d8;font-size:14.5px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);
+border:1px solid rgba(255,255,255,.22);color:#f3ecda;border-radius:999px;padding:4px 12px;font-size:12.5px}
+.chip b{color:#ffd9a8;font-weight:700}
+.lead{margin:18px 0 4px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brick);border-radius:12px;font-size:15px;color:#3b463f}
+.lead b{color:var(--brick)}
+nav.toc{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+nav.toc a{display:block;text-decoration:none;color:var(--pine);background:#efe7d5;border:1px solid var(--line);
+border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:600;line-height:1.45}
+nav.toc a span{display:block;font:600 11px/1.2 ui-monospace,Consolas,monospace;color:var(--brick);letter-spacing:.08em;margin-bottom:2px}
+section.part{margin-top:26px}
+.sechead{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--pine);padding-bottom:6px;margin-bottom:14px}
+.sechead .n{font:800 20px/1 ui-monospace,Consolas,monospace;color:var(--brick)}
+.sechead h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;margin:0;color:var(--pine);font-weight:800}
+.line{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+.av{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-weight:800;font-size:14px;margin-top:2px;user-select:none}
+.line.q .av{background:#f3d9c8;color:#8f3624;border:1.5px solid #d9a48c}
+.line.a .av{background:#cfe3d9;color:#17453a;border:1.5px solid #8fb7a6}
+.bub{flex:1;border-radius:14px;padding:10px 14px;font-size:15.5px;position:relative}
+.line.q .bub{background:#fbf1e6;border:1px solid #e7cdb6}
+.line.a .bub{background:#fbf8ef;border:1px solid var(--line)}
+.who{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:2px}
+.line.q .who{color:#a6402c}
+.line.a .who{color:#1e5b4d}
+.line .bub p{margin:0}
+.bub strong{font-weight:800;color:#0b0f0e}
+.bub strong.key{background:linear-gradient(transparent 60%,#f3d98c 60%)}
+.note{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note h3{margin:0 0 8px;font-size:16px;color:var(--pine);font-family:"Noto Serif SC","Songti SC",serif}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:6px 0;font-size:14.5px}
+.note.trap{border-left:5px solid var(--brick)}
+.note.exam{border-left:5px solid var(--gold)}
+.exam-q{font-weight:700;color:#6f3a12;margin:8px 0 2px}
+.exam-a{color:#4a554e;font-size:14px;margin:0 0 8px}
+footer{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.next{color:var(--pine);font-weight:700}
+@media(max-width:520px){h1{font-size:25px}header.top{padding:24px 16px 20px}.bub{font-size:15px;padding:9px 12px}.av{flex-basis:30px;width:30px;height:30px;font-size:13px}}
+@media print{header.top{background:#14332d !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}}
+</style></head>
+<body>
+<header class="top">
+  <div class="wrap" style="padding:0">
+    <div class="kicker">Multi-Omics · Study Podcast · Episode 09</div>
+    <h1>表观遗传调控基础与组蛋白修饰</h1>
+    <p class="sub">《多组学导论》期末复习 · 双人一问一答（文稿 · 详细版）</p>
+    <div class="chips"><span class="chip">🎙 <b>第 09 讲</b></span><span class="chip">👩‍🏫 <b>黄丹丹</b> 教授 · 2026-11-19</span><span class="chip">⏱ <b>约 21 分钟</b></span><span class="chip">🧑‍🎓 <b>零基础</b> 对话版</span><span class="chip">❓ 3 道章末必考</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <p class="lead">这一期进入 <b>黄丹丹老师的表观遗传</b>：从同卵双胞胎为什么越老差异越大，讲到<b>核小体、六种关键组蛋白修饰、Writer/Eraser/Reader、二价启动子</b>。黄老师把一张图称为“这节课最重要的内容”——六种修饰在增强子、启动子、基因体、抑制区的分布，必须能画出来、讲清楚。</p>
+  <nav class="toc"><a href="#p1"><span>PART 01</span>开场三问：什么才算表观遗传？</a><a href="#p2"><span>PART 02</span>核小体：所有组蛋白修饰都发生在这个线轴上</a><a href="#p3"><span>PART 03</span>最重要的一张图：六种关键组蛋白修饰</a><a href="#p4"><span>PART 04</span>Writer、Eraser、Reader：谁写、谁擦、谁读？</a><a href="#p5"><span>PART 05</span>二价域、技术陷阱与表观药物</a></nav>
+  <section class="part" id="p1"><div class="sechead"><span class="n">01</span><h2>开场三问：什么才算表观遗传？</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，第九讲换老师了？黄丹丹老师一上来没有先念定义？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，11 月 19 日黄丹丹老师开讲<strong>表观遗传</strong>。她先抛出一个问题：同卵双胞胎的 DNA 几乎一样，为什么年龄越大差异越明显？还有，肝细胞和神经元来自同一个受精卵、基因组一样，为什么一个分泌白蛋白，一个长成树突？答案不在 DNA 序列里，而在“哪些基因被打开、表达多少”这个调控层，这就是表观遗传。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>表观遗传的定义要抓哪几个关键词？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>三个：DNA 碱基序列不发生改变；基因表达发生改变；这种改变可以遗传。同时它还是可逆的、能响应环境的。所以点突变、染色体易位、拷贝数变异都不算表观遗传，因为它们改变了 DNA 序列或结构。这是判断题最常设的坑。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>除了双胞胎，老师还举了什么例子？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>蜜蜂：蜂王和工蜂基因组相同，命运完全不同，靠的是 DNA 甲基化等表观调控；还有大鼠的母性舔舐行为会影响子代应激相关基因的甲基化。表观遗传的意义就是连接基因型和环境，发育、细胞分化、衰老、肿瘤、环境暴露都离不开它。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>这门课重点关注哪两条主线？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师原话：“<strong class="key">第一条是组蛋白修饰，DNA 缠在组蛋白上，组蛋白尾部化学修饰决定染色质开放还是关闭，最终决定基因是否表达、表达程度怎么样；第二条是转录因子，决定哪个基因被打开。</strong>”你答题先写这两条主线，再展开细节，逻辑就清楚了。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，表观遗传的“可遗传”和“可逆”会不会矛盾？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不矛盾。可遗传说的是细胞分裂时，这套修饰模式可以通过 DNA 甲基化、组蛋白修饰的复制和反馈环路传给子代细胞；可逆说的是它没有改变 DNA 序列，所以可以被擦除、重写，随环境或发育信号改变。像给书页贴便签：书上的字没变，但便签告诉细胞这一页读不读；便签可以传给下一批读者，也可以被撕掉重贴。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>表观遗传主要研究哪几类机制？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>常见的有 DNA 甲基化、组蛋白修饰、染色质重塑和<strong>核小体</strong>定位，还有非编码 RNA 调控。DNA 甲基化主要发生在 CpG 二核苷酸的胞嘧啶第五位碳上，<strong>启动子</strong>区高甲基化常和基因沉默相关；组蛋白修饰是这节课的主线；染色质重塑复合物用 ATP 的能量改变核小体位置；非编码 RNA 可以招募沉默复合物。答题时先列这四类，再展开组蛋白修饰。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>除了同卵双胞胎，还有哪些经典例子能说明表观遗传？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>比如 X 染色体失活：女性有两条 X 染色体，胚胎发育早期会随机把其中一条高度压缩成巴氏小体，变成<strong>兼性异染色质</strong>，这条染色体上的基因大部分沉默；还有基因组印记：有些基因只表达父源或母源那个拷贝，另一份被表观沉默；蜜蜂的蜂王和工蜂基因组相同，但喂养和表观修饰不同导致命运分化。这些例子都说明：基因型相同，表达模式可以不同。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那表观遗传和遗传突变怎么区分？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>看有没有改变 DNA 序列或结构。点突变、插入缺失、染色体易位、拷贝数变异改变了 DNA 的“字”或“页数”，属于遗传或基因组改变；表观遗传是字没变，但读法变了。考试里如果题目出现“DNA 序列不变、表达改变、可遗传”这三个关键词，就选表观遗传；出现“碱基替换、染色体断裂重排”，就不是。</p></div></div></section><section class="part" id="p2"><div class="sechead"><span class="n">02</span><h2>核小体：所有组蛋白修饰都发生在这个线轴上</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那先看<strong>核小体</strong>，老师讲得很细。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>染色质的基本单位是核小体。它由四种核心组蛋白 <strong>H2A</strong>、<strong>H2B</strong>、<strong>H3</strong>、<strong>H4</strong> 各两个分子组成<strong>八聚体</strong>，外面缠绕大约 <strong>147 bp</strong> 的 DNA，大约 <strong>1.65 圈</strong>。这里有两个坑：第一，<strong>H1</strong> 不在八聚体里，它是<strong>连接组蛋白</strong>，结合在核小体之间的连接 DNA 上，参与更高一级压缩；第二，138、147 这类数字别记混，核心是约 147 bp。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>组蛋白尾巴是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>H3、H4 的 N 端尾部伸出核小体外面，可以被乙酰化、甲基化、磷酸化、泛素化等修饰。不同位点、不同修饰组合形成所谓的组蛋白密码。注意还有组蛋白变体，比如 H2A.Z、H3.3、CENP-A，它们替换核心组蛋白、改变核小体性质，这和“组蛋白修饰”不是一回事。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>染色质状态分几种？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>两种基本状态：松散开放的常染色质，转录活跃；高度压缩的异染色质，转录沉默。组蛋白修饰就是通过改变开放或压缩来影响基因表达。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师反复强调的那张图是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>六种关键组蛋白修饰在基因组上的分布。她说：“小节的图是这节课最重要的一个内容，所以大家去记一下。这张图你要了解清楚了，这节课的基本知识就差不多了。”下一节课收尾她又强调了一遍，所以这是本章第一必背。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>核小体的结构，能不能讲得更形象一点？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>把 DNA 想成一根长线，组蛋白八聚体像一个线轴：H2A、H2B、H3、H4 各两个分子拼成核心，线在上面缠大约一点六五圈，长度约一百四十七个碱基。核小体之间有一小段连接 DNA，组蛋白 H1 结合在连接 DNA 和核小体出入口的位置，帮线继续盘绕成更紧的结构。H1 不属于核心八聚体，这是选择题最爱考的坑。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>组蛋白尾巴上的修饰为什么能调控基因？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>组蛋白尾巴伸在核小体外面，可以被各种酶加上或去掉化学基团。乙酰化会中和赖氨酸的正电荷，削弱组蛋白和带负电 DNA 之间的吸引，染色质变松，转录机器更容易进入；甲基化不改电荷，但会改变谁能识别这段染色质：有的甲基化标记招募激活蛋白，有的招募沉默复合物。所以修饰像一套密码，关键不是化学基团本身，而是它被谁读、读出什么后果。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>常染色质和异染色质怎么区分？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>常染色质比较松散，基因密度高、转录活跃，复制较早；异染色质高度压缩，转录沉默，复制较晚。异染色质又分组成型和兼性：组成型像着丝粒、端粒、重复序列区域，长期封死；兼性像失活的 X 染色体或发育调控基因，平时沉默，但在特定发育阶段可以被打开。这种“可以打开”的兼性状态，正好对应 <strong>H3K27me3</strong> 和 Polycomb 调控。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>组蛋白变体和组蛋白修饰有什么区别？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>变体是换零件：比如 H2A.Z、H3.3、CENP-A 替换原来的核心组蛋白，改变核小体的稳定性和定位；修饰是给原有组蛋白加化学基团，比如乙酰化、甲基化。两者都能影响染色质状态，但一个是换蛋白，一个是改化学标记。考试如果问“组蛋白变体算不算组蛋白修饰”，要说不算。</p></div></div></section><section class="part" id="p3"><div class="sechead"><span class="n">03</span><h2>最重要的一张图：六种关键组蛋白修饰</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那按位置怎么记这六种？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>按四个位置记最不容易乱。<strong>增强子</strong>：<strong>H3K4me1</strong> 是增强子标志，<strong>H3K27ac</strong> 是活性标志。<strong>启动子</strong>：<strong>H3K4me3</strong> 是活跃启动子，H3K27ac 也出现在活性启动子。<strong>基因体</strong>：<strong>H3K36me3</strong>，是 RNA 聚合酶二转录延伸的标志，常在后段更明显。抑制区：<strong>H3K27me3</strong> 和 <strong>H3K9me3</strong>。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>H3K27me3 和 H3K9me3 怎么区分？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>H3K27me3 是 PRC2 或 Polycomb 催化的，主要出现在<strong>兼性异染色质</strong>和发育调控基因的沉默区，可逆；H3K9me3 主要出现在重复序列、着丝粒周围、端粒等<strong>组成型异染色质</strong>，通过 HP1 识别，比较稳定。一个是“可关可开”的发育基因，一个是“长期封死”的结构区域。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>组合判断怎么背？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>活性增强子等于 H3K4me1 加 H3K27ac；待命增强子等于 H3K4me1 高、H3K27ac 低；活性启动子等于 H3K4me3 加 H3K27ac；<strong>二价</strong>或待命启动子等于 H3K4me3 加 H3K27me3；转录延伸看 H3K36me3；兼性抑制看 H3K27me3；组成型抑制看 H3K9me3。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么老师说要记组合，而不是背单个名字？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为同一个修饰在不同位置意义不一样。只有 H3K4me1 不能叫活性增强子，必须加 H3K27ac；只有 H3K4me3 也不一定是活性启动子，可能同时带 H3K27me3 处于待命。老师说现在大型国际表观项目测的主要也是这六种，因为六种组合基本能判断增强子、启动子、抑制区和延伸区；经费有限时，多数课题也从这六种里挑几种做。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>这里最容易丢分的是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>三点：第一，甲基化不是一律抑制，K4me3 和 K36me3 偏激活，K27me3 和 K9me3 才偏抑制；第二，<strong>H1</strong> 不在<strong>八聚体</strong>里；第三，H3K36me3 是基因体，不是启动子。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>六种标记为什么偏偏是这六种？它们各自的核心作用是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为这六种能覆盖基因组上最常见的调控状态。H3K4me3 标出活跃启动子；H3K4me1 标出增强子；H3K27ac 是乙酰化，标出活性启动子和活性增强子；H3K36me3 跟着 RNA 聚合酶二走，标出转录延伸的基因体；H3K27me3 是 Polycomb 抑制，标出兼性异染色质和待命基因；H3K9me3 标出组成型异染色质。你把它们按“启动子、增强子、基因体、抑制区”四列排开，就不会乱。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么活跃启动子是 H3K4me3 加 H3K27ac，而待命启动子是 H3K4me3 加 H3K27me3？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>启动子要打开需要两类信息：H3K4me3 像“这里准备转录”的定位标记；H3K27ac 像“现在真的开工”的激活标记。如果同时带了 H3K27me3，就像刹车和油门都踩着，基因处于待命或二价状态，发育信号来了再决定往哪边走。所以看组蛋白修饰不能只看一个，要看组合。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>H3K27me3 和 H3K9me3 都是抑制，为什么还要分两种？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为它们的调控方式不同。H3K27me3 由 Polycomb 复合物 PRC2 催化，主要盖在发育调控基因的启动子区，是可逆的兼性沉默，干细胞分化和胚胎发育时经常动态变化；H3K9me3 由 SUV39H 家族催化，结合 HP1，富集在着丝粒周围、端粒和重复序列，属于比较稳定的组成型异染色质。一个是可开可关的开关，一个是长期封存的锁。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>H3K36me3 为什么在基因体而不是启动子？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>H3K36me3 是 <strong>SETD2</strong> 等酶在 RNA 聚合酶二延伸过程中加上去的，所以它跟着转录走的聚合酶，沿基因体分布，常在基因后段更明显。它和转录延伸、防止内部隐性起始位点有关。考试里如果题目问延伸区标志，就写 H3K36me3；问启动子就写 H3K4me3 和 H3K27ac；问增强子就写 H3K4me1 和 H3K27ac。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么说甲基化不能一律当抑制？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为同一个甲基基团加在不同氨基酸位点上，招募的阅读蛋白不同。H3K4me3 和 H3K36me3 与激活、延伸相关；H3K27me3 和 H3K9me3 偏抑制。所以答题不能写“甲基化抑制基因”，要写清楚“哪个位点的甲基化、在什么区域、和什么修饰组合”。这句话是黄老师反复强调的得分点。</p></div></div></section><section class="part" id="p4"><div class="sechead"><span class="n">04</span><h2>Writer、Eraser、Reader：谁写、谁擦、谁读？</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>组蛋白修饰是谁加上去、谁去掉、谁识别的？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p><strong>Writer</strong> 写入，<strong>Eraser</strong> 擦除，<strong>Reader</strong> 阅读。Writer 里，乙酰转移酶 HAT 比如 <strong>p300</strong>、<strong>CBP</strong> 写 <strong>H3K27ac</strong>；甲基转移酶 KMT 里，<strong>MLL</strong> 或 COMPASS 写 <strong>H3K4me3</strong>，PRC2 或 <strong>EZH2</strong> 写 <strong>H3K27me3</strong>，<strong>SUV39H1</strong> 写 <strong>H3K9me3</strong>，<strong>SETD2</strong> 写 <strong>H3K36me3</strong>。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>Eraser 和 Reader 呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>Eraser 里，<strong>HDAC</strong> 去乙酰，<strong>KDM</strong> 去甲基，比如 LSD1、KDM6A/UTX 去掉 H3K27me3。Reader 识别并结合修饰、招募下游效应蛋白：<strong>溴结构域</strong>识别乙酰化，染色质<strong>色结构域</strong>识别甲基化，比如 HP1 读 H3K9me3，PRC1 读 H3K27me3，PHD 指环读 H3K4me3。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>要背几十个酶吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不用，老师划了范围：“关于 writer 跟 eraser 的话，不会考六种组蛋白之外的这些 writer 和 eraser，最多就是考一下 K27ac、K4me1 和 K4me3 这种。”所以把 p300/CBP、HDAC、MLL、EZH2、SUV39H1、SETD2 这些代表记住，能串成“修饰、writer、eraser、reader、功能”一条链就行。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>比如 H3K27ac 怎么串？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>H3K27ac 由 p300/CBP 写，HDAC 擦除，溴结构域阅读，标记活性<strong>增强子</strong>和活性<strong>启动子</strong>。这样答比孤立背名字好得多。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>Writer、Eraser、Reader 三个词，能不能用写字和擦字来理解？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>可以。Writer 是写入酶：乙酰转移酶把乙酰基加到赖氨酸上，甲基转移酶把甲基加到赖氨酸或精氨酸上；Eraser 是擦除酶：HDAC 去乙酰，KDM 去甲基；Reader 是阅读器：它不改变修饰，而是识别修饰并招募下游蛋白，把化学标记翻译成功能。三者配合，组蛋白修饰才是动态可调的。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>代表酶要背到什么程度？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师划了范围，不会考六种修饰之外的一堆酶名。你要记的代表有：p300/CBP 写 H3K27ac，HDAC 擦除乙酰化；MLL 或 COMPASS 写 H3K4me3，EZH2 或 PRC2 写 H3K27me3，SUV39H1 写 H3K9me3，SETD2 写 H3K36me3；KDM6A/UTX 和 LSD1 能去甲基。Reader 里，溴结构域读乙酰化，染色质色结构域读甲基化，PHD 指环读 H3K4me3，HP1 读 H3K9me3，PRC1 读 H3K27me3。后面这些能认几个算几个，核心是知道有 reader 这一类。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么 p300/CBP 写 H3K27ac 常被当成活性标志？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为 p300/CBP 会被增强子和启动子上的转录因子招募，在附近加上乙酰基；乙酰化让染色质变松，又招募含溴结构域的蛋白，比如 BET 家族，进一步促进转录。所以 H3K27ac 高往往说明这个增强子或启动子正在活跃工作。反过来说，HDAC 抑制可以让乙酰化升高，有些肿瘤治疗药物就是利用这一点。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>答题时怎么把“修饰、酶、功能”串成一条链？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>用 H3K27ac 举例：p300/CBP 写入乙酰基，HDAC 擦除，溴结构域蛋白阅读，结果是染色质松散、增强子和启动子活性升高。再比如 H3K27me3：EZH2 或 PRC2 写入，KDM6A 或 UTX 擦除，PRC1 等阅读，结果是发育基因被沉默。按“谁写、谁擦、谁读、什么后果”四格答，既准确又有逻辑。</p></div></div></section><section class="part" id="p5"><div class="sechead"><span class="n">05</span><h2>二价域、技术陷阱与表观药物</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>二价域</strong>是什么？老师用了 Pause 这个词。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>二价域就是同一个<strong>启动子</strong>区域同时带有激活的 <strong>H3K4me3</strong> 和抑制的 <strong>H3K27me3</strong>，多见于发育调控基因，处于 <strong>poised</strong> 待命状态。分化信号来了，去掉抑制标记就变成 active，去掉激活标记就变成 repressed。老师用“Pause 状态”形容：同时携带激活和抑制标记，随时可以转向。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>这里有个技术陷阱？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，<strong>ChIP-seq</strong> 是细胞<strong>群体平均</strong>信号。在群体里同时检测到 H3K4me3 和 H3K27me3，可能是不同细胞分别带一种修饰，不等于同一个<strong>核小体</strong>上共存。要证明同一细胞共存，需要单细胞或连续 ChIP 等证据。这是问答题很容易忽略的一点。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>染色质状态可以怎么粗分？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>三类：active，带 H3K4me3 或 <strong>H3K27ac</strong>；poised 或 bivalent，带 H3K4me3 加 H3K27me3；repressed，带 H3K27me3 或 <strong>H3K9me3</strong>。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>表观药物</strong>呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>了解即可：DNMT 抑制剂阿扎胞苷、地西他滨；<strong>HDAC</strong> 抑制剂伏立诺他；<strong>EZH2</strong> 抑制剂；BET 抑制剂。如果问<strong>表观遗传</strong>与肿瘤，可以补一句：表观修饰可逆，所以表观药物可以重新激活被沉默的抑癌基因。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>最后用一道思考题收尾：同卵双胞胎 DNA 一样，为什么越老差异越大？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为环境、生活方式、随机因素会不断改变 DNA 甲基化、组蛋白修饰和染色质状态，这些变化累积起来，让两个原本相同的基因组表达出不同的基因模式。判断表观遗传就看三条：DNA 序列不变、表达改变、可遗传；点突变或染色体易位都不算。这就是黄老师开场三问的核心。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>二价域为什么在发育里这么重要？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>很多发育调控基因在干细胞里既不能完全打开，也不能彻底关死，否则细胞失去分化潜能。二价域就像把车挂在空挡、发动机保持启动：H3K4me3 保留打开的可能性，H3K27me3 防止提前表达；分化信号来了，往激活方向去就擦掉 H3K27me3，往抑制方向去就擦掉 H3K4me3。所以<strong>二价</strong>状态是“待命”，不是单纯的沉默。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么常规 ChIP-seq 看到 H3K4me3 和 H3K27me3 同时存在，不一定是同一细胞？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为常规 ChIP-seq 是把成千上万个细胞混在一起测的，得到的是群体平均信号。如果百分之五十的细胞只有 H3K4me3，另外百分之五十只有 H3K27me3，混在一起也会显示两种信号都有。要证明同一个细胞、同一个启动子上真的共存，需要单细胞染色质分析、连续 ChIP 或带标签的等位分析。这是答题时体现严谨性的关键一句。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>染色质状态的三分类怎么用？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>最简单的三分类：active 带 H3K4me3 或 H3K27ac，表示活跃启动子或<strong>增强子</strong>；poised 带 H3K4me3 加 H3K27me3，表示待命；repressed 带 H3K27me3 或 H3K9me3，表示抑制。更复杂的表观基因组注释会用更多组合，比如 ChromHMM 把基因组分成十几种状态，但考试先把这三类说清楚。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>表观药物为什么能用来治肿瘤？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为肿瘤里常有抑癌基因被异常甲基化或异常组蛋白修饰沉默，但这些沉默是可逆的。DNA 甲基转移酶抑制剂阿扎胞苷、地西他滨可以去甲基化；HDAC 抑制剂伏立诺他可以升高组蛋白乙酰化；EZH2 抑制剂可以降低 H3K27me3；BET 抑制剂阻断<strong>溴结构域</strong>阅读。它们能让被沉默的基因重新表达，但只要求了解名称和逻辑，不用背临床细节。</p></div></div></section>
+  <div class="note">
+    <h3>✅ 本期小抄 · 本章必背</h3>
+    <ul><li>表观遗传：DNA 碱基序列不变、基因表达改变、可遗传，同时可逆、能响应环境；点突变、染色体易位、拷贝数变异改变了 DNA 序列或结构，不属于表观遗传。</li><li>核小体：H2A、H2B、H3、H4 各两个分子组成八聚体，约 147 bp DNA 缠约 1.65 圈；H1 是连接组蛋白，结合在核小体之间的连接 DNA 上，不属于八聚体。</li><li>六种关键修饰的位置：H3K4me3 在活跃启动子；H3K4me1 在增强子；H3K27ac 在活性增强子和活性启动子；H3K36me3 在基因体；H3K27me3 在兼性异染色质；H3K9me3 在组成型异染色质。</li><li>组合判断：H3K4me3 加 H3K27ac 是活性启动子；H3K4me3 加 H3K27me3 是二价待命启动子；H3K4me1 加 H3K27ac 是活性增强子；只有 H3K4me1 高、H3K27ac 低是待命增强子。</li><li>Writer 写入：p300/CBP 写 H3K27ac，MLL 写 H3K4me3，EZH2 写 H3K27me3，SUV39H1 写 H3K9me3，SETD2 写 H3K36me3；Eraser 擦除：HDAC 去乙酰，KDM 去甲基；Reader 阅读：溴结构域读乙酰化，色结构域读甲基化。</li><li>二价域：同一个启动子同时带 H3K4me3 和 H3K27me3，处于 poised 待命状态，分化时可以转向激活或抑制；ChIP-seq 是群体平均，同时检出两种标记不等于同一细胞共存。</li></ul>
+  </div>
+  <div class="note trap">
+    <h3>⚠️ 易错点 · 别在这里丢分</h3>
+    <ul><li><b>把点突变或染色体易位算成表观遗传</b>——它们改变了 DNA 序列或结构，不是表观遗传。</li><li><b>把 H1 算进核小体八聚体</b>——核心八聚体只有 H2A/H2B/H3/H4 各两个，H1 是连接组蛋白。</li><li><b>把单独 H3K4me1 当成活性增强子</b>——只有 H3K4me1、没有 H3K27ac 是待命或启动状态的增强子。</li><li><b>把甲基化一律当抑制</b>——H3K4me3 和 H3K36me3 与激活、延伸相关，H3K27me3 和 H3K9me3 才偏抑制。</li><li><b>把 H3K27me3 和 H3K9me3 混为一谈</b>——前者是 Polycomb 兼性抑制、可逆；后者是重复序列和着丝粒周围组成型异染色质，较稳定。</li><li><b>把 H3K36me3 说成启动子标志</b>——它在转录基因的基因体，常在后段更明显，是聚合酶延伸标志。</li></ul>
+  </div>
+  <div class="note exam">
+    <h3>✍️ ✍️ 三道上考场前要能默写的题</h3>
+    <p class="exam-q">1. 六种关键组蛋白修饰分别富集在哪些区域、代表什么？怎样用它们判断增强子、启动子、转录延伸区与抑制区？</p><p class="exam-a">答题骨架：H3K4me3 在活跃启动子，H3K4me1 在增强子，H3K27ac 在活性增强子和启动子，H3K36me3 在基因体，H3K27me3 在兼性抑制区，H3K9me3 在组成型异染色质。组合判断：K4me3 加 K27ac 是活性启动子，K4me3 加 K27me3 是二价启动子，K4me1 加 K27ac 是活性增强子，单 K4me1 是待命增强子。</p><p class="exam-q">2. 试论述组蛋白修饰的写入、擦除、阅读体系，并说明为什么不能把某种修饰简单地归为激活或抑制。</p><p class="exam-a">答题骨架：Writer 加修饰，如 p300/CBP 写 H3K27ac、MLL 写 H3K4me3、EZH2 写 H3K27me3；Eraser 去修饰，如 HDAC 去乙酰、KDM 去甲基；Reader 识别修饰并招募效应蛋白，如溴结构域读乙酰、色结构域读甲基。同一种甲基化在不同位点意义不同，K4me3 和 K36me3 偏激活，K27me3 和 K9me3 偏抑制，要结合位置和组合判断。</p><p class="exam-q">3. 表观遗传改变与 DNA 序列改变有什么区别？看到一种组蛋白修饰，是否就证明了状态可以稳定遗传？</p><p class="exam-a">答题骨架：表观遗传不改变 DNA 序列，但改变表达，并且可以遗传、可逆、响应环境；突变、易位、拷贝数变化改变了序列或结构。看到一种修饰只能说明这个细胞群体里富集该标记，不能单独证明稳定遗传，还要看上清下代传递、 DNA 甲基化、反馈环路和功能实验。</p>
+  </div>
+  <footer>
+    <span>多组学导论 · 对话播客文稿｜依据《多组学导论-期末复习手册》第 09 讲整理</span>
+    <span class="next">下一讲预告：组蛋白修饰检测与分析——ChIP-seq、CUT&amp;Tag 与质控三指标 →</span>
+  </footer>
+</div>
+</body></html>

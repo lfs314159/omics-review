@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>染色质开放性组学：ATAC-seq 原理与信号｜多组学导论·对话播客文稿</title>
+<style>
+:root{--paper:#f4eedf;--card:#fbf8ef;--ink:#1f2a26;--muted:#6b7a72;--pine:#173b34;--pine2:#23574c;
+--brick:#a6402c;--gold:#b7791f;--line:#ded3bd;--teal:#0f6b5c;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 56px}
+header.top{background:linear-gradient(160deg,#14332d 0%,#1d4a40 60%,#275a4d 100%);color:#f3ecda;
+padding:30px 22px 26px;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(20,51,45,.18)}
+.kicker{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.16em;color:#e7b98a;text-transform:uppercase}
+h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:30px;line-height:1.3;margin:10px 0 6px;font-weight:800;letter-spacing:.02em}
+.sub{color:#cfe0d8;font-size:14.5px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);
+border:1px solid rgba(255,255,255,.22);color:#f3ecda;border-radius:999px;padding:4px 12px;font-size:12.5px}
+.chip b{color:#ffd9a8;font-weight:700}
+.lead{margin:18px 0 4px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brick);border-radius:12px;font-size:15px;color:#3b463f}
+.lead b{color:var(--brick)}
+nav.toc{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+nav.toc a{display:block;text-decoration:none;color:var(--pine);background:#efe7d5;border:1px solid var(--line);
+border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:600;line-height:1.45}
+nav.toc a span{display:block;font:600 11px/1.2 ui-monospace,Consolas,monospace;color:var(--brick);letter-spacing:.08em;margin-bottom:2px}
+section.part{margin-top:26px}
+.sechead{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--pine);padding-bottom:6px;margin-bottom:14px}
+.sechead .n{font:800 20px/1 ui-monospace,Consolas,monospace;color:var(--brick)}
+.sechead h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;margin:0;color:var(--pine);font-weight:800}
+.line{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+.av{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-weight:800;font-size:14px;margin-top:2px;user-select:none}
+.line.q .av{background:#f3d9c8;color:#8f3624;border:1.5px solid #d9a48c}
+.line.a .av{background:#cfe3d9;color:#17453a;border:1.5px solid #8fb7a6}
+.bub{flex:1;border-radius:14px;padding:10px 14px;font-size:15.5px;position:relative}
+.line.q .bub{background:#fbf1e6;border:1px solid #e7cdb6}
+.line.a .bub{background:#fbf8ef;border:1px solid var(--line)}
+.who{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:2px}
+.line.q .who{color:#a6402c}
+.line.a .who{color:#1e5b4d}
+.line .bub p{margin:0}
+.bub strong{font-weight:800;color:#0b0f0e}
+.bub strong.key{background:linear-gradient(transparent 60%,#f3d98c 60%)}
+.note{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note h3{margin:0 0 8px;font-size:16px;color:var(--pine);font-family:"Noto Serif SC","Songti SC",serif}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:6px 0;font-size:14.5px}
+.note.trap{border-left:5px solid var(--brick)}
+.note.exam{border-left:5px solid var(--gold)}
+.exam-q{font-weight:700;color:#6f3a12;margin:8px 0 2px}
+.exam-a{color:#4a554e;font-size:14px;margin:0 0 8px}
+footer{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.next{color:var(--pine);font-weight:700}
+@media(max-width:520px){h1{font-size:25px}header.top{padding:24px 16px 20px}.bub{font-size:15px;padding:9px 12px}.av{flex-basis:30px;width:30px;height:30px;font-size:13px}}
+@media print{header.top{background:#14332d !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}}
+</style></head>
+<body>
+<header class="top">
+  <div class="wrap" style="padding:0">
+    <div class="kicker">Multi-Omics · Study Podcast · Episode 07</div>
+    <h1>染色质开放性组学：ATAC-seq 原理与信号</h1>
+    <p class="sub">《多组学导论》期末复习 · 双人一问一答（文稿 · 详细版）</p>
+    <div class="chips"><span class="chip">🎙 <b>第 07 讲</b></span><span class="chip">👨‍🏫 <b>高欣</b> 教授 · 2026-11-05</span><span class="chip">⏱ <b>约 19 分钟</b></span><span class="chip">🧑‍🎓 <b>零基础</b> 对话版</span><span class="chip">❓ 3 道章末必考</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <p class="lead">这一期讲 <b>ATAC-seq 的原理、信号和标准分析流程</b>：Tn5 转座酶为什么“哪露着切哪”、<b>9 bp 的错位切割</b>怎么变成正链 +4 负链 -5 的坐标校正、<b>片段长度分布图</b>怎么读出开放区与一个两个核小体，以及从 FASTQ 到 peak、motif、footprint 的每一步为什么存在。</p>
+  <nav class="toc"><a href="#p1"><span>PART 01</span>开场：为什么同一套 DNA，有的地方开、有的关？</a><a href="#p2"><span>PART 02</span>Tn5 的 9 bp 偏移：为什么切完还要挪坐标？</a><a href="#p3"><span>PART 03</span>片段长度分布：一张图判断建库成不成功</a><a href="#p4"><span>PART 04</span>信号图怎么读：TSS、增强子、基因体与 footprint</a><a href="#p5"><span>PART 05</span>完整分析流程：每一步为什么存在</a></nav>
+  <section class="part" id="p1"><div class="sechead"><span class="n">01</span><h2>开场：为什么同一套 DNA，有的地方开、有的关？</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，第七讲进入 ATAC-seq 了。老师开头为什么要先问“为什么要测染色质开不开放”？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为同样是那套 DNA，肝细胞能开白蛋白基因，神经元却不开。除了 DNA 甲基化和组蛋白修饰，还有一个更直观的层面：染色质到底松不松。松开的区域允许转录因子和 RNA 聚合酶结合，叫染色质可及性；高度压缩的异染色质就转录沉默。所以 ATAC-seq 测的是“哪些基因组区域是可及的”，由此推断启动子、<strong>增强子</strong>、沉默子，以及哪些转录因子可能在这里结合。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那检测可及性的方法有哪几个？怎么对比？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>四个名字。DNase-seq 用 DNase I 切裸露 DNA，是早期金标准，信号最准，但实验复杂、需要大量细胞。MNase-seq 用微球菌核酸酶切<strong>核小体</strong>之间的连接 DNA，专门测核小体占位。FAIRE-seq 用甲醛交联后苯酚抽提开放 DNA，背景高、分辨率低，现在少用。ATAC-seq 用改造的 <strong>Tn5 转座酶</strong>切开放 DNA，同时加接头，细胞量少、快速、灵敏、成本低，还能做单细胞，是当前主流。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师说 ATAC 是“哪露着切哪”，这个 <strong>Tn5</strong> 到底是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>Tn5 本来是一种转座酶，科学家把它改造后装上测序接头。它优先切裸露、没有核小体包裹的 DNA，在切口两端直接接上接头。所以 ATAC-seq 一步完成“切割加加接头”，比传统建库省很多步骤。老师原话：“<strong class="key">它就是测中间裸露的这一段，哪露着它就切哪，这个原理大家要先知道。</strong>”</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>所以 ATAC 测的是 DNA 片段，不是 RNA？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，这是第一个易错点。ATAC 测的是被 Tn5 切出来的 DNA 片段，所以比对时用常规 DNA 比对器，比如 <strong>BWA</strong> 或 <strong>Bowtie2</strong>，不是 RNA-seq 的剪接比对器。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，我还想确认一个概念：染色质开放是不是就等于这个基因正在转录？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不等于。开放只说明这段 DNA 没有被核小体紧密包住，转录因子和聚合酶进得去，是“有机会结合”；但基因是否真的转录，还要看有没有激活型转录因子、增强子有没有和启动子成环、组蛋白修饰是不是激活状态。你可以把开放想成房间门打开了，门开着不代表一定有人进去干活。ATAC 测的是门的开合状态，不是最终产物。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>四种方法能不能按“切什么、得到什么”再对比一次？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>可以。DNase-seq 用 DNase I 切开放区，得到开放 DNA 片段；MNase-seq 用微球菌核酸酶切连接 DNA，留下核小体保护片段，用来定位核小体；FAIRE-seq 靠苯酚抽提开放 DNA，背景高；ATAC-seq 用 Tn5 切开放区并直接加接头，得到的是两端带接头的开放 DNA 片段。前三个更像“切完再建库”，ATAC 把切和加接头合并成一步，所以快、省细胞，也能做单细胞。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>如果题目问“为什么 ATAC 成为主流”，怎么答才有层次？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>分三层：第一，原理上它和 DNase 一样测<strong>开放染色质</strong>；第二，操作上 Tn5 一步完成切割加接头，省去常规建库，起始细胞量少、时间短、成本低；第三，应用上它可以做 bulk，也可以做单细胞，还能和 RNA-seq、组蛋白修饰联合做多组学。最后补一句局限：线粒体污染、Tn5 序列偏好、需要完整细胞核，这样答案就完整了。</p></div></div></section><section class="part" id="p2"><div class="sechead"><span class="n">02</span><h2>Tn5 的 9 bp 偏移：为什么切完还要挪坐标？</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那为什么说 <strong>Tn5</strong> 切完以后还要把 reads 挪一下？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为 Tn5 不是单分子切，它以一个二聚体工作，两个切口之间有一个 <strong>9 bp</strong> 的错位，叫 staggered cut。也就是说正链和负链的切割点相差 9 个碱基。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>这 9 bp 怎么变成 +4 和 -5？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>我们通常用 read 的 5 撇端来代表开放位点。由于错位，正链的 5 撇端离真实切割中心偏了 <strong>4 bp</strong>，负链偏了 <strong>5 bp</strong>。所以分析时要把正链 reads 向右移 4 bp，把负链 reads 向左移 5 bp。不同软件的符号约定可能写成相反，但核心是让正负链的片段边界对齐到同一个真实切割中心。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>不校正会怎样？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>转录因子 <strong>footprint</strong> 和<strong>核小体</strong>边界会整体偏移。你本来想找蛋白占位留下的那个凹陷，结果坐标错开几个碱基，边界就糊了。老师把这一步叫 <strong>shift</strong> reads，常用 bedtools shift 来做。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>比对完还要过滤什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>三个过滤：去 <strong>PCR 重复</strong>、去线粒体 <strong>chrM</strong>、去 <strong>ENCODE 黑名单</strong>。线粒体要重点说，因为线粒体 DNA 没有核小体，Tn5 极容易切，chrM reads 占比高会浪费大量数据，还会干扰 <strong>peak</strong> calling。黑名单是基因组里已知的假阳性高信号区域，也要去掉。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么 ATAC 的过滤比普通 DNA 重测序多这么多？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为 ATAC 是转座酶切的片段，片段长短不一，又有线粒体这个“无核小体背景”的干扰。所以老师强调：ATAC 是 DNA 片段，比对用常规 DNA 工具；但它是转座酶切的，所以要有 shift 这一步；同时还要去线粒体、去重复、去黑名单。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>Tn5 的切割为什么会长成“二聚体加两个接头”这个样子？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>改造后的 <strong>Tn5 转座酶</strong>带着两段测序接头，形成二聚体，同时结合并切割 DNA 的两条链。因为两个切割位点在两条链上错开，相差九个碱基，所以切出来的片段两端接头位置也错开。它不需要像传统建库那样先打断 DNA、再补平、再加接头，而是通过转座反应把接头直接连到切开的 DNA 两端，所以整个过程特别简洁。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那 +4 和 -5 到底是在挪什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>挪的是 reads 的 5 撇端坐标。测序读段从片段的一端开始，正链 read 的 5 撇端和负链 read 的 5 撇端不在同一个切割中心上，相差九碱基。我们规定以正链向右四、负链向左五，把两端都往真实的切割中心对齐。注意不同软件可能写成 shift 的正负号相反，关键是理解“把正负链的 5 撇端对齐到同一个中心”，而不是死背符号。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>过滤那一步为什么还要专门去 ENCODE 黑名单？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>黑名单是 ENCODE 汇总的基因组上已知容易产生假高信号的区域，比如卫星重复序列、着丝粒附近或者比对多义性高的地方。这些区域即使没有真实开放，也会因为比对错误或序列重复堆出很高信号。如果你的 peak 大量落在这里，看起来显著，其实是假的。所以去黑名单和去 chrM、去 PCR 重复一样，是防止假阳性的必要步骤。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>做 shift 之前要不要先去重复？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>通常先比对、过滤低质量、去 PCR 重复和去线粒体，再做坐标校正和片段统计；具体先后不同流程可以略有差别，但目的不变：先用干净的 reads 代表真实切割事件，再校正坐标。答题写清“比对后去重复、去 chrM、去黑名单，再做 Tn5 偏移校正”即可，不必纠结工具顺序的小差异。</p></div></div></section><section class="part" id="p3"><div class="sechead"><span class="n">03</span><h2>片段长度分布：一张图判断建库成不成功</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>拿到数据以后，老师为什么先让大家看<strong>片段长度分布</strong>？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为 ATAC 的片段长度分布非常有特点，它不是装饰图，而是建库质量的硬指标。横轴是片段长度，纵轴是频率，你会看到几个周期性的峰。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>每个峰代表什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>小于 100 bp 的第一峰，对应没有<strong>核小体</strong>保护的开放区域，是核心信号。约 200 bp 的第二个峰，对应一个核小体保护的片段，因为核小体缠约 <strong>147 bp</strong> 的 DNA，再加上连接 DNA，大约 200 bp。约 400 bp 对应两个核小体，再往后 600 bp 是三个，一个接一个。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么会有周期？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为核小体像串珠一样排列，每个核小体缠 147 bp，连接区再加一点，就形成约 200 bp 的“阶梯”。所以片段长度分布直接告诉你：这个文库有没有完整的核小体结构。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>如果看不到周期呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师课后思考题就问：短片段对应什么？200、400 bp 峰呢？看不到核小体周期说明什么？答案是：看不到短片段峰，也没有 200、400 bp 周期，可能转座或建库失败，或者样本严重降解。这时后面再分析也没有意义。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师课堂原话是怎么形容的？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>她说：“第二个峰是核小体，这个没问题；后面随着这么多个谷，就是一个接一个核小体。第一个峰、第二个峰分别代表什么，要能解释。”所以你不仅要背数字，还要能指着图讲出来。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>片段长度除了质控，还有别的用途吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>有，它是后续 <strong>peak</strong> calling 的依据之一。ATAC 片段长短不一，MACS 建模时不能按 ChIP 那样估计一个固定的片段长度，所以常用固定 <strong>shift</strong> 和 <strong>--nomodel</strong>。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>核小体的周期为什么大约是一百八到两百个碱基，而不是一百四十七？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>一百四十七是 DNA 缠在组蛋白八聚体上的核心长度；两个核小体之间还有一段连接 DNA，长短因细胞和位点而异，平均几十个碱基。<strong>Tn5</strong> 切在连接区或者暴露的开放区，所以从一个切割位点到下一个核小体边界，再加上核小体本身，就形成大约两百的周期。因此图上是约两百、约四百、约六百的阶梯，不是精确到个位数。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>片段长度图除了看峰，还要看什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>看三件事：第一，有没有一百以下的短片段峰，它代表无核小体开放区，是 ATAC 的核心信号；第二，有没有两百、四百的周期，有周期说明核小体结构完整、建库成功；第三，短片段和有核小体片段的比例是否合理。如果只剩大片段、没有短片段，可能是透化不足或转座失败；如果短片段过多、周期消失，可能是样本降解或过度转座。答题写“用片段分布判断建库质量和核小体结构”就够了。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>这些片段长度会不会影响 peak calling？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>会。ChIP-seq 的片段长度相对集中，MACS 可以按生物学背景估计位移；ATAC 的片段从几十到几百都有，不能简单套用。所以常用固定 shift 并加 --nomodel，让软件按指定的片段范围去建模。片段长度分布还决定了你是只看短片段找开放区，还是把所有片段拿来建信号，这要在分析设计里说清楚。</p></div></div></section><section class="part" id="p4"><div class="sechead"><span class="n">04</span><h2>信号图怎么读：TSS、增强子、基因体与 footprint</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>有了 <strong>peak</strong> 之后，怎么从信号图里读出生物学？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师反复说，不要只记流程一二三四五，要能从信号图里读出信息。我们按位置看。第一，<strong>TSS</strong> 转录起始位点：启动子区开放，TSS 附近信号很高，中央因为转录因子和转录机器占位，可能出现一个凹陷，叫 <strong>footprint</strong>；两侧正一、负一<strong>核小体</strong>位置整齐。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>增强子</strong>长什么样？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>增强子通常是远离 TSS 的<strong>开放峰</strong>，两侧核小体定位不如启动子整齐。如果这个远端开放峰同时有 <strong>H3K4me1</strong> 和 <strong>H3K27ac</strong>，就更有把握是活跃增强子。注意：只有开放还不够，还要看组蛋白修饰和功能证据。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>基因体呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>基因体可以看到开放片段和规则的核小体信号，对应转录延伸。抑制区或异染色质则是核小体排列紧密，没有大的开放峰。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>转录因子 footprint 到底是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>转录因子结合在 DNA 上，把那一小段保护起来，<strong>Tn5</strong> 切不到，于是在一个开放峰中央出现一个信号凹陷，两侧信号高，像脚印踩在雪地里留下一个坑。CTCF 等位点也常见这种中心凹陷、两侧富集的特征。再结合 motif 富集，就能推断是哪个转录因子可能结合。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>把信号特征和生物学解释配对，是不是问答题最容易出彩的地方？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。看到 TSS 两侧规则核小体，就写启动子活跃；看到远端开放峰加 H3K4me1 和 H3K27ac，就写增强子；看到中心凹陷，就写转录因子可能直接结合。老师原话：“<strong class="key">这个特点和结果需要我们分析出来，拿到数据就靠我们做生信的人把它分析出来那个信息。</strong>”</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>TSS 富集图上的“正一、负一核小体”到底怎么理解？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>在活跃启动子附近，转录起始位点两边各有一个定位比较整齐的核小体，叫正一和负一核小体，中间是开放的启动子区。你画一个以 TSS 为中心的平均信号图，会看到中间一个强开放峰，两侧各有一个核小体信号峰。这个图既是生物学特征，也是质控指标：真正的 ATAC 文库应该在 TSS 附近明显富集，而不是全基因组平均分布。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>增强子和启动子的信号有什么不同？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>启动子通常就在 TSS 附近，信号尖锐、两侧核小体比较规则；增强子往往在远端，峰宽可能更宽，两侧核小体定位没那么整齐。但单靠 ATAC 很难百分百区分增强子和别的调控元件，所以要结合组蛋白修饰：活跃增强子常有 H3K4me1 和 H3K27ac，抑制或平衡状态的标记不同。这就是多组学相互印证的思路。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>footprint 为什么是一个凹陷？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>转录因子结合的那一小段 DNA 被蛋白占住了，Tn5 切不到；它两边的 DNA 还是暴露的，可以被切。所以测序信号在结合位点正中央下降，两边升高，看起来像一个脚印。把很多带有相同 motif 的位点叠加起来，凹陷会更清楚。注意 footprint 只是推断可能结合，要证明直接结合还需要 ChIP-seq、EMSA 或报告基因等实验。</p></div></div></section><section class="part" id="p5"><div class="sechead"><span class="n">05</span><h2>完整分析流程：每一步为什么存在</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>最后把整条流程串起来吧。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>八步。第一，质控：FastQC 看碱基质量和接头，去掉低质量和接头。第二，比对：<strong>BWA</strong> 或 <strong>Bowtie2</strong> 比到参考基因组。第三，比对后过滤：去 <strong>PCR 重复</strong>、去线粒体 <strong>chrM</strong>、去 <strong>ENCODE 黑名单</strong>，并统计比对率、<strong>TSS</strong> 区域 reads 占比。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>第四步就是 <strong>shift</strong>？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。第四，<strong>Tn5</strong> 偏移校正：正链加 4、负链减 5，用 bedtools shift；同时画<strong>片段长度分布</strong>做质控。第五，Peak calling：用 <strong>MACS2</strong> 或 <strong>MACS3</strong>，以局部非开放区域为背景，用 <strong>Poisson</strong> 模型判断 reads 是否显著富集；ATAC 常用固定位移和 <strong>--nomodel</strong>，可以 call narrow <strong>peak</strong>。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那 FRiP 和 TSS 富集在哪里用？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>它们是质控指标，要嵌在流程里看。FRiP 是落在 peak 里的 reads 占总 reads 的比例，越高说明信号越集中在开放区；TSS 富集看信号在转录起始位点附近是否显著富集。老师把 TSS 富集、FRiP、片段长度分布都列为重要指标，不能只看比对率。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>第六到第八步呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>第六，差异开放分析：比较两组或疾病与正常，用 DESeq2、DiffBind 等，控制测序深度和批次。第七，注释：把 peak 注释到最近基因、启动子、外显子、内含子、远端基因间区。第八，motif 与 <strong>footprint</strong>：用 HOMER、MEME 做 motif 富集，或者叠加信号看 footprint。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>注释到最近基因为什么要留个心眼？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为第 8 章会讲，大量开放 peak 并不调控最近的基因。最近基因注释只是最粗的起点，后面还要用相关性、Hi-C、eQTL、CRISPR 验证。这里先埋个伏笔。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师对整堂课的期望是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>她原话：“<strong class="key">希望大家不是单纯去记住有个什么 ATAC-seq、测了什么、分析流程一二三四五，而是基于理解去想为什么要这样做这个分析。</strong>”答题时，每写一步就补一句为什么：去线粒体因为无<strong>核小体</strong>易切，shift 因为 <strong>9 bp</strong> 错位，MACS2 因为找局部富集，motif 因为推断转录因子。这样才是理解型答案。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>把流程再按“质控—找峰—解释”三层整理一遍？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>第一层质控：FastQC 看原始碱基质量，去接头和低质量 reads；用 BWA 或 Bowtie2 比对到参考基因组；过滤 PCR 重复、chrM 和黑名单；做正链加四、负链减五的坐标校正；再画片段长度分布、TSS 富集和 FRiP。第二层找峰：用 MACS2 或 MACS3，以局部背景加 Poisson 模型判断富集，ATAC 常用固定 shift 和 --nomodel；多组样本先取 <strong>consensus peak</strong>，再定量并做差异开放分析。第三层解释：把 peak 注释到启动子、外显子、内含子、远端间区，做 motif 富集、footprint、通路和转录因子推断，最后和 RNA-seq、组蛋白修饰整合。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>FRiP 和 TSS 富集为什么不能只看一个？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>FRiP 是落在 peak 里的 reads 占总 reads 的比例，它看信号是不是集中在峰里；但一个文库如果只有很少几个峰，FRiP 可能很高，却不代表全基因组开放图谱好。TSS 富集看信号是否富集在转录起始位点，能反映启动子信号；片段长度分布看核小体结构。三个指标一起看，才能判断实验是否成功。它们没有唯一死阈值，要结合实验类型、细胞量和同类样本比较。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>差异开放分析为什么要先取 consensus peak？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为每个样本单独 call peak，边界和数量会有差异，直接比较会受峰定义影响。先把所有样本的峰合并成一个统一的 peak 集合，再统计每个样本在每个 peak 里的 reads，得到蛋白或样本乘 peak 的计数矩阵，然后用 DESeq2 或 DiffBind 这类工具做差异分析。这样比较的是同一个基因组区域在不同条件下的开放程度。最后再把差异 peak 注释到基因和通路。</p></div></div></section>
+  <div class="note">
+    <h3>✅ 本期小抄 · 本章必背</h3>
+    <ul><li>ATAC-seq 用改造后的 Tn5 转座酶优先切裸露、无核小体包裹的 DNA，并在切口两端同时加上测序接头，一步完成切割和建库。</li><li>Tn5 以二聚体错位切割，两个切口相差 9 bp；以 reads 的 5′ 端定位时，正链向右移 4 bp，负链向左移 5 bp，让正负链边界对齐真实的切割中心。</li><li>ATAC 测的是 DNA 片段，用 BWA 或 Bowtie2 比对；比对后要去线粒体 chrM、去 PCR 重复、去 ENCODE 黑名单。</li><li>片段长度分布：小于 100 bp 是无核小体开放片段，约 200 bp 对应单核小体，约 400 bp 对应双核小体，周期来自约 147 bp 缠绕 DNA 加连接 DNA。</li><li>MACS2 或 MACS3 用局部背景加 Poisson 模型 call peak；ATAC 片段长短不一，常用固定 shift 和 --nomodel，不能照搬 ChIP-seq 的动态位移估计。</li><li>信号读法：TSS 附近强开放峰、两侧有规则的正一负一核小体；远端开放峰若伴 H3K4me1 和 H3K27ac 更可能是活跃增强子；峰中央凹陷提示转录因子足迹。</li></ul>
+  </div>
+  <div class="note trap">
+    <h3>⚠️ 易错点 · 别在这里丢分</h3>
+    <ul><li><b>把 ATAC-seq 当成测 RNA</b>——它测的是被 Tn5 切出来的开放 DNA 片段，不是 RNA。</li><li><b>不做 +4 和 -5 校正</b>——转录因子 footprint 和核小体边界会整体偏移，后续定位都不准。</li><li><b>把片段长度分布当装饰图</b>——它是建库质量的硬指标；没有短片段峰和 200、400 bp 周期，说明实验可能失败。</li><li><b>忘记去线粒体</b>——线粒体 DNA 没有核小体，Tn5 极容易切，chrM reads 太多会浪费数据并干扰 peak calling。</li><li><b>把开放 peak 直接当成功能增强子</b>——开放只是可及，还要有 H3K4me1、H3K27ac、eRNA 或报告基因等功能证据。</li><li><b>以为 peak 注释给最近基因就找到了靶基因</b>——下一讲会讲，只有 24.3% 的开放峰调控最近基因。</li></ul>
+  </div>
+  <div class="note exam">
+    <h3>✍️ ✍️ 三道上考场前要能默写的题</h3>
+    <p class="exam-q">1. ATAC-seq 从原始 FASTQ 到 peak、motif 与 footprint 的标准分析流程是什么？每一步为什么这样做，尤其是 +4 和 -5 校正、去线粒体、MACS2、TSS 与 FRiP？</p><p class="exam-a">答题骨架：FastQC 质控 → BWA 或 Bowtie2 比对 → 去 PCR 重复、去 chrM、去黑名单 → 正链 +4 负链 -5 校正 → 片段长度分布和 TSS 富集、FRiP 质控 → MACS2 或 MACS3 局部背景加 Poisson 模型 call peak → 差异开放 → 注释 → motif 富集和 footprint。</p><p class="exam-q">2. Tn5 的 9 bp 偏移为什么必须校正？</p><p class="exam-a">答题骨架：Tn5 二聚体两个切口相差 9 bp；以 read 的 5′ 端代表开放位点时，正链和负链相对真实切割中心分别偏 4 bp 和 5 bp。不校正会让转录因子足迹和核小体边界整体错位，所以正链 +4、负链 -5，把两端对齐到同一中心。</p><p class="exam-q">3. ATAC-seq 的片段长度分布图怎么读？能说明什么？</p><p class="exam-a">答题骨架：横轴片段长度、纵轴频率：小于 100 bp 的峰来自无核小体保护的开放区，约 200 bp 是单核小体，约 400 bp 是双核小体，后面还有 600 bp 等周期峰。看到周期说明建库成功、核小体结构完整；看不到周期或短片段峰，说明转座或建库可能失败。</p>
+  </div>
+  <footer>
+    <span>多组学导论 · 对话播客文稿｜依据《多组学导论-期末复习手册》第 07 讲整理</span>
+    <span class="next">下一讲预告：ATAC 下游与多组学整合——一个 peak 到底调控哪个基因 →</span>
+  </footer>
+</div>
+</body></html>

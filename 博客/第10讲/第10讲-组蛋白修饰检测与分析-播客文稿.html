@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>组蛋白修饰检测与分析｜多组学导论·对话播客文稿</title>
+<style>
+:root{--paper:#f4eedf;--card:#fbf8ef;--ink:#1f2a26;--muted:#6b7a72;--pine:#173b34;--pine2:#23574c;
+--brick:#a6402c;--gold:#b7791f;--line:#ded3bd;--teal:#0f6b5c;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 56px}
+header.top{background:linear-gradient(160deg,#14332d 0%,#1d4a40 60%,#275a4d 100%);color:#f3ecda;
+padding:30px 22px 26px;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(20,51,45,.18)}
+.kicker{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.16em;color:#e7b98a;text-transform:uppercase}
+h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:30px;line-height:1.3;margin:10px 0 6px;font-weight:800;letter-spacing:.02em}
+.sub{color:#cfe0d8;font-size:14.5px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);
+border:1px solid rgba(255,255,255,.22);color:#f3ecda;border-radius:999px;padding:4px 12px;font-size:12.5px}
+.chip b{color:#ffd9a8;font-weight:700}
+.lead{margin:18px 0 4px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brick);border-radius:12px;font-size:15px;color:#3b463f}
+.lead b{color:var(--brick)}
+nav.toc{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+nav.toc a{display:block;text-decoration:none;color:var(--pine);background:#efe7d5;border:1px solid var(--line);
+border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:600;line-height:1.45}
+nav.toc a span{display:block;font:600 11px/1.2 ui-monospace,Consolas,monospace;color:var(--brick);letter-spacing:.08em;margin-bottom:2px}
+section.part{margin-top:26px}
+.sechead{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--pine);padding-bottom:6px;margin-bottom:14px}
+.sechead .n{font:800 20px/1 ui-monospace,Consolas,monospace;color:var(--brick)}
+.sechead h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;margin:0;color:var(--pine);font-weight:800}
+.line{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+.av{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-weight:800;font-size:14px;margin-top:2px;user-select:none}
+.line.q .av{background:#f3d9c8;color:#8f3624;border:1.5px solid #d9a48c}
+.line.a .av{background:#cfe3d9;color:#17453a;border:1.5px solid #8fb7a6}
+.bub{flex:1;border-radius:14px;padding:10px 14px;font-size:15.5px;position:relative}
+.line.q .bub{background:#fbf1e6;border:1px solid #e7cdb6}
+.line.a .bub{background:#fbf8ef;border:1px solid var(--line)}
+.who{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:2px}
+.line.q .who{color:#a6402c}
+.line.a .who{color:#1e5b4d}
+.line .bub p{margin:0}
+.bub strong{font-weight:800;color:#0b0f0e}
+.bub strong.key{background:linear-gradient(transparent 60%,#f3d98c 60%)}
+.note{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note h3{margin:0 0 8px;font-size:16px;color:var(--pine);font-family:"Noto Serif SC","Songti SC",serif}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:6px 0;font-size:14.5px}
+.note.trap{border-left:5px solid var(--brick)}
+.note.exam{border-left:5px solid var(--gold)}
+.exam-q{font-weight:700;color:#6f3a12;margin:8px 0 2px}
+.exam-a{color:#4a554e;font-size:14px;margin:0 0 8px}
+footer{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.next{color:var(--pine);font-weight:700}
+@media(max-width:520px){h1{font-size:25px}header.top{padding:24px 16px 20px}.bub{font-size:15px;padding:9px 12px}.av{flex-basis:30px;width:30px;height:30px;font-size:13px}}
+@media print{header.top{background:#14332d !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}}
+</style></head>
+<body>
+<header class="top">
+  <div class="wrap" style="padding:0">
+    <div class="kicker">Multi-Omics · Study Podcast · Episode 10</div>
+    <h1>组蛋白修饰检测与分析</h1>
+    <p class="sub">《多组学导论》期末复习 · 双人一问一答（文稿 · 详细版）</p>
+    <div class="chips"><span class="chip">🎙 <b>第 10 讲</b></span><span class="chip">👩‍🏫 <b>黄丹丹</b> 教授 · 2026-11-26</span><span class="chip">⏱ <b>约 21 分钟</b></span><span class="chip">🧑‍🎓 <b>零基础</b> 对话版</span><span class="chip">❓ 3 道章末必考</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <p class="lead">这一期讲 <b>怎么检测组蛋白修饰、怎么判断数据好坏</b>：ChIP-seq 五步流程和 Input、IgG 两种对照的区别，判断质量的<b>三指标加 IGV</b>，MACS2 或 MACS3 怎么 call narrow 和 broad peak，以及什么时候必须用 <b>spike-in</b>、为什么同一修饰不同条件不能只做 intersect。</p>
+  <nav class="toc"><a href="#p1"><span>PART 01</span>开场：检测组蛋白修饰，先选对方法</a><a href="#p2"><span>PART 02</span>Input 和 IgG：两个对照到底校什么？</a><a href="#p3"><span>PART 03</span>质量三指标加 IGV：94.46% 能说明什么？</a><a href="#p4"><span>PART 04</span>Peak calling：MACS 怎么找峰，narrow 和 broad 怎么选？</a><a href="#p5"><span>PART 05</span>标准化、spike-in 与差异分析：为什么不能只做 intersect？</a></nav>
+  <section class="part" id="p1"><div class="sechead"><span class="n">01</span><h2>开场：检测组蛋白修饰，先选对方法</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，第十讲还是黄丹丹老师？她讲怎么检测组蛋白修饰。</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对，11 月 26 日。她先帮大家分清：检测组蛋白修饰，到底想看总量、看定位，还是看全基因组结合位点。Western blot 用变性胶看蛋白和修饰总量，能看分子量、粗略定量，但不知道它在基因组哪里；免疫荧光在细胞或组织里看定位和强弱，比如 <strong>H3K27me3</strong> 的异染色质焦点，能看到空间异质性，但不是全基因组。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那 <strong>ChIP-seq</strong> 呢？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>ChIP-seq 是全基因组蛋白-DNA 结合位点的经典方法。流程五步要能默写：第一，<strong>甲醛交联</strong>，把蛋白和 DNA 原位固定；第二，裂解加<strong>超声打断</strong>，把染色质打成 200 到 500 bp 的片段；第三，用特异性抗体做<strong>免疫沉淀</strong>，抓目标修饰或转录因子；第四，洗脱、解交联、纯化 DNA；第五，建库测序。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>CUT&amp;RUN 和 CUT&amp;Tag 又是什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>它们是改进版。CUT&amp;RUN 用抗体把 <strong>Protein A</strong>-<strong>MNase</strong> 带到目标位点附近，原位酶切释放 DNA，细胞量少、背景低，还能保留核小体精细位置。CUT&amp;Tag 用抗体把 Protein A-<strong>Tn5</strong> 带到目标位点，原位切割并直接加接头，细胞量极少、可以做单细胞、快速、低背景。老师说现在做组蛋白修饰更常用 CUT&amp;Tag。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>分析软件也不一样？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>ChIP-seq 通用 <strong>MACS2</strong> 或 <strong>MACS3</strong>；CUT&amp;Tag 官方教程指定 <strong>SEACR</strong>，但课堂说大多数实验室还是用 <strong>MACS</strong>。ChIP-chip 是 ChIP 加芯片的历史方法，已被测序取代，了解即可。老师提醒：方法没有绝对高级低级，要看你有什么样本、多少细胞、要分辨率还是要低背景、有没有单细胞需求。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>学长，检测组蛋白修饰的方法能不能先按“看什么层面”排一排？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>可以。Western blot 看总量和分子量，适合验证抗体和看整体水平变化，但不知道基因组定位；免疫荧光看细胞或组织里的空间定位和异质性，比如某个细胞核里 H3K27me3 焦点多不多，但不能全基因组导航；ChIP-seq 看全基因组结合位点；CUT&amp;RUN 和 CUT&amp;Tag 也是看全基因组定位，但用原位酶切代替超声，细胞量更少、背景更低。如果你只想知道“这个修饰在不在”，Western 或免疫荧光就够了；要知道“在哪些基因上”，就得上测序。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那为什么现在做组蛋白修饰更常用 CUT&amp;Tag？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>三个原因：第一，CUT&amp;Tag 用抗体把 Protein A-Tn5 带到目标位点，原位切割并直接加接头，不用甲醛交联、超声打断和多次洗涤，步骤短；第二，需要的细胞量极少，甚至可以做单细胞，稀有样本也能做；第三，背景低、信噪比好。CUT&amp;RUN 用 Protein A-MNase 原位酶切释放 DNA，也能低细胞量、低背景，所以两者都叫 CUT 系列，只是酶和建库方式不同。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>ChIP-seq 为什么还要保留？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>ChIP-seq 发展时间长、数据库和质控标准最成熟，很多大型国际项目的数据都是 ChIP-seq，做比较和参考时还是金标准。它适合细胞量充足、想要稳定流程的样本。CUT&amp;RUN 和 CUT&amp;Tag 的缺点是酶切和抗体条件需要优化，测得的片段边界和 ChIP-seq 不完全一样，不能直接混在一起比较。所以老师才说：没有绝对高级的方法，要看样本量和实验目的。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>做实验前，抗体怎么选才靠谱？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>最好用经过验证的抗体，比如有 knockout 验证、与已知峰型一致、做过 dot blot 或质谱验证的。还要设阴性对照：<strong>IgG</strong> 对照、<strong>Input</strong> 对照，必要时做无抗体对照。抗体特异性不够，会把别的修饰或蛋白拉下来，峰看起来有，其实是假信号。这也是为什么老师强调 Input 和 IgG 不能互换。</p></div></div></section><section class="part" id="p2"><div class="sechead"><span class="n">02</span><h2>Input 和 IgG：两个对照到底校什么？</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师特别强调 <strong>Input</strong> 和 <strong>IgG</strong> 不能互换，这两个到底差在哪？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>Input 是同一份样本打断以后，不做<strong>免疫沉淀</strong>的 DNA。它代表“背景 DNA 长什么样”，用来校正基因组拷贝数、开放程度、<strong>超声打断</strong>偏好和难比对区域。IgG 是用同源非特异抗体做一轮平行 IP，代表“抗体和磁珠随便抓能抓到什么”，用来评估抗体的非特异性结合。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>所以一个是背景 DNA，一个是抗体背景？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。<strong>ChIP-seq</strong> 常用 Input，因为超声打断和染色质开放会带来强烈背景；CUT&amp;RUN 和 CUT&amp;Tag 是抗体引导的原位酶切，没有超声偏好，所以常用 IgG 作阴性对照。它们校的东西不同，不能简单互换。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师还问了 FASTQ 的基本概念？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。<strong>Q 值</strong>是单个碱基的预期错误概率，不是整条 read 的正确率；R1 和 R2 是同一 DNA 片段两端的两条读段，不是两个独立片段；高 Q 值只说明测序质量高，不代表靶标<strong>富集</strong>好。富集好不好要看后面的 peak QC。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>重复呢？做一个样本行不行？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师原话：“<strong class="key">评估生物学变异时，往往不是说做一个样本就行了，通常需要再做一个生物学样本。</strong>”技术重复是同一份文库重复上机或同一样本重复建库，只反映技术稳定性；生物学重复要不同个体或独立培养，才能判断信号能不能在同一条件下再现。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>Input 和 IgG 两个对照，能不能各举一个例子说明它们分别校正什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>比如某段染色质本来拷贝数就高，或者超声总是偏好切某些区域，那么即使没有抗体富集，测序 reads 也会很多。Input 不做 IP，直接测这段背景 DNA，就能告诉我们“这里本来就多”，用来把这种背景扣掉。又比如某个抗体容易贴在磁珠上，IgG 用不识别目标的抗体做同样的 IP，能把这种抗体和磁珠造成的非特异回收估出来。一个校准 DNA 背景，一个校准抗体背景。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那为什么 ChIP-seq 更常用 Input，CUT&amp;RUN 和 CUT&amp;Tag 更常用 IgG？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>ChIP-seq 有<strong>甲醛交联</strong>和超声打断，打断偏好、染色质开放程度和基因组拷贝数都会造成强背景，所以需要 Input 来校准。CUT&amp;RUN 和 CUT&amp;Tag 是抗体引导的原位酶切，不用超声，基因组背景相对小，主要担心抗体和磁珠的非特异，所以 IgG 更常用。严格来说，实验设计里要按方法原理选对照，不能把 Input 和 IgG 当一个东西互换。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>Q 值和 R1、R2 这两个 FASTQ 概念，为什么老师要单独问？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为很多人只看“Q30 很高”就以为数据好。Q 值是单个碱基被测错的概率，Q30 大概就是千分之一错误率，它只说明测序仪读得准；R1 和 R2 是同一个 DNA 片段两端的两条读段，双端测序时它们是配对关系，不是两个独立的生物学重复。高 Q 值和高比对率都不等于富集好，靶标有没有富集还要看 peak、<strong>FRiP</strong> 和 <strong>IGV</strong>。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>重复为什么一定要生物学重复？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>技术重复是同一样本重复建库或重复上机，只能说明实验操作稳定；生物学重复是不同个体或独立培养的样本，才能说明生物学结论能不能在人群或不同批次里重复。如果你只做一个样本，看到差异也不知道是个体差异、批次还是处理效果。所以做差异分析时，每组至少要有独立生物学重复，才谈得上统计检验。</p></div></div></section><section class="part" id="p3"><div class="sechead"><span class="n">03</span><h2>质量三指标加 IGV：94.46% 能说明什么？</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那拿到数据怎么看质量？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师总结为“三指标加一张图”。第一，比对率，reads 比到参考基因组的比例，<strong>ChIP-seq</strong> 一般应大于 90%。第二，<strong>duplication rate</strong>，PCR 或测序产生的重复 reads 占比，ENCODE 建议小于 30%，太高说明文库复杂度低、测序深度被浪费。第三，<strong>FRiP</strong>，Fraction of Reads in Peaks，落在 peak 里的 reads 除以总 reads，越高说明信号越集中在特定位点。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>老师课上问：比对率 94.46%，能说明<strong>富集</strong>好吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不能。高比对率只说明 reads 大部分来自参考基因组，可能是背景 DNA 也比对得很好；还要看重复率、FRiP、peak 是否特异、<strong>Input</strong> 或 <strong>IgG</strong> 对照、重复一致性。老师举的例子是 FRiP 52.2%、重复率 30% 以内、比对率也高，才是相对好的实验。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么最后一定要看 <strong>IGV</strong>？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师说这是最重要的一步。把 <strong>bigWig</strong> 信号轨迹拖进 IGV，看峰有没有特异的形状和清楚的边界、背景平不平、不同重复一不一致、峰是否落在预期位置。比如 <strong>H3K4me3</strong> 应该在启动子 TSS 附近，<strong>H3K27me3</strong> 应该是宽域。如果整条染色体都平，或者到处都突起，多半实验失败或背景没处理干净。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>FRiP 有什么隐藏陷阱？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>FRiP 依赖你用的峰集。同一批 reads，如果把峰圈得更宽或者峰数量增加，落在峰内的比例就升高，FRiP 也变高。所以它只能在同类型、同过滤和去重规则、同峰集口径下比较；不能单凭“我的 FRiP 高”证明实验好。重复之间可以用相关性和 IDR，不能简单把两个重复的峰取交集，交集会漏弱信号，也受阈值影响。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>“三指标加一张图”里，每个指标分别在抓什么问题？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>比对率抓“reads 是不是来自参考基因组”，太低说明污染、接头多或比对出错；duplication rate 抓“文库复杂度够不够”，重复太高说明你花了测序钱在重复读取同一个片段；FRiP 抓“测序信号是不是集中在峰里”，如果 reads 到处散，说明富集失败或背景太高；最后 IGV 抓“峰型对不对”，这是数字看不出来的形态和位置信息。四个一起看，才能判断实验成败。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>比对率 94.46%、FRiP 52.2%，这些数字怎么解读才不绝对？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>先看指标定义。94.46% 比对率只说明绝大多数 reads 比上了参考基因组，可能是真信号，也可能是背景 DNA 比得一样好。FRiP 52.2% 表示大约一半 reads 落在峰里，是相对不错的富集，但还要看峰是怎么圈的、重复之间一致不一致、有没有对照。指标要放在一起看，还要和同类实验的常见范围比，不能拿一个数字就下结论。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么 IGV 里要看“位置对不对”？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>因为每种修饰有固定的分布规律：H3K4me3 应该在启动子 TSS 附近成尖峰，<strong>H3K27ac</strong> 在活性启动子和增强子，H3K36me3 在基因体，H3K27me3 和 <strong>H3K9me3</strong> 是宽域。如果你做 H3K4me3，峰却全在基因间区或者整条染色体均匀铺开，就要怀疑抗体不对、样本搞错或分析出错。IGV 还能看重复之间峰形是否一致、背景是否平、边界是否清楚。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>FRiP 的陷阱能不能再具体说一下？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>FRiP 等于峰内 reads 除以总 reads，它对峰集很敏感。如果你把峰定义得很宽、峰数量很多，自然覆盖更多 reads，FRiP 就升高；反过来峰圈得窄，FRiP 就低。所以比较两个样本时，必须用同一套峰集、同样的去重和过滤规则，否则数字不可比。它适合在同一分析口径下做质控参考，不适合拿来跨研究炫耀“我的 FRiP 更高”。</p></div></div></section><section class="part" id="p4"><div class="sechead"><span class="n">04</span><h2>Peak calling：MACS 怎么找峰，narrow 和 broad 怎么选？</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p><strong>MACS</strong> 到底怎么找峰？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p><strong>MACS2</strong> 或 <strong>MACS3</strong> 把基因组分成窗口，以局部非<strong>富集</strong>区域作为背景，也就是 local lambda，用 <strong>Poisson</strong> 模型判断某个窗口的 reads 是不是显著多于背景；同时估计片段长度和位移。<strong>ChIP-seq</strong> 通常动态估计，ATAC 因为片段长短不一，常固定 shift 和 --nomodel。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>所有修饰都用同一种峰吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>不是。<strong>H3K4me3</strong>、<strong>H3K27ac</strong>、转录因子、CTCF 是 <strong>narrow</strong> peak，峰窄、几百 bp、边界清楚，用 MACS 默认模式。<strong>H3K27me3</strong>、<strong>H3K9me3</strong> 是 <strong>broad</strong> peak 或结构域，宽到 kb 甚至 Mb，边界模糊，要用 <strong>--broad</strong>。这时“峰”更像一段区域，比较时更适合看区域重叠和信号幅度。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>重复之间怎么做一致性？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>可以做相关性分析，比如 deepTools 的 correlation；也可以做 IDR，Irreproducible Discovery Rate，按信号强度排序后比较两个重复，控制假发现率，更适合 narrow peak。不要简单取交集。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那不同样本之间怎么比较富集？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>先筛质量：去掉比对率低、重复率高、<strong>FRiP</strong> 低、<strong>IGV</strong> 峰型差的样本或峰，否则批次和质量差会被当成生物学差异。然后标准化，再做差异富集。比较时先定一套共同区域，在每个样本的同一位置数原始片段，用独立重复估计变异，再看变化幅度和校正后显著性。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>低信号区为什么要小心？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>老师说，平均值很低的区域容易出现极端情况，差异倍数看起来很大，但不如高信号区域可靠。差异富集要看绝对信号、重复一致性和 FDR，不只看 fold change。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>MACS 的“局部背景加 Poisson 模型”到底在算什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>MACS 把基因组分成小窗口，对每个候选窗口，不看全基因组平均，而是看它周围局部区域的背景 reads 有多少，估计一个局部背景的期望值。然后用 Poisson 分布算：如果这里真的只是背景，出现这么多 reads 的概率有多小。概率足够小、同时富集倍数和显著性超过阈值，就 call 成 peak。用局部背景是因为基因组不同区域的可比性、重复序列和开放性差异很大，全基因组平均会误导。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>narrow 和 broad 的边界怎么判断？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>看修饰的生物学分布。转录因子、CTCF、H3K4me3、H3K27ac 这类是窄峰，通常几百个碱基，用 MACS 默认的 narrow 模式。H3K27me3、H3K9me3 覆盖的是整个基因簇或染色质结构域，宽度可达几千甚至上百万碱基，边界模糊，所以用 --broad，让它允许把相邻的富集区连成宽域。选错模式，窄峰会 merge 成大片，或者宽域被切碎，解释都会错。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>重复一致性为什么要用相关性或 IDR，而不是取交集？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>两个重复直接取交集，会把弱但真实的峰漏掉，也会受阈值影响：阈值一严，交集就少。相关性看整体信号是否一致；IDR 按信号强弱排序，评估两个重复里同排名峰的重现性，控制假发现率，更适合 narrow peak。对于 broad 修饰，常用区域重叠、信号相关和热图等方式。核心是评估重复有多一致，而不是人为把峰切一刀。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>差异富集前为什么要先定共同区域？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>如果每个样本各自 call peak，峰的位置和数量都不一样，没法直接比较。先取所有样本 peak 的并集或 consensus 区域，在该区域内统计每个样本的原始 reads，再统一标准化、做统计检验，才能回答“同一个基因组区域在不同条件下信号有没有变化”。差异富集既看变化幅度，也看重复变异和多重检验校正后的显著性。</p></div></div></section><section class="part" id="p5"><div class="sechead"><span class="n">05</span><h2>标准化、spike-in 与差异分析：为什么不能只做 intersect？</h2></div><div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>标准化什么时候会出问题？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>普通 library-size 标准化假设大部分区域的信号不变。如果处理导致全基因组修饰整体改变，比如药物抑制 <strong>H3K27ac</strong>，或者细胞组成大幅变化，常规标准化会把真实全局变化“校正掉”。这时必须加 <strong>spike-in</strong>：在样本里加入等量的外源染色质，比如果蝇染色质，用外源信号做归一化。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>spike-in 什么时候加？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>关键在加入时间。只有在实验早期，细胞或染色质阶段加入，才能校正上游的抗体<strong>富集</strong>和回收损失；等建库完成才加，只能校正后续建库和测序，无法反映前面富集和回收的损失。还要记录加入量并检查回收量。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>差异分析用什么工具？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>把 peak 区域定量成计数矩阵，用 DiffBind、DESeq2、edgeR 做统计检验；如果是同一修饰不同条件比较信号强弱和方向，可以用 <strong>MACS3</strong> 的 <strong>bdgdiff</strong> 直接比较信号轨迹。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>为什么同一修饰两组比较不能只用 <strong>intersect</strong> 或<strong>差集</strong>？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>intersect 只看“有没有峰”，丢失了幅度、方向和不确定性。两组都有峰，不代表强度一样；一组峰变强、一组变弱，intersect 也看不出来。intersect 和差集只适合不同修饰分类，比如看 <strong>H3K4me3</strong> 和 <strong>H3K27me3</strong> 的峰重不重叠。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>最后解读结果要注意什么？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>要克制：某个修饰信号增强，不等于下游基因一定表达升高。还要看它是激活标记还是抑制标记、对应基因的 RNA 表达、有没有功能验证。老师最后说，这部分不用死背软件参数，关键是知道为什么用这个指标、什么时候用 spike-in、为什么相关不等于因果。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>那整章用一句话收尾？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p><strong>ChIP-seq</strong> 做富集，<strong>Input</strong> 和 <strong>IgG</strong> 分清，三指标加 <strong>IGV</strong> 判质量，<strong>narrow</strong> 和 <strong>broad</strong> 选对模式，全局变化用 spike-in，差异分析看幅度和不确定性。把这句拆开写，就是这一章的标准答案。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>普通 library-size 标准化和 spike-in 到底差在哪？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>普通标准化假设大部分区域的信号不变，用总 reads 数去缩放每个样本。如果处理只影响少数基因，这个假设成立；但如果药物让全基因组 H3K27ac 整体下降，总 reads 也下降，按总 reads 一除，下降又被抵消了，看起来好像没变化。spike-in 是在每个样本里加入等量的外源染色质，用外源信号的多少来校准，就能看出内源信号整体变强还是变弱。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>spike-in 一定要在实验早期加吗？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>对。越早加越能覆盖后面的损失。比如在细胞裂解或染色质阶段就加入等量果蝇染色质，那么超声、IP、洗脱、建库每一步的回收差异都会同时影响内源和 spike-in，可以用 spike-in 校正；如果建库完才加，只能校正建库和测序，前面的抗体富集损失就看不见了。而且加入量要准确记录，最后还要检查 spike-in 自身的回收是否合理。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>差异分析为什么不能只用 intersect 或差集？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>intersect 只回答“两组都有没有峰”，是二值的。比如两个条件在某个区域都有峰，但一组很强、一组很弱，intersect 看不出来；如果一组峰变宽、一组变窄，它也看不出来。同一个修饰跨条件比较，应该比较信号幅度、方向和重复间的不确定性，用 DiffBind、DESeq2、edgeR 或 MACS3 的 bdgdiff。intersect 和差集更适合不同修饰分类，比如看 H3K4me3 和 H3K27me3 的峰是否重叠。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>低信号区的差异倍数很大，为什么反而不靠谱？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>统计上，平均值很低的时候，少数几条 reads 的波动就能造成很大的倍数变化。比如背景只有一两条 reads，处理组变成四五条，fold change 看起来很高，但绝对信号很弱、重复也不稳定，很可能是噪声。所以看差异结果要同时看基线信号强度、重复一致性、效应量和校正后显著性，不能只按倍数排序。</p></div></div>
+<div class="line q"><div class="av" aria-hidden="true">问</div><div class="bub"><span class="who">小问 · 提问</span><p>最后解读结果时，怎样避免过度推断？</p></div></div>
+<div class="line a"><div class="av" aria-hidden="true">学</div><div class="bub"><span class="who">学长 · 讲解</span><p>记住三句话：修饰变化不等于基因表达变化，因为还要看它是激活还是抑制标记、其他修饰和转录因子；相关不等于因果，ChIP 峰值升高只说明结合或修饰富集，不能直接证明这条通路在功能上起决定作用；最后要有功能实验或临床独立样本验证。答题时先把方法、质控、标准化说清楚，再谈生物学解释，逻辑就完整了。</p></div></div></section>
+  <div class="note">
+    <h3>✅ 本期小抄 · 本章必背</h3>
+    <ul><li>ChIP-seq 流程：甲醛交联 → 超声打断 200 到 500 bp → 特异性抗体免疫沉淀 → 洗脱、解交联、纯化 DNA → 建库测序。</li><li>Input 是同一份样本打断后不做 IP 的 DNA，校正基因组拷贝数、开放程度和超声打断偏好；IgG 是同源非特异抗体做 IP，评估抗体和磁珠的非特异背景；两者不能互换。</li><li>质控三指标加 IGV：比对率一般大于 90%；duplication rate 按 ENCODE 建议小于 30%；FRiP 是落在 peak 里的 reads 占总 reads 比例，越高越富集；最后用 bigWig 拖进 IGV 看峰是否特异、背景是否平。</li><li>比对率 94.46% 不能单独证明富集好，它只说明 reads 大多来自参考基因组；高 Q 值只是测序质量高，也不等于靶标富集好。</li><li>MACS2 或 MACS3 用局部背景加 Poisson 模型 call peak；H3K4me3、H3K27ac、转录因子用 narrow 默认模式，H3K27me3、H3K9me3 用 --broad。</li><li>CUT&RUN 用抗体引导 Protein A-MNase 酶切释放 DNA；CUT&Tag 用抗体引导 Protein A-Tn5 原位切割并加接头，细胞量极少、背景低；官方推荐 SEACR，但常用仍是 MACS。</li><li>全局修饰变化或细胞组成大幅改变时必须加 spike-in，而且要在实验早期加入；同一修饰不同条件比信号强弱用 bdgdiff 等差异信号工具，不能只用 intersect 或差集。</li></ul>
+  </div>
+  <div class="note trap">
+    <h3>⚠️ 易错点 · 别在这里丢分</h3>
+    <ul><li><b>把 94.46% 的比对率当成富集好</b>——还要看重复率、FRiP、IGV 峰型、对照和重复一致性。</li><li><b>把 Input 和 IgG 当成同一个对照</b>——Input 校背景 DNA，IgG 校抗体非特异，不能互换。</li><li><b>全局变化还用普通 library-size 标准化</b>——会把真实的全基因组变化校正掉，必须 spike-in。</li><li><b>同一修饰两组比较只做 intersect</b>——intersect 只看有没有峰，丢失幅度、方向和不确定性，应该做差异富集。</li><li><b>把 FRiP 当跨峰集可比的固定指标</b>——峰圈得越宽，同一批 reads 的 FRiP 越高，比较前要对齐峰集口径。</li><li><b>把技术重复当生物学重复</b>——同一文库重复上机只说明技术稳定，不能判断个体间可重复性。</li></ul>
+  </div>
+  <div class="note exam">
+    <h3>✍️ ✍️ 三道上考场前要能默写的题</h3>
+    <p class="exam-q">1. ChIP-seq、CUT&amp;RUN、CUT&amp;Tag 三种技术的原理分别是什么？为什么现在做组蛋白修饰更常用 CUT&amp;Tag？</p><p class="exam-a">答题骨架：ChIP-seq 用甲醛交联、超声打断、抗体免疫沉淀富集蛋白-DNA 复合物；CUT&amp;RUN 用抗体把 Protein A-MNase 带到目标位点附近，原位酶切并释放 DNA；CUT&amp;Tag 用抗体把 Protein A-Tn5 带到目标位点，原位切割并直接加接头。CUT&amp;Tag 细胞量极少、可到单细胞、背景低、速度快，所以更常用。</p><p class="exam-q">2. 为什么 ChIP-seq 用 Input 作对照，而 CUT&amp;RUN 或 CUT&amp;Tag 用 IgG？两者为什么不能互换？</p><p class="exam-a">答题骨架：Input 是同一份染色质打断后不做 IP 的 DNA，反映基因组拷贝数、开放程度、超声偏好等背景；IgG 是不识别目标修饰的非特异抗体做平行 IP，反映抗体和磁珠的非特异回收。一个校背景 DNA，一个校抗体背景，校的东西不同不能互换；CUT&amp;RUN 和 CUT&amp;Tag 原位切割、没有超声打断偏好，常用 IgG 阴性对照。</p><p class="exam-q">3. 判断一个 ChIP 或 CUT 数据好坏，最核心的三个指标是什么？为什么最后一定要看 IGV？</p><p class="exam-a">答题骨架：比对率、duplication rate、FRiP，再加重复相关性和对照。比对率看数据来源，重复率看文库复杂度，FRiP 看信号是否集中在峰内。最后用 bigWig 在 IGV 看峰形状、边界、背景、重复一致性和位置是否符合该修饰的预期；数字好但峰型不对，也可能是假富集。</p>
+  </div>
+  <footer>
+    <span>多组学导论 · 对话播客文稿｜依据《多组学导论-期末复习手册》第 10 讲整理</span>
+    <span class="next">下一讲预告：转录因子介导的染色质与转录调控——Motif 与三种作用方式 →</span>
+  </footer>
+</div>
+</body></html>
