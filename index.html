@@ -453,6 +453,10 @@ a.podtag{flex:none; font:700 11px/1.2 var(--sans); color:#0f5e57; background:var
 a.podtag:hover{background:#c9e4dc; border-color:#8fc3b8}
 @media(max-width:640px){.ls-audio{height:46px}.ls-title b{font-size:14px}.ls-doc{margin-left:0}}
 @media print{.listensync{background:#fff; box-shadow:none} a.podtag{display:none}}
+.selftest.coursepack{background:linear-gradient(180deg,#fbf7ec,#f6efdf);border-color:#d9c08a}
+.selftest.coursepack .st-head b{color:#8a6318}
+.selftest.coursepack .grp{font:700 12.5px/1.6 var(--sans);color:#7c5a1d;margin:12px 0 2px;padding-top:9px;border-top:1px dashed var(--line)}
+.selftest.coursepack .grp:first-of-type{border-top:0;padding-top:2px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -582,9 +586,9 @@ a.podtag:hover{background:#c9e4dc; border-color:#8fc3b8}
 
 <section class="block srcbanner" id="source-use">
   <div class="sb-top"><span class="sb-k">SOURCE CHECK · 老师资料利用清单</span><h3>课件、预习资料和录音里的原题 / 反复强调点，已经逐题挂到题目旁边</h3></div>
-  <p>题库共 <b>214 道问答题</b>。其中：<b>31 道</b>组蛋白预习资料思考题已全部收录；王萍《基因组学》PPT 末页 4 道思考题、王萍《DNA 甲基化组》PPT 末页 4 道思考题、高欣《转录组测序课件》P78 思考问题、课件2 P11 思考页均已收进题库（共 <b>42 道「课件 / 文件原题」</b>）；另有 <b>155 道「知识点反复提及」</b>（老师课堂点名、跨讲复现、重点回顾或必背核心）。每题卡片的题干下方直接写出原题出处、重复出现依据；能对上课堂录音的还附上老师原话与具体时间位置，不用再去翻录音核对。</p>
+  <p>题库共 <b>214 道问答题</b>。其中：<b>31 道</b>组蛋白预习资料思考题已全部收录；王萍《基因组学》PPT 末页 4 道思考题、王萍《DNA 甲基化组》PPT 末页 4 道思考题、高欣《转录组测序课件》P78 思考问题、课件2 P11 思考页均已收进题库（共 <b>42 道「课件 / 文件原题」</b>）。其中第 4、6、9、10、11、13 章还在章末自测前增加了「📄 课件思考题 · 原题回看」，按原资料顺序逐题展开参考答案；另有 <b>155 道「知识点反复提及」</b>（老师课堂点名、跨讲复现、重点回顾或必背核心）。每题卡片的题干下方直接写出原题出处、重复出现依据；能对上课堂录音的还附上老师原话与具体时间位置，不用再去翻录音核对。</p>
   <div class="sb-btns">
-    <a class="srcbtn course" href="quiz.html?flag=course" target="_blank" rel="noopener">📄 只看课件 / 文件原题 <b>37</b></a>
+    <a class="srcbtn course" href="quiz.html?flag=course" target="_blank" rel="noopener">📄 只看课件 / 文件原题 <b>42</b></a>
     <a class="srcbtn repeat" href="quiz.html?flag=repeat" target="_blank" rel="noopener">🔥 只看知识点反复提及 <b>155</b></a>
     <a class="srcbtn" href="quiz.html" target="_blank" rel="noopener">全部 214 道问答题 →</a>
   </div>
@@ -871,6 +875,40 @@ a.podtag:hover{background:#c9e4dc; border-color:#8fc3b8}
     <div class="ebox must"><h4>✅ 本章必背</h4><ul><li>counts 三特点：高维、非负离散、方差大于均值（overdispersion）</li><li>负二项：Var = μ + αμ²；α 是离散度 dispersion</li><li>DESeq2 输入必须是原始 raw counts</li><li>size factor 是样本级校正，不校基因长度</li><li>经验贝叶斯收缩：把基因的离散度向整体趋势收缩，解决重复少方差估不准</li><li>BH 校正得 FDR/q 值；筛基因同时看 |log2FC| 与 FDR</li></ul></div>
     <div class="ebox traps"><h4>⚠️ 易错点 · 别在这里丢分</h4><ul><li>用普通 t 检验/线性回归直接检验原始 counts——忽略计数分布、均值–方差关系和低表达噪声。</li><li>把 FPKM/TPM 喂给 DESeq2——标准化后的连续值不符合负二项计数模型；DESeq2 要 raw counts。</li><li>把 size factor 说成“每个基因除以长度”——那是 FPKM/TPM 的基因长度校正；size factor 是每个样本一个系数。</li><li>把 p<0.05 当成“显著差异基因”——数万基因同时检验假阳性会爆表，必须 BH/FDR。</li><li>火山图横轴写成表达量——横轴是 log2 fold change，纵轴是 −log10(p/FDR)；看趋势和低表达异常用 MA 图。</li><li>反复换阈值“挑好看的结果”——阈值应预先设定，避免 p-hacking。</li></ul></div>
   </div>
+  <!-- coursepack-start -->
+<div class="selftest coursepack" data-coursepack="1">
+    <div class="st-head"><b>📄 课件思考题 · 原题回看</b><span>按原资料章节和题号顺序排列；点开直接看参考答案，也可跳到刷题机练这一题</span></div>
+    <div class="grp">高欣《转录组测序课件》P78 · 思考问题<span style="font:400 11.5px/1.6 var(--sans);color:var(--muted);margin-left:8px">原页 4 个提示问题，已合并整理为 2 道问答，保留全部要点</span></div>
+    <details class="q">
+<summary><span class="qn">1</span><span class="qtag course">📄 原题</span><span>差异表达分析到底在比较什么？“变化”与“差异”如何区分？哪些样本和基因适合纳入差异分析？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>“变化”vs“差异”：</b>“变化”是<b>同一个体或同一批样本</b>处理前后的改变，属于配对、纵向、个体内比较；“差异”是<b>两组不同个体</b>在同一时点的比较，属于组间比较。有处理前后配对样本就做 paired design；只有两组独立样本就只能做组间比较，不能把“组间差异”说成“处理引起的变化”。</li>
+<li><b>比较的不是原始 reads 总数：</b>先做标准化和离散度估计，再看 <b>log2 fold change 效应量+ 离散度/标准误 + 多重校正后的 FDR</b>；不能只比两组均值。</li>
+<li><b>样本适合：</b>每组至少 <b>3 个独立生物学重复</b>，不同个体、独立培养或独立处理，组内生物学条件一致，有明确对照，随机化且批次平衡；<b>技术重复不能当生物学重复</b>，伪重复。</li>
+<li><b>基因适合：</b>在至少一组有足够计数、能估计离散度；先过滤低表达/低覆盖基因，如 DESeq2 独立过滤、edgeR filterByExpr；只在单个样本中出现的离散高值、无法估方差的基因不宜直接下结论。</li>
+<li><b>要先排除的干扰：</b>测序深度、批次、建库日期与方式，polyA/rRNA 去除、RNA 质量与降解、污染、比对/定量版本、细胞组成变化、离群样本；用 <b>设计矩阵 ~ batch + group</b>、PCA/样本相关性、随机化和预设排除标准处理。</li>
+<li><b>边界：</b>统计显著 ≠ 生物学显著；差异表达只是候选，关键基因还要 qPCR、WB、功能实验验证。</li>
+</ul></div>
+<div class="qfoot"><span>出处：高欣《转录组测序课件》P78（页码79）· 思考问题第①④条</span><a href="quiz.html#q=43" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">2</span><span class="qtag course">📄 原题</span><span>哪些因素会干扰差异表达分析的结果、如何排除？以高度异质性的肿瘤为例，应如何取样并做差异分析？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>技术干扰：</b>测序深度不一致、批次效应，建库批次/日期/操作者、RNA 降解、接头或 rRNA 残留、样本污染、参考版本或定量流程不统一。排除：统一建库与生信流程、FastQC/MultiQC 质控、<b>随机化并平衡批次</b>、把批次写进设计矩阵。</li>
+<li><b>生物学干扰：</b>细胞组成不同，肿瘤纯度、基质、免疫浸润、肿瘤内异质性、取材部位/治疗史/分期不同、性别年龄等个体差异。排除：记录完整临床信息、估计纯度、配对或分层、校正协变量，必要时用单细胞/空间去卷积。</li>
+<li><b>肿瘤取样：</b><b>多点/多区域取样</b> multiregion，同时取癌旁正常或外周血做对照；记录取材部位、肿瘤纯度、是否接受过治疗；避免只取一个区域代表整个肿瘤。</li>
+<li><b>设计：</b>先明确问题——是“患者之间”还是“肿瘤内部亚克隆”的差异；每组足够样本，能配对就配对，随机化、平衡批次，预设主要比较，避免看到结果再挑分组。</li>
+<li><b>统计：</b>bulk 用 <b>~ patient + batch + group</b>；异质性大时关注离散度/robust 方法；报告效应量、置信区间和 FDR。细胞比例变化会传导到 bulk，要区分“细胞内表达变”还是“细胞组成变”。</li>
+<li><b>验证与边界：</b>差异基因用 qPCR/WB/免疫组化验证；关键结论回到单细胞、空间或类器官/PDX 验证。bulk 差异是候选，不等于因果。</li>
+</ul></div>
+<div class="qfoot"><span>出处：高欣《转录组测序课件》P78（页码79）· 思考问题第②③条</span><a href="quiz.html#q=44" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+  </div>
+<!-- coursepack-end -->
   <div class="selftest">
     <div class="st-head"><b>✍️ 章末自测 · 3 道问答题</b><span>先自己在草稿纸上列 3–5 个得分点，再点开对照“答题骨架 + 参考答案”</span></div>
     <details class="q"><summary><span class="qn">自测 1</span><span class="pri">必背</span><span class="qtag repeat">🔥 反复</span><span>差异表达分析为什么不能直接比较均值？负二项分布为何合理？</span></summary><div class="qbody"><div class="skel"><span class="sl">答题骨架</span><div class="kw"><i>离散计数</i><i>过离散</i><i>负二项分布</i><i>跨基因共同拟合离散度</i></div></div><div class="ans"><span class="sl" style="display:block;font:700 11px/1.5 var(--mono);letter-spacing:.1em;color:var(--teal);margin-bottom:4px">参考答案</span><ul><li>三个坑：①未校正测序深度与基因长度，跨基因比较失真；②低表达基因倍数虚高（0.001→0.002 也是"翻倍"），高表达基因真实变化被掩盖；③忽视生物学重复与组内变异，筛出的基因验证成功率极低。</li><li>数据三特征：非负<b>离散计数</b>、方差远大于均值（<b>过离散</b>）、重复数远小于基因数（高维小样本）。</li><li>泊松分布假设方差=均值，不满足 → <b>负二项分布</b>加一个离散度参数，精准拟合过离散。</li><li>重复太少（3–5）估计不稳 → <b>跨基因共同拟合离散度</b>；均值用 size factor 校正测序深度。</li><li>再用 GLM 纳入批次/性别等协变量剥离干扰，Wald 检验 + BH 校正得 FDR。</li><li>收尾：这套"分布+GLM+多重校正"框架换分布即可推广到 ATAC、单细胞等一切测序差异分析。</li></ul></div><div class="qev"><div class="qevline repeat"><span class="qtag repeat">🔥 知识点反复提及</span><span class="qsrc2">跨 2 次课反复出现 · 10-15 讲两个模型（00:11:23）</span><span class="qquote">老师原话：“上节课重点可能放在了数学上，讲的就是这两个模型……这两个模型是干什么用的？就是做基因的差异表达分析。”</span></div></div><div class="qfoot"><span>出处：高老师 · 10-08 / 10-15 转录组</span><a href="quiz.html#q=35" target="_blank" rel="noopener">去刷题机练这一题 →</a></div></div></details><details class="q"><summary><span class="qn">自测 2</span><span class="pri">必背</span><span class="qtag repeat">🔥 反复</span><span>DESeq2 为什么坚持要原始 counts 作为输入？</span></summary><div class="qbody"><div class="skel"><span class="sl">答题骨架</span><div class="kw"><i>负二项只认整数 counts</i><i>FPKM/TPM 破坏分布假设</i><i>内置 size factor，避免校正两遍</i><i>外部归一化丢波动</i><i>design 决定比较</i></div></div><div class="ans"><span class="sl" style="display:block;font:700 11px/1.5 var(--mono);letter-spacing:.1em;color:var(--teal);margin-bottom:4px">参考答案</span><ul>
@@ -982,6 +1020,28 @@ a.podtag:hover{background:#c9e4dc; border-color:#8fc3b8}
     <div class="ebox must"><h4>✅ 本章必背</h4><ul><li>常规 RNA-seq 测稳态 RNA；PRO-seq 用生物素标记新生 RNA，定位 pol II 单碱基位置</li><li>TT-seq 用 4sU 短脉冲标记，算 RNA 合成速率与降解速率</li><li>Ribo-seq 测 RNase 保护的约 30 nt 核糖体脚印，反映翻译</li><li>m6A 是研究最深的 RNA 修饰</li><li>染色质可及性：开放区域可被 TF/转录机器结合</li><li>DNase-seq 早期金标准；MNase-seq 测核小体；ATAC-seq 当前主流</li></ul></div>
     <div class="ebox traps"><h4>⚠️ 易错点 · 别在这里丢分</h4><ul><li>把常规 RNA-seq 当成“实时转录活性”——它测的是稳态成熟 RNA（合成与降解的平衡），看不到 pol II 正在哪里暂停/延伸。</li><li>把 Ribo-seq 当成“测蛋白丰度”——它测的是核糖体占位/翻译位置，蛋白丰度还受降解和翻译效率影响。</li><li>混淆 PRO-seq 与 TT-seq：PRO-seq 看 pol II 位置/新生转录，TT-seq 用时间梯度算合成与降解速率。</li><li>把 m6A-seq 说成“单碱基分辨率直接测修饰”——抗体富集是片段级，单碱基方法（如 miCLIP）是另一类。</li><li>把 DNase-seq、MNase-seq、ATAC-seq 混成一类：DNase 切开放区；MNase 切核小体之间、测核小体占位；ATAC 用 Tn5 切开放区并加接头。</li></ul></div>
   </div>
+  <!-- coursepack-start -->
+<div class="selftest coursepack" data-coursepack="1">
+    <div class="st-head"><b>📄 课件思考题 · 原题回看</b><span>按原资料章节和题号顺序排列；点开直接看参考答案，也可跳到刷题机练这一题</span></div>
+    <div class="grp">高欣《转录组测序课件2》P11 · 思考页<span style="font:400 11.5px/1.6 var(--sans);color:var(--muted);margin-left:8px">原页 2 个提示问题，已合并整理为 1 道问答</span></div>
+    <details class="q">
+<summary><span class="qn">1</span><span class="qtag course">📄 原题</span><span>转录组测序可以有哪些变体？分别能解决常规 RNA-seq 回答不了的什么问题？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>常规 RNA-seq 的边界：</b>测的是<b>稳态、群体平均、成熟 mRNA 的丰度</b>，看不到瞬时转录、单细胞差异、空间位置、翻译效率和 RNA 修饰。</li>
+<li><b>新生 RNA 测序，PRO-seq / GRO-seq / TT-seq 等：</b>只测刚转录出来的 RNA，看<b>转录是否发生、暂停/延伸、RNA 衰减速率</b>；常规 RNA-seq 看到的是“存量”，分不清“合成快”还是“降解慢”。</li>
+<li><b>单细胞 RNA-seq：</b>把组织拆成单细胞，解决<b>细胞异质性、稀有细胞群、细胞状态</b>；bulk 只能给平均值。</li>
+<li><b>空间转录组：</b>保留<b>组织位置和邻域信息</b>，回答“哪个区域/哪类细胞在表达”。</li>
+<li><b>3′ 端测序 / 3′ 单细胞：</b>只数转录本 <b>3′ 端</b>，便宜、适合定量和细胞分群；但<b>不适合做可变剪接和全长异构体</b>。</li>
+<li><b>长读长 PacBio / Nanopore cDNA 测序：</b>读全长，解决<b>异构体、融合基因、复杂剪接</b>；常规短片段的组装难。</li>
+<li><b>其它专项：</b>Ribo-seq 看<b>翻译</b>；RIP/CLIP-seq 看 <b>RNA–蛋白互作</b>；m6A-seq/miCLIP 看 <b>RNA 修饰</b>；CAGE 看 <b>转录起始位点</b>。</li>
+<li><b>选型原则：</b>先明确要回答的生物学问题，再选变体；没有一种测序能同时回答所有问题。</li>
+</ul></div>
+<div class="qfoot"><span>出处：高欣《转录组测序课件2》P11 · “思考”页</span><a href="quiz.html#q=57" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+  </div>
+<!-- coursepack-end -->
   <div class="selftest">
     <div class="st-head"><b>✍️ 章末自测 · 3 道问答题</b><span>先自己在草稿纸上列 3–5 个得分点，再点开对照“答题骨架 + 参考答案”</span></div>
     <details class="q"><summary><span class="qn">自测 1</span><span class="pri">必背</span><span class="qtag repeat">🔥 反复</span><span>常规 RNA-seq 有哪些盲区？请从“稳态 vs 动态、RNA–蛋白互作、翻译、RNA 修饰”四个角度说明，并各举一种对应的测序方法。</span></summary><div class="qbody"><div class="skel"><span class="sl">答题骨架</span><div class="kw"><i>稳态≠转录活性</i><i>PRO-seq/TT-seq 新生 RNA</i><i>RIP/CLIP 互作</i><i>Ribo-seq 翻译脚印</i><i>m6A-seq 片段级/miCLIP 单碱基</i><i>CAGE/3′端/长读长</i></div></div><div class="ans"><span class="sl" style="display:block;font:700 11px/1.5 var(--mono);letter-spacing:.1em;color:var(--teal);margin-bottom:4px">参考答案</span><ul>
@@ -1160,6 +1220,166 @@ a.podtag:hover{background:#c9e4dc; border-color:#8fc3b8}
     <div class="ebox must"><h4>✅ 本章必背</h4><ul><li>表观遗传：DNA 序列不变 + 表达改变 + 可遗传（且可逆、响应环境）</li><li>核小体：H2A/H2B/H3/H4 各 2 个 + 约 147 bp DNA；H1 是连接组蛋白</li><li>H3K4me3 = 活跃启动子；H3K4me1 = 增强子；H3K27ac = 活性增强子/启动子</li><li>H3K36me3 = 基因体转录延伸；H3K27me3 = 抑制（兼性）；H3K9me3 = 组成型异染色质</li><li>活性增强子 = H3K4me1 + H3K27ac；待命增强子 = H3K4me1 高、H3K27ac 低</li><li>二价启动子 = H3K4me3 + H3K27me3，处于 poised 状态</li><li>H3K4me3 在 TSS/启动子；H3K4me1 在增强子；H3K27ac 在活跃增强子/启动子</li><li>H3K36me3 在基因体（不是 TSS），是 Pol II 转录延伸标志</li><li>H3K4me1 单独 = primed enhancer；H3K4me1 + H3K27ac = active enhancer</li><li>H3K27me3 = PRC2/Polycomb 兼性抑制；H3K9me3 = 重复序列/着丝粒组成型抑制</li></ul></div>
     <div class="ebox traps"><h4>⚠️ 易错点 · 别在这里丢分</h4><ul><li>把“DNA 序列改变”算成表观遗传——点突变、染色体易位、拷贝数变异都是序列/结构改变，不是表观遗传。</li><li>把 H1 算进核小体八聚体——核心八聚体只有 H2A/H2B/H3/H4 各 2 个；H1 是连接组蛋白，结合在连接 DNA 上。</li><li>把 H3K4me1 当成活跃增强子唯一标志——单独的 H3K4me1 只说明“增强子”，要加 H3K27ac 才是 active enhancer；只有 H3K4me1、没有 H3K27ac 是 primed/poised。</li><li>把 H3K27me3 与 H3K9me3 混为一谈：H3K27me3 多为兼性异染色质/发育基因沉默，可逆；H3K9me3 多为组成型异染色质/重复序列，较稳定。</li><li>说“ChIP-seq 同时看到 H3K4me3 和 H3K27me3 就说明同一个细胞里共存”——ChIP 是群体平均，可能是不同细胞分别带不同修饰。</li><li>把“甲基化”一律当抑制——组蛋白甲基化视位点而定：H3K4me3、H3K36me3 激活，H3K27me3、H3K9me3 抑制。</li><li>把 H3K4me1 当成 active enhancer 的唯一标志；只有 H3K4me1、没有 H3K27ac 是 primed/poised。</li><li>把 H3K36me3 说成启动子标志；它在转录基因的基因体、常在后段更明显。</li><li>把 H3K27me3 与 H3K9me3 混为一谈：前者是 Polycomb 靶区/兼性异染色质，后者是重复序列/着丝粒组成型异染色质。</li></ul></div>
   </div>
+  <!-- coursepack-start -->
+<div class="selftest coursepack" data-coursepack="1">
+    <div class="st-head"><b>📄 课件思考题 · 原题回看</b><span>按原资料章节和题号顺序排列；点开直接看参考答案，也可跳到刷题机练这一题</span></div>
+    <div class="grp">《组蛋白修饰与转录因子_学生预习资料》第一章 · 思考题<span style="font:400 11.5px/1.6 var(--sans);color:var(--muted);margin-left:8px">原题顺序 · 4 题</span></div>
+    <details class="q">
+<summary><span class="qn">1</span><span class="qtag course">📄 原题</span><span>DNA 序列、基因和基因表达分别指什么？它们之间有什么联系？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>DNA 序列</b>：DNA 由四种碱基按一定顺序排列而成，<b>碱基的排列顺序就是 DNA 序列</b>。</li>
+<li><b>基因</b>：能够产生<b>功能性 RNA 或蛋白质</b>的 DNA 片段。</li>
+<li><b>基因表达</b>：利用基因信息产生 RNA 或蛋白质的过程，包括转录，部分再翻译。</li>
+<li><b>联系</b>：DNA 序列即字母序列；基因是有意义的片段；转录成 RNA，部分再翻译成蛋白质，最终影响性状。复制让信息随细胞分裂传下去。</li>
+<li><b>边界</b>：复杂性状往往受<b>多个基因和环境</b>共同影响，<b>不能把每个性状都归结为一个基因</b>；"有某个基因"与"这个基因在某细胞中是否表达"是两件事。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第1章 · 思考题1</span><a href="quiz.html#q=85" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">2</span><span class="qtag course">📄 原题</span><span>神经细胞和肝细胞的 DNA 序列高度相近，为什么仍有不同功能？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li>原因<b>不是</b>它们各自只保留了"需要用的基因"，而是它们<b>表达的基因及其表达量不同</b>。</li>
+<li>例：肝细胞大量进行<b>代谢活动</b>；神经细胞需要维持<b>神经信号传递</b>所需的分子和结构。</li>
+<li>基因表达受 <b>DNA 调控序列、转录因子和染色质状态</b> 等多方面影响；细胞分化时，<b>一部分表达状态能在后续细胞分裂中维持</b>，帮助子代细胞保持特征。</li>
+<li><b>必要的限定</b>：这里比较的是<b>多数有核体细胞</b>，<b>不能推广为人体每一种细胞的 DNA 都完全相同</b>，如淋巴细胞重排、线粒体异质性。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第1章 · 思考题2</span><a href="quiz.html#q=78" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">3</span><span class="qtag course">📄 原题</span><span>表观遗传改变与 DNA 序列改变有什么区别？看到一种组蛋白修饰，是否就证明了状态可以稳定遗传？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>DNA 序列改变</b>：碱基顺序变了，突变、indel、结构变异，是不可逆的"改字母"。</li>
+<li><b>表观遗传改变</b>：<b>不依赖 DNA 序列改变</b>而形成的调控状态，同一段 DNA 在不同细胞可处于<b>不同染色质环境</b>，影响它被利用的方式。</li>
+<li><b>不能证明</b>。检测到某一种修饰标记，<b>并不等于已经证明它能随细胞分裂稳定传递</b>：修饰可能是短暂的、由环境诱导的，也可能是细胞群体平均的结果。</li>
+<li>要证明"稳定遗传"，需要<b>追踪细胞分裂后的状态维持</b>，如谱系追踪、连续传代后复测，并排除 DNA 序列本身的差异。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第1章 · 思考题3</span><a href="quiz.html#q=72" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">4</span><span class="qtag course">📄 原题</span><span>为什么一次短暂的表达升高，或一个有关环境的典故，不能直接证明表观遗传？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>短暂表达升高</b>可能是转录因子瞬时激活、信号通路响应，<b>不一定是稳定的表观遗传改变</b>；表观遗传要求"<b>在一定条件下能随细胞分裂维持</b>"。</li>
+<li><b>环境典故，如"橘生淮南"</b>只能引出<b>环境问题</b>，<b>不能作为表观遗传或跨代遗传的实验证据</b>——它是现象类比，不是分子测量。</li>
+<li>同卵双胞胎同理：遗传背景高度相似仍可能出现差异，但<b>不能由此断定所有差异都由表观遗传造成</b>。</li>
+<li>判据：要有<b>分子层面的标记测量 + 状态维持/传递的实验证据 + 排除序列差异</b>，三者缺一不可。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第1章 · 思考题4</span><a href="quiz.html#q=86" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <div class="grp">《组蛋白修饰与转录因子_学生预习资料》第二章 · 思考题<span style="font:400 11.5px/1.6 var(--sans);color:var(--muted);margin-left:8px">原题顺序 · 3 题</span></div>
+    <details class="q">
+<summary><span class="qn">1</span><span class="qtag course">📄 原题</span><span>染色质、染色体和核小体之间有什么关系？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>染色质</b>：细胞核中 DNA 与组蛋白等蛋白质共同组成的<b>复合体</b>，DNA 不是裸露的长线。</li>
+<li><b>核小体</b>：染色质的<b>基本结构单元</b>，DNA 缠核心组蛋白八聚体，约 147 bp。</li>
+<li><b>染色体</b>：细胞分裂时常见的形态，是<b>染色质高度凝缩</b>后的结果。</li>
+<li><b>层级关系</b>：DNA + 组蛋白 → 核小体 →串珠染色质 → 高度凝缩 → 染色体。DNA 包装既把长分子装进核，也<b>影响调控蛋白能否接近特定区域</b>。</li>
+<li>补充：常染色质相对疏松、异染色质相对致密；<b>疏松与转录活跃、致密与抑制是常见关联，不是绝对规则</b>。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第2章 · 思考题1</span><a href="quiz.html#q=87" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">2</span><span class="qtag course">📄 原题</span><span>核小体核心八聚体由哪些组蛋白组成？147 bp 的 DNA 怎样缠绕？H1 位于哪里，是否属于这个八聚体？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>核心八聚体：</b>H2A、H2B、H3、H4 四种核心组蛋白，<b>每种各两分子、共八分子</b>。</li>
+<li><b>DNA 怎么绕：</b><b>147 bp</b> 的 DNA 缠在八聚体<b>外侧约 1.75 圈</b>，形成核小体核心颗粒；相邻核心颗粒之间由<b>连接 DNA</b> 相连。人体一个细胞内约 2 米长的 DNA，就是靠这种多级折叠装进直径约 5 微米的细胞核。</li>
+<li><b>H1 的位置：</b><b>H1 是连接组蛋白</b>，结合在核小体 DNA 的<b>出入口和连接 DNA 附近</b>，帮助核小体之间进一步折叠；它<b>不属于核心八聚体</b>。</li>
+<li><b>尾巴为什么重要：</b>组蛋白 N 端尾巴伸出核心，富含<b>带正电的赖氨酸和精氨酸</b>，能与<b>带负电的 DNA 磷酸骨架</b>结合，帮助 DNA 缠紧；尾巴上的化学修饰正是表观调控的“开关”。</li>
+<li><b>与乙酰化衔接：</b>HAT 给赖氨酸加乙酰基会<b>中和正电荷</b>，减弱组蛋白与 DNA 的结合力，染色质变松散，转录因子和 RNA 聚合酶更容易靠近；HDAC 去掉乙酰基则重新压缩。</li>
+</ul>
+<p>一句话记忆：<b>147 bp、约 1.75 圈、八聚体两套 H2A/H2B/H3/H4、H1 在出入口但不属于八聚体</b>；尾巴带正电，可被修饰。</p></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第2章 · 思考题2</span><a href="quiz.html#q=79" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">3</span><span class="qtag course">📄 原题</span><span>组蛋白变体与组蛋白修饰的区别是什么？为什么不能仅凭“H3”这一名称判断基因是否活跃？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>变体</b>：同一家族中<b>氨基酸序列有差别</b>的成员，可<b>替换</b>掉常见的组蛋白成员——本质是"<b>换了一个蛋白质</b>"。</li>
+<li><b>修饰</b>：在蛋白质上<b>添加或移除化学基团</b>——本质是"<b>同一个蛋白换了化学状态</b>"。</li>
+<li>两者不是一回事：变体改变的是<b>成员身份</b>，修饰改变的是<b>化学装饰</b>。</li>
+<li>所以"H3"只是核心组蛋白的名字，<b>既不代表激活，也不代表沉默</b>；判断活跃与否要看<b>具体修饰种类、位点、基因组位置和组合</b>，如 H3K4me3 在启动子才提示活跃潜能。</li>
+</ul>
+<p>一句话：<b>变体 = 换成员，修饰 = 换状态</b>——都不能只凭一个名字下结论。</p></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第2章 · 思考题3</span><a href="quiz.html#q=80" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <div class="grp">《组蛋白修饰与转录因子_学生预习资料》第三章 · 思考题<span style="font:400 11.5px/1.6 var(--sans);color:var(--muted);margin-left:8px">原题顺序 · 5 题</span></div>
+    <details class="q">
+<summary><span class="qn">1</span><span class="qtag course">📄 原题</span><span>H3K4me3 和 H3K27ac 各表示什么化学状态？为什么“甲基化”不能直接等同于抑制？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>H3K4me3</b>：组蛋白 H3 第 <b>4</b> 位赖氨酸<b>三甲基化</b>；常见于<b>转录起始位置附近的启动子</b>，提示<b>活跃或具有转录潜能的启动子状态</b>。</li>
+<li><b>H3K27ac</b>：组蛋白 H3 第 <b>27</b> 位赖氨酸<b>乙酰化</b>；常见于<b>活性相关的增强子和启动子</b>，提示<b>较活跃的调控环境</b>。</li>
+<li><b>甲基化≠抑制</b>的理由：①修饰效应<b>取决于位点和基因组位置</b>——H3K4me3 甲基化反而与活跃启动子相关，H3K27me3 才与抑制相关；②甲基化<b>不中和赖氨酸正电荷</b>，其作用依赖<b>识别该修饰的蛋白</b>；③同一个赖氨酸的不同化学状态 K27ac vs K27me3 含义完全不同。</li>
+<li>所以不能把所有修饰理解成"使染色质变松"，也<b>不能把所有甲基化都理解成抑制</b>。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第3章 · 思考题1</span><a href="quiz.html#q=77" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">2</span><span class="qtag course">📄 原题</span><span>H3K4me3、H3K4me1、H3K36me3 分别常出现在哪些基因组区域？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>H3K4me3</b>：<b>转录起始位置附近的启动子</b>；关联活跃或具转录潜能的启动子状态。注意<b>有信号不等于该基因此时一定高表达</b>。</li>
+<li><b>H3K4me1</b>：<b>增强子相关区域，常见于远端调控区</b>；提示增强子相关的染色质环境。<b>单独出现不能确认增强子活跃，也不能确定其靶基因</b>。</li>
+<li><b>H3K36me3</b>：<b>转录基因的基因体，常偏向 3′ 端</b>；与<b>转录延伸</b>相关。<b>它不是 RNA 表达量，也不应只在启动子寻找它</b>。</li>
+<li>答题提示：三者分别对应"<b>起始</b>—<b>增强子</b>—<b>延伸</b>"三个环节，位置本身就是信息。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第3章 · 思考题2</span><a href="quiz.html#q=73" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">3</span><span class="qtag course">📄 原题</span><span>H3K27me3 与 H3K9me3 常关联的染色质环境有什么不同？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>H3K27me3：</b>分布于 <b>Polycomb 相关区域及许多发育调控基因</b>，与<b>兼性异染色质、转录受抑制</b>相关；<b>不表示永久关闭</b>，可随发育与细胞环境改变——<b>可逆的发育开关</b>。</li>
+<li><b>H3K9me3：</b>分布于<b>重复序列丰富的异染色质，如着丝粒周围</b>，与<b>较稳定的结构性异染色质、重复序列沉默，防转座</b>相关——<b>稳定的基因组守门</b>。</li>
+<li><b>一句话差别：</b>K27me3 是“<b>可逆的兼性抑制</b>”，发育潜能待定，常与二价域并存；K9me3 是“<b>稳定的结构性沉默</b>”，长期沉默。</li>
+<li><b>峰形：</b>H3K27me3 常形成<b>较宽的区域</b> broad domain，不是窄峰；不同修饰不能套用同一种峰形假设。</li>
+<li><b>检测难点：</b>H3K9me3 在重复区<b>多定位 reads 多、难以准确定位</b>，<b>测不到不一定是缺失</b>；研究重复序列时<b>不能不加区分地删掉所有难定位片段</b>。</li>
+<li><b>课堂例子：</b>兼性异染色质的典型例子是<b>雌性哺乳动物失活的 X 染色体</b>，可在特定发育阶段维持或松开；结构性异染色质主要在<b>着丝粒、端粒</b>等高度重复序列区，由 <b>H3K9me3 招募 HP1</b> 维持稳定沉默，而兼性抑制常由 <b>PRC2 催化 H3K27me3</b>。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第3章 · 思考题3</span><a href="quiz.html#q=81" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">4</span><span class="qtag course">📄 原题</span><span>p300/CBP、HDAC 和 HP1 分别说明了写入、擦除、阅读中的哪一种活动？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>p300/CBP</b> → <b>写入器</b>：催化<b>乙酰化</b>，把乙酰基加到赖氨酸上。</li>
+<li><b>HDAC</b> 组蛋白去乙酰化酶 → <b>擦除器</b>：<b>去掉乙酰基</b>；注意擦除<b>不删 DNA、不等于去掉核小体</b>。</li>
+<li><b>HP1</b> → <b>阅读器</b>：识别 <b>H3K9me3</b> 并参与<b>异染色质组织</b>。</li>
+<li>补充：<b>PRC2 EZH2</b>是写入器，催化 H3K27 甲基化；<b>BRD4</b> 是阅读器，识别乙酰化赖氨酸。三类活动<b>由多个蛋白/复合物协作</b>完成。</li>
+</ul>
+<p>一句话记忆：<b>写</b>，p300/CBP、PRC2→ <b>擦</b>，HDAC、KDM→ <b>读</b>，HP1、BRD4，三类蛋白配合把“修饰密码”翻译成染色质状态。</p></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第3章 · 思考题4</span><a href="quiz.html#q=82" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">5</span><span class="qtag course">📄 原题</span><span>远端区域的 H3K4me1 与 H3K27ac 共富集，或启动子处 H3K4me3 与 H3K27me3 轨道重叠，各自为什么仍不能作为完整的功能或共占据证明？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>远端 H3K4me1 + H3K27ac</b>：确实<b>比只有 H3K4me1 更支持"活性相关增强子候选"</b>，但该区域<b>是否真的发挥增强作用、调控哪一个基因，还需要另外验证</b>，如 4C/Hi-C、CRISPR 缺失、报告基因。</li>
+<li><b>启动子 H3K4me3 + H3K27me3 重叠，二价域</b>：来自<b>细胞群体</b>的两条信号轨道，可能<b>分别来自不同细胞或不同分子</b>，<b>不能证明在同一细胞、同一条染色体拷贝或同一个核小体上</b>。</li>
+<li>共同的根本问题：<b>修饰信号与 RNA 表达量是不同的测量，不能相互代替</b>；共富集只是<b>统计上的候选</b>，不是功能因果。</li>
+<li>要下结论需：<b>单细胞/单分子层面的共定位</b> + <b>干预实验</b>，改变修饰看表达。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第3章 · 思考题5</span><a href="quiz.html#q=76" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+  </div>
+<!-- coursepack-end -->
   <div class="selftest">
     <div class="st-head"><b>✍️ 章末自测 · 3 道问答题</b><span>先自己在草稿纸上列 3–5 个得分点，再点开对照“答题骨架 + 参考答案”</span></div>
     <details class="q"><summary><span class="qn">自测 1</span><span class="pri">必背</span><span class="qtag repeat">🔥 反复</span><span>六种关键组蛋白修饰分别富集在哪些区域、代表什么？怎样用它们判断增强子、启动子、转录延伸区与抑制区？</span></summary><div class="qbody"><div class="skel"><span class="sl">答题骨架</span><div class="kw"><i>六种修饰对应区域</i><i>增强子 K4me1/K27ac</i><i>启动子 K4me3</i><i>基因体 K36me3</i><i>抑制 K27me3/K9me3</i><i>组合判断</i></div></div><div class="ans"><span class="sl" style="display:block;font:700 11px/1.5 var(--mono);letter-spacing:.1em;color:var(--teal);margin-bottom:4px">参考答案</span><ul><li><b>H3K4me1</b>：远端<b>增强子</b>，增强子标记（预备/primed），单独不能确认增强子活性。</li><li><b>H3K4me3</b>：<b>启动子</b>，活跃或具转录潜能的启动子；有信号不等于高表达。</li><li><b>H3K27ac</b>：<b>活性增强子与启动子</b>，代表活跃转录；不是增强子专属，也不能单凭它证明因果。</li><li><b>H3K36me3</b>：<b>基因体（偏 3′）</b>，转录延伸区；不读作 RNA 表达量，别只在启动子找。</li><li><b>H3K27me3</b>：Polycomb 相关、发育基因启动子，<b>兼性异染色质/可逆抑制</b>。</li><li><b>H3K9me3</b>：重复序列、着丝粒周围，<b>结构性异染色质/稳定沉默</b>。</li><li><b>组合判断</b>：增强子=H3K4me1±H3K27ac；活跃启动子=H3K4me3+H3K27ac；转录延伸=H3K36me3；抑制区=H3K27me3 或 H3K9me3；二价启动子=H3K4me3+H3K27me3 同时存在。</li></ul></div><div class="qev"><div class="qevline repeat"><span class="qtag repeat">🔥 知识点反复提及</span><span class="qsrc2">老师课堂点名 / 强调 · 11-19 讲小结图（02:19:25）</span><span class="qquote">老师原话：“小节的图是这节课最重要的一个内容，所以大家去记一下。这张图你要了解清楚了，这节课的基本的知识就差……差不多了。”</span></div></div><div class="qfoot"><span>出处：12-03 01:22:42 高老师（全课程最核心一张图）</span><a href="quiz.html#q=70" target="_blank" rel="noopener">去刷题机练这一题 →</a></div></div></details><details class="q"><summary><span class="qn">自测 2</span><span class="pri">必背</span><span class="qtag repeat">🔥 反复</span><span>试论述组蛋白修饰的“写入—擦除—阅读”体系，并说明为什么不能把某种修饰简单地归为激活或抑制。</span></summary><div class="qbody"><div class="skel"><span class="sl">答题骨架</span><div class="kw"><i>写入p300/CBP、PRC2</i><i>擦除HDAC不删DNA</i><i>阅读BRD4、HP1</i><i>乙酰化中和电荷/甲基化靠识别蛋白</i><i>位置与组合决定含义</i></div></div><div class="ans"><span class="sl" style="display:block;font:700 11px/1.5 var(--mono);letter-spacing:.1em;color:var(--teal);margin-bottom:4px">参考答案</span><ul>
@@ -1214,6 +1434,87 @@ a.podtag:hover{background:#c9e4dc; border-color:#8fc3b8}
     <div class="ebox must"><h4>✅ 本章必背</h4><ul><li>ChIP-seq：甲醛交联 → 超声打断 200–500 bp → 抗体 IP → 洗脱/解交联 → 建库测序</li><li>Input 校背景（拷贝数、开放、超声偏好）；IgG 校抗体非特异；不能互换</li><li>三指标：比对率、duplication rate（<30%）、FRiP（越高越好）</li><li>Q 是单个碱基错误概率；R1/R2 是同一片段两端，不是两个独立片段</li><li>MACS2/3 用局部背景 + Poisson 模型 call peak；H3K27me3/H3K9me3 用 --broad</li><li>宽域/全局变化用 spike-in（如果蝇染色质）；同一修饰不同条件比幅度用 bdgdiff，不用简单 intersect</li><li>ChIP-seq = 交联+超声+IP；CUT&RUN = pA-MNase 酶切释放 DNA；CUT&Tag = pA-Tn5 原位切割加接头</li><li>Input = 未富集 DNA 背景；IgG = 非特异抗体对照；不能互换</li><li>三指标：比对率、duplication rate（ENCODE 建议 <30%）、FRiP；94.46% 不能单独说明富集好</li><li>FRiP 随峰集变宽而升高；跨样本比较必须同过滤/去重/峰集口径</li><li>技术重复只说明技术稳定性；生物学重复需独立个体/独立培养</li><li>低起始 CUT&Tag 高重复率/相近端点要结合片段长度分布、阴性对照和重复间信号轮廓判断</li><li>spike-in 早期加入才校正富集/回收损失；建库后才加只校正后续</li></ul></div>
     <div class="ebox traps"><h4>⚠️ 易错点 · 别在这里丢分</h4><ul><li>把“比对率 94.46%”当成“富集好”——高比对率只说明 reads 来自基因组，富集还要看 FRiP、duplication、IGV peak 特异性和对照。</li><li>把 Input 和 IgG 当同一个对照——Input 是未富集的同一份 DNA，IgG 是非特异抗体 IP；两者校的东西不同。</li><li>用普通 library-size 标准化比较全局修饰变化（如药物抑制全基因组 H3K27ac）——大部分区域都变了，常规标准化会把真实变化“校正掉”，必须加 spike-in。</li><li>同一修饰不同条件只用 intersect/差集比峰——intersect 只看“有没有峰”，丢失幅度、方向和不确定性；应做差异富集（bdgdiff/DiffBind/DESeq2）。</li><li>把 GAPDH/ACTB 当 ChIP qPCR 内参——ChIP 的内参应看 Input 比例；qPCR 的“% of input”才是标准写法。</li><li>以为 CUT&Tag 也用 ChIP 的超声打断/交联流程——CUT&RUN/CUT&Tag 是抗体引导原位切割，细胞量更少、背景更低。</li><li>把 FRiP 当成跨峰集可比的固定阈值；峰圈得更宽，同一批 reads 的 FRiP 会变高。</li><li>把同一文库重复上机当成生物学重复；技术重复不能替代不同个体/独立培养。</li><li>看到低起始 CUT&Tag 重复率高就直接判失败；还要看片段长度分布、IgG 阴性对照和重复间峰形。</li><li>以为 spike-in 建库后补加也能校正富集和回收损失；加入时间决定它能校正哪一段。</li></ul></div>
   </div>
+  <!-- coursepack-start -->
+<div class="selftest coursepack" data-coursepack="1">
+    <div class="st-head"><b>📄 课件思考题 · 原题回看</b><span>按原资料章节和题号顺序排列；点开直接看参考答案，也可跳到刷题机练这一题</span></div>
+    <div class="grp">《组蛋白修饰与转录因子_学生预习资料》第四章 · 思考题<span style="font:400 11.5px/1.6 var(--sans);color:var(--muted);margin-left:8px">原题顺序 · 6 题</span></div>
+    <details class="q">
+<summary><span class="qn">1</span><span class="qtag course">📄 原题</span><span>总体丰度、核内分布和基因组分布分别是什么测量？为什么富集测序不能代替 RNA 表达测量？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>总体丰度</b>：用<b>蛋白质免疫印迹 Western blot</b>，抗体检测蛋白，在适当校正后比较总体丰度。</li>
+<li><b>核内分布</b>：用<b>免疫荧光 IF</b>，荧光标记显示目标的核内分布。</li>
+<li>以上两者<b>都不能直接给出基因组上的精确位置</b>。</li>
+<li><b>基因组分布</b>：<b>ChIP-seq、CUT&RUN、CUT&Tag</b>，获得目标相关 DNA 的基因组分布。</li>
+<li><b>不能代替 RNA</b>：富集测序测的是"修饰/蛋白与哪些 DNA 区域相联系"，<b>不是基因产生了多少 RNA</b>；修饰富集增加<b>不等于</b> RNA 表达增加，后者要用相应的 <b>RNA 测量 RNA-seq/qPCR</b>判断。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第4章 · 思考题1</span><a href="quiz.html#q=96" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">2</span><span class="qtag course">📄 原题</span><span>背景对照与独立生物学重复各解决什么问题？为什么重测同一文库、样本高相关，都不能补足独立重复？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>背景对照</b>解决"<b>信号里有多少可能来自非特异过程</b>"：<b>Input</b> 反映片段化、DNA 拷贝数、可定位性等背景；<b>IgG</b> 估计非特异捕获；CUT 可设 IgG 或无一抗。<b>这些对照反映的背景不同，不能随意互换</b>。</li>
+<li><b>独立生物学重复</b>解决"<b>独立样本之间的变异有多大</b>"，用于判断条件间差异是否超过样本间变异。</li>
+<li><b>重测同一文库</b>，或把同一文件拆两份<b>不会增加独立生物学重复数</b>——它只减少测序噪声，不增加生物学变异信息。</li>
+<li><b>样本高相关</b>同样不行：<b>共同背景或批次也可能造成高相关</b>，高相关<b>不能把技术重复变成独立生物学重复</b>，也不能消除协议差异。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第4章 · 思考题2</span><a href="quiz.html#q=97" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">3</span><span class="qtag course">📄 原题</span><span>为什么比对率高或重复率高，都不足以单独判断实验成功或失败？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>比对率高</b>只说明<b>较多读段能匹配参考</b>，<b>不能说明目标富集一定好</b>——可能富集了非特异片段照样比对得上。</li>
+<li>而且高比对率还可能是假象：需同时看<b>比对组成，唯一定位/多定位/无法定位、双端是否合理配对、线粒体片段或异常区域是否占据过多信号</b>；样本、参考基因组与注释<b>版本必须相容</b>，同一坐标在不同版本不一定指同一序列。</li>
+<li><b>重复率高</b>提示可能有 PCR 扩增偏倚，但<b>端点相同不一定来自同一原始分子</b>：<b>强富集位置本来就有许多独立片段</b>，低起始量和某些靶向切割方式也会影响重复比例。</li>
+<li>判据：高重复若<b>同时伴随</b>少数端点占据绝大多数信号、片段多样性很低或富集轮廓异常，才需警惕；<b>不能只凭重复率高就判失败，也不能以低输入为理由全部保留</b>。</li>
+<li><b>课堂例子：</b>比对率 94.46% 很高，但若 FRiP 很低、没有像样的峰、TSS/基因体分布不对，仍然是富集失败；反过来 FRiP 52.2% 配上低重复率、高比对率，才是老师口中“做得比较好”的实验。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第4章 · 思考题3</span><a href="quiz.html#q=98" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">4</span><span class="qtag course">📄 原题</span><span>FRiP 为什么要在峰调用之后计算？比较两个 FRiP 数值前，需要核对哪些内容？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li>FRiP 的分子是"<b>落在指定峰集内的片段数</b>"，<b>没有峰就没有分子</b>，所以<b>必须先有峰 call peak 才能计算 FRiP</b>。</li>
+<li>比较前要核对：①<b>所用峰集</b>，谁的峰、多少个、多宽；②<b>分母</b>，纳入统计的片段总数如何定义；③<b>过滤与去重规则</b>；④<b>双端计数方式</b>，一对读段算一个片段，同一片段与多峰重叠不重复累计。</li>
+<li>解释警示：峰更宽或峰数量增加都可能使 FRiP 上升，<b>不一定代表实验变好</b>；<b>不同靶标和不同实验方法不能套用一个通用及格线</b>。</li>
+<li>若没有可信富集，应<b>检查抗体、样本、背景和处理过程</b>，而不是不断放宽条件直到得到足够多的峰。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第4章 · 思考题4</span><a href="quiz.html#q=92" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">5</span><span class="qtag course">📄 原题</span><span>比较条件间差异时，为什么要在共同区域计数，而不能直接相减两张自动缩放图的峰高？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>各样本必须在同一套区域中统计片段</b>，才能比较<b>同一个位置</b>的富集变化。</li>
+<li><b>某样本没有被叫出峰，不等于该区域的片段数就是零</b>——峰调用有阈值，低信号区可能只是没通过阈值。</li>
+<li><b>轨道图的纵轴不同或各自自动缩放</b>，峰高<b>不能直接横比</b>；缩放后的高度不是可比的数量。</li>
+<li>正确做法：<b>保留原始片段计数</b>，先做<b>有依据的校正</b>，测序量差异，再结合<b>独立重复</b>判断差异是否超过样本间变异；<b>统计显著也不等于变化幅度很大</b>。</li>
+</ul>
+<p>一句话：<b>比较的是同一套共同区域里的片段计数</b>，校正 + 重复 + 统计，不是肉眼看上去“谁高”的峰。</p></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第4章 · 思考题5</span><a href="quiz.html#q=99" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">6</span><span class="qtag course">📄 原题</span><span>什么情况下只按测序总量校正可能掩盖变化？外源参照的加入时间为什么重要？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>当某种修饰在很多区域同时整体增加</b>时，只按测序总量把样本缩放到相同水平，<b>会把整体升高"归一化掉"，从而掩盖真实变化</b>。</li>
+<li>此时需要 <b>spike-in 外源参照</b>：加入可与样本区分的已知量外源材料，用它的回收量校准样本间尺度。</li>
+<li><b>加入时间重要</b>：参照<b>只能校正加入以后共同经历的步骤</b>；若<b>建库完成后才加入，就无法补偿此前免疫富集或 DNA 回收的损失</b>。</li>
+<li>前提条件：<b>投入关系明确、反应和回收稳定</b>；来源不清、数量太少或回收不稳定的外源信号<b>不能机械使用</b>；<b>酶制剂中的细菌残留不天然是可靠参照</b>。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第4章 · 思考题6</span><a href="quiz.html#q=100" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+  </div>
+<!-- coursepack-end -->
   <div class="selftest">
     <div class="st-head"><b>✍️ 章末自测 · 3 道问答题</b><span>先自己在草稿纸上列 3–5 个得分点，再点开对照“答题骨架 + 参考答案”</span></div>
     <details class="q"><summary><span class="qn">自测 1</span><span class="pri">必背</span><span class="qtag repeat">🔥 反复</span><span>ChIP-seq、CUT&amp;RUN、CUT&amp;Tag 三种技术的原理分别是什么？为什么现在做组蛋白修饰更常用 CUT&amp;Tag？</span></summary><div class="qbody"><div class="skel"><span class="sl">答题骨架</span><div class="kw"><i>ChIP = 交联 + 打断 + IP</i><i>CUT&amp;RUN = MNase 原位切</i><i>CUT&amp;Tag = Tn5 原位切 + 加接头</i><i>5000–5 万细胞、背景最低</i><i>Input vs IgG 不能互换</i><i>细胞珍贵 → CUT&amp;Tag</i></div></div><div class="ans"><span class="sl" style="display:block;font:700 11px/1.5 var(--mono);letter-spacing:.1em;color:var(--teal);margin-bottom:4px">参考答案</span><ul>
@@ -1266,6 +1567,142 @@ a.podtag:hover{background:#c9e4dc; border-color:#8fc3b8}
     <div class="ebox must"><h4>✅ 本章必背</h4><ul><li>Motif：TF 偏好结合的 6–12 bp DNA 序列模式，不是固定序列</li><li>PFM（位置频率矩阵）→ 加背景/信息量 → PWM（位置权重矩阵）→ Sequence Logo</li><li>JASPAR（人/小鼠）· CIS-BP（多物种）· MEME（富集/de novo）· HOMER · FIMO</li><li>三种方式：协同结合、与核小体竞争（先锋因子）、招募辅因子（p300/CBP 或共抑制因子）</li><li>活性增强子 = H3K4me1 + H3K27ac；待命增强子 = H3K4me1 高、H3K27ac 低</li><li>活性启动子 = H3K4me3 + H3K27ac；二价启动子 = H3K4me3 + H3K27me3</li><li>Motif 6–12 bp 概率偏好模式，不是固定序列；PFM→PWM→logo</li><li>JASPAR（人/小鼠）· CIS-BP（多物种）· MEME/MEME-ChIP（富集/de novo）· HOMER findMotifsGenome.pl · FIMO（扫描定位）</li><li>Motif 富集必须用 GC 匹配/打乱背景看相对富集倍数；同家族 motif 相似不能唯一确定 TF</li><li>TF 三种作用方式：协同结合、与核小体竞争（先锋因子）、招募辅因子 p300/CBP 或抑制因子</li><li>超级增强子：成簇强 H3K27ac/H3K4me1、Mediator/BRD4、ROSE 阈值约 4×背景；控制细胞身份基因</li></ul></div>
     <div class="ebox traps"><h4>⚠️ 易错点 · 别在这里丢分</h4><ul><li>把 Motif 说成“固定不变的序列”——它是概率偏好，不同位点可以有简并，不同伙伴/细胞状态会改变偏好。</li><li>只背“三种作用方式”的名字，不解释——要各加一句机制和例子（协同=互相帮助；竞争=先锋因子打开染色质；招募=p300/CBP 或 HDAC）。</li><li>把“招募辅因子”说成 TF 自己催化乙酰化——p300/CBP 才是 HAT；TF 只是把辅因子招来。</li><li>做 motif 富集不做背景校正——GC 高或重复区容易假阳性；要跟 GC 匹配/打乱序列比富集倍率。</li><li>把增强子只按“离 TSS 近”判断——增强子可远距离、方向不严格；需要 H3K4me1/H3K27ac、ATAC 开放、eRNA、p300 等多证据。</li><li>把“超增强子”当成一种新的 DNA 序列——它是一簇增强子/调控元件的组合，Mediator/BRD4 等高度富集，不是另一个基因。</li><li>把 motif 当固定序列；它是偏好模式，不同位点可有简并。</li><li>做 motif 富集不看背景；GC 高或重复区会制造假阳性，必须看相对背景富集倍数。</li><li>凭 motif 命中就断定某个 TF；同家族 motif 很相似，要结合表达、ChIP/CUT&Tag 和扰动验证。</li><li>把超级增强子说成一种新的 DNA 序列；它是一簇增强子/调控元件的组合。</li></ul></div>
   </div>
+  <!-- coursepack-start -->
+<div class="selftest coursepack" data-coursepack="1">
+    <div class="st-head"><b>📄 课件思考题 · 原题回看</b><span>按原资料章节和题号顺序排列；点开直接看参考答案，也可跳到刷题机练这一题</span></div>
+    <div class="grp">《组蛋白修饰与转录因子_学生预习资料》第五章 · 思考题<span style="font:400 11.5px/1.6 var(--sans);color:var(--muted);margin-left:8px">原题顺序 · 3 题</span></div>
+    <details class="q">
+<summary><span class="qn">1</span><span class="qtag course">📄 原题</span><span>序列特异性转录因子的 DNA 识别与转录效应有什么区别？为什么同一个 TF 不一定总是激活转录？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>DNA 识别</b>：由 TF 的 <b>DNA 结合部分</b>帮助蛋白接近合适的序列，偏好某类 motif。</li>
+<li><b>转录效应</b>：由 TF 的<b>其他部分及合作伙伴</b>招募促进或抑制转录的因子来产生。</li>
+<li>两者<b>相互联系但可以区分</b>：能结合不等于能调控，结合的后果取决于招募到什么伙伴。</li>
+<li><b>同一 TF 不一定总激活</b>：在不同细胞、不同伙伴或不同位置下可能有不同作用；它<b>也可以招募去乙酰化酶或其他抑制相关因子</b>，所以招募不一定意味着激活。</li>
+<li>结论：<b>不能只按名称把某个 TF 永久划为激活因子或抑制因子</b>。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第5章 · 思考题1</span><a href="quiz.html#q=124" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">2</span><span class="qtag course">📄 原题</span><span>ATAC-seq 提供什么信息？某区域开放，是否足以证明一个特定 TF 已经结合？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li>ATAC-seq 利用<b>转座酶偏向进入较易接近区域</b>的性质，提供<b>染色质可及性</b>的测量。</li>
+<li><b>不足以证明</b>。"开放"只描述<b>接近 DNA 的条件</b>，<b>不等于某个 TF 已经结合</b>，<b>也不等于附近基因必然高表达</b>——它描述的是条件，不是已完成的调控结果。</li>
+<li>实际结合还取决于：该 TF <b>是否在细胞中存在</b>、<b>DNA 是否被核小体遮挡</b>、<b>相关伙伴是否缺少</b>、<b>蛋白质状态是否改变</b>。</li>
+<li>要证明结合需 <b>TF 的 ChIP-seq / CUT&RUN / CUT&Tag</b> 定位证据，且仍需注意抗体可能捕获复合物。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第5章 · 思考题2</span><a href="quiz.html#q=125" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">3</span><span class="qtag course">📄 原题</span><span>motif 描述什么？为什么找到一个家族的 motif，不能唯一确定该家族中某个成员已经结合？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li>motif 基序是<b>对 TF 所能识别的一组相似短序列偏好的概括</b>；字母图展示各位置碱基偏好，<b>不要求真实位点与最大字母完全一致</b>。</li>
+<li><b>多个 TF，尤其同一家族成员，可能具有相近的序列偏好</b>，所以序列本身<b>不含"是谁"的唯一信息</b>。</li>
+<li>找到某家族 motif 只能说明<b>该序列符合这类识别偏好</b>：<b>既不能唯一认定具体是哪一个蛋白</b>，<b>也不能证明它在细胞中已经占据该位置</b>，还受可及性、伙伴、蛋白丰度限制。</li>
+<li>要确定成员与占据，需要<b>该 TF 特异的抗体做 ChIP/CUT</b>，或<b>扰动该基因后检测结合变化</b>。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第5章 · 思考题3</span><a href="quiz.html#q=126" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <div class="grp">《组蛋白修饰与转录因子_学生预习资料》第六章 · 思考题<span style="font:400 11.5px/1.6 var(--sans);color:var(--muted);margin-left:8px">原题顺序 · 3 题</span></div>
+    <details class="q">
+<summary><span class="qn">1</span><span class="qtag course">📄 原题</span><span>TF 如何把 DNA 序列识别与组蛋白乙酰化联系起来？这种招募为什么不一定总是激活？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li>TF 识别 DNA 后，可<b>通过蛋白质之间的相互作用招募其他调控因子</b>。</li>
+<li>链条：<b>某些 TF 招募 p300/CBP</b> → 附近组蛋白<b>乙酰化增加，如 H3K27ac</b> → 这些修饰又被 <b>BRD4 等阅读器</b>识别 → 影响后续蛋白的聚集与活动。</li>
+<li>这样就把"<b>DNA 序列识别</b>"与"<b>组蛋白修饰</b>"通过蛋白质之间的联系衔接起来。</li>
+<li><b>不一定激活</b>：TF <b>也可以招募去乙酰化酶 HDAC 或其他抑制相关因子</b>，所以招募本身是中性的，后果取决于招募到什么。</li>
+<li>限定：<b>并不是修饰酶都直接识别某条特定 DNA 序列，也不是每一个 TF 都招募同一种修饰酶</b>。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第6章 · 思考题1</span><a href="quiz.html#q=127" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">2</span><span class="qtag course">📄 原题</span><span>为什么不能把 TF 结合和染色质开放写成在所有位置都适用的固定先后顺序？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li>因为 <b>TF 与染色质之间常存在相互影响，而不是固定的单向顺序</b>。</li>
+<li><b>有时 TF 结合在前</b>：结合后招募修饰酶、改变局部状态，变开放。</li>
+<li><b>有时染色质状态在前</b>：核小体排布、DNA 暴露程度、修饰招募的蛋白<b>先限制或促进 TF 结合</b>。</li>
+<li><b>先锋因子</b>是"能先接触核小体 DNA"的例子，但它们<b>并不是到任何位置都一定能打开染色质</b>，还取决于细胞中的其他伙伴。</li>
+<li>所以正确的表述是<b>双向、条件依赖</b>，而不是"先开放后结合"或"先结合后开放"的普适定律。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第6章 · 思考题2</span><a href="quiz.html#q=128" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">3</span><span class="qtag course">📄 原题</span><span>两个因子的信号重叠，为什么还不能称为协同？可以改变什么、观察什么来检验这种关系？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li>信号重叠<b>不能仅凭位置接近就证明相互帮助</b>：它们可能<b>共同响应第三个因素</b>，也可能只是<b>出现在同一类活跃区域</b>。</li>
+<li>检验思路：<b>改变其中一个因子</b>，敲低/敲除/降解/突变其识别序列，<b>观察另一个因子的结合或转录效应是否发生相应变化</b>，并设置适当对照。</li>
+<li>还要<b>排除间接解释</b>：改变一个因子可能<b>使细胞整体状态变化</b>，从而间接影响另一个因子，需看是否特异性、是否在单细胞/急性降解条件下仍成立。</li>
+<li>结论句式：<b>共同出现提供研究线索，针对关系的干预才有助于判断是否存在功能依赖</b>。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第6章 · 思考题3</span><a href="quiz.html#q=129" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <div class="grp">《组蛋白修饰与转录因子_学生预习资料》第七章 · 思考题<span style="font:400 11.5px/1.6 var(--sans);color:var(--muted);margin-left:8px">原题顺序 · 4 题</span></div>
+    <details class="q">
+<summary><span class="qn">1</span><span class="qtag course">📄 原题</span><span>TF 富集峰及其峰顶分别提供什么信息？为什么不能直接把峰顶当作接触碱基？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>富集峰</b>：通过针对特定 TF 的抗体做 ChIP 或 CUT，得到<b>与该 TF 相关的 DNA 富集区域</b>。许多 TF 信号较<b>局部</b>，但宽窄还取决于<b>实验分辨率和目标本身</b>，<b>不能只凭峰形认定是哪种蛋白</b>。</li>
+<li><b>峰顶</b>：一个富集区域中<b>信号最突出的附近位置</b>，有助于<b>集中检查候选序列</b>。</li>
+<li><b>不能当接触碱基</b>：峰顶<b>不等于已经测定了 TF 直接接触的那个碱基</b>；分辨率有限，峰顶只是统计上的最优点。</li>
+<li>另外<b>抗体也可能捕获整个蛋白复合物</b>，定位信号还可能来自<b>间接联系</b>；原始测序质量、背景、重复处理和独立样本一致性同样决定结果可信度。</li>
+<li><b>为什么 TF 峰常常较窄：</b>TF 通常只识别 <b>6–12 bp</b> 的局部序列，结合范围短；而 H3K27me3 等可在染色质上铺开 <b>10 kb 以上</b>形成宽域。但峰宽仍受实验分辨率和目标影响，<b>不能只凭峰形反推是哪种蛋白</b>。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第7章 · 思考题1</span><a href="quiz.html#q=130" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">2</span><span class="qtag course">📄 原题</span><span>motif 扫描与 motif 富集分别在问什么？为什么富集分析需要合适的背景？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>扫描 scanning</b>：<b>已有一个 motif 模型</b>时，在候选 DNA 序列中<b>寻找与它相匹配的位置</b>——问的是"<b>这里有没有匹配位点</b>"。</li>
+<li><b>富集分析</b>：问"<b>这一模型在一组目标区域中，是否比在合适的背景区域中更常见</b>"——是<b>相对背景的比较</b>。</li>
+<li>第三种：<b>不预设模型</b>，从目标序列中<b>寻找反复出现的偏好模式</b>，即 de novo motif discovery。</li>
+<li><b>为何要背景</b>：富集<b>始终是相对于背景而言</b>的；若目标与背景的<b>长度、GC 含量</b>等差异很大，观察到的差别<b>可能部分来自这些性质</b>，而不是某个 TF 特有的选择。</li>
+<li>结论：显著富集、匹配分数高或模型名字相似，<b>都不能代替细胞内结合的测量</b>，也<b>不能把模型命中比例解释成实际结合概率</b>。</li>
+<li><b>数字例子：</b>若目标区域某 motif 命中率 18%、GC 匹配背景只有 3%，约是 <b>6 倍富集</b>；若只看“18% 命中”而不看背景，遇到高 GC 区域就会把组成偏好误当成 TF 特异富集。HOMER 结果要同时看 <b>目标比例、背景比例和 P 值</b>。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第7章 · 思考题2</span><a href="quiz.html#q=131" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">3</span><span class="qtag course">📄 原题</span><span>一个远端峰最靠近的基因，为什么未必是它调控的基因？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li>只有<b>启动子附近的结合</b>才容易与相应基因直接联系起来。</li>
+<li><b>远端调控元件可能跨过邻近基因，影响更远的基因</b>，甚至跳过多个基因。</li>
+<li>因此"<b>离一个峰最近的基因，只是候选关联基因，不自动成为已经证实的靶基因</b>"。</li>
+<li>可用线索各有局限：<b>基因组位置</b>，距离近≠调控、<b>空间接触</b>，如 Hi-C/4C，<b>接触不一定产生调控</b>、<b>表达变化</b>，<b>RNA 变化也可能由其他基因间接引起</b>。</li>
+<li>确认方法：<b>针对该区域或其中识别序列做干预</b>，CRISPR 缺失、CRISPRi、报告基因，再观察候选基因响应。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第7章 · 思考题3</span><a href="quiz.html#q=132" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">4</span><span class="qtag course">📄 原题</span><span>在同一区域发现 motif、开放信号和 TF 富集后，若要讨论转录功能，还需要怎样的干预与测量？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li>先认清这是<b>四个不同层次的结论</b>：<b>motif → 序列适合某类蛋白识别</b>；<b>ATAC → DNA 的可及性</b>；<b>TF 的 ChIP/CUT → 该蛋白与区域相关的占据线索</b>；<b>功能 → 改变因子或区域是否改变生物过程</b>。</li>
+<li>这些信息<b>相互补充，却不是同一种证据</b>，不能互相替代。</li>
+<li>需要的干预：<b>改变候选识别序列</b>，或敲低/降解该 TF、缺失该区域，然后<b>分别检测 TF 结合和相关基因 RNA</b>。</li>
+<li>这样才能区分：<b>结合是否受影响</b>、<b>转录是否响应</b>。</li>
+<li>即使二者都变化，还要检查<b>干预的特异性、细胞状态和其他间接影响</b>，<b>不能仅凭一张定位图就宣称直接激活</b>。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第7章 · 思考题4</span><a href="quiz.html#q=133" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+  </div>
+<!-- coursepack-end -->
   <div class="selftest">
     <div class="st-head"><b>✍️ 章末自测 · 3 道问答题</b><span>先自己在草稿纸上列 3–5 个得分点，再点开对照“答题骨架 + 参考答案”</span></div>
     <details class="q"><summary><span class="qn">自测 1</span><span class="pri">必背</span><span class="qtag repeat">🔥 反复</span><span>转录因子有哪三种作用方式？（老师明确点名的第二个重点）</span></summary><div class="qbody"><div class="skel"><span class="sl">答题骨架</span><div class="kw"><i>协同结合</i><i>与核小体竞争</i><i>招募辅因子（p300/CBP 或抑制因子）</i><i>辅因子起作用非 TF 本身</i></div></div><div class="ans"><span class="sl" style="display:block;font:700 11px/1.5 var(--mono);letter-spacing:.1em;color:var(--teal);margin-bottom:4px">参考答案</span><ul><li><b>① 协同结合</b>：多个 TF 相互配合识别 DNA，<b>提高调控效率</b>；有的 TF 必须在伙伴存在时识别才更好，甚至偏好发生改变。</li><li><b>② 与核小体竞争</b>：DNA 缠在核小体上，TF 要与核小体<b>竞争</b>、把 DNA 从核小体上剥离开，才能结合；所以 TF 研究常与 <b>ATAC-seq</b> 联合，看染色质是否开放。</li><li><b>③ 招募辅因子</b>：TF 结合后<b>招募共激活因子（p300/CBP）</b>或<b>抑制性因子</b>，通过辅因子改变染色质状态；<b>共激活或抑制都不是 TF 本身直接做的</b>，而是辅因子的作用，只是方向不同。</li><li><b>考试提示</b>：老师说这堂课最可能考的两块就是 <b>motif 识别</b> 与 <b>TF 的作用方式</b>，还有生信常用的 TF 识别工具。</li></ul></div><div class="qev"><div class="qevline repeat"><span class="qtag repeat">🔥 知识点反复提及</span><span class="qsrc2">老师课堂点名 / 强调 · 12-03 讲三种作用方式（00:22:00）</span><span class="qquote">老师原话：“转录因子的三种作用方式，这个也是这节课的一个重点……第一个是协同结合，第二个是与核小体竞争，第三个是招募辅因子。”</span></div></div><div class="qfoot"><span>出处：12-03 课堂 老师点名重点</span><a href="quiz.html#q=118" target="_blank" rel="noopener">去刷题机练这一题 →</a></div></div></details><details class="q"><summary><span class="qn">自测 2</span><span class="pri">必背</span><span class="qtag repeat">🔥 反复</span><span>什么是 motif？为什么说它不是一段固定不变的序列？它通常多长、通过 DNA 的什么结构识别？</span></summary><div class="qbody"><div class="skel"><span class="sl">答题骨架</span><div class="kw"><i>偏好结合的序列模式</i><i>非固定、概率性</i><i>6–12 bp</i><i>多数大沟、少数小沟</i></div></div><div class="ans"><span class="sl" style="display:block;font:700 11px/1.5 var(--mono);letter-spacing:.1em;color:var(--teal);margin-bottom:4px">参考答案</span><ul><li><b>定义</b>：motif（基序）是<b>转录因子偏好结合的一段 DNA 序列模式</b>，是对结合偏好的概率概括。</li><li><b>不是固定序列</b>：TF 只是<b>大概率</b>偏好某些碱基，某些位置可以出现两种甚至多种碱基；它是“偏好”，不是“密码”。</li><li><b>长度</b>：通常 <b>6–12 bp</b>（课堂例子 Fos-Jun 为 10 bp）。</li><li><b>识别结构</b>：多数 TF 通过 DNA <b>大沟</b>识别碱基（如 POU 家族螺旋—转角—螺旋嵌入大沟）；少数通过<b>小沟</b>（如 HMG box 家族，可使 DNA 弯曲）。</li><li><b>为什么重要</b>：motif 是这节课最核心的概念，后续所有扫描、富集、足迹推断都建立在它之上。</li></ul></div><div class="qev"><div class="qevline repeat"><span class="qtag repeat">🔥 知识点反复提及</span><span class="qsrc2">老师课堂点名 / 强调 · 12-03 讲 Motif 概念（00:04:40）</span><span class="qquote">老师原话：“转录因子最重要的概念可能就是 Motif 的概念。Motif 叫基序，基序就是转录因子偏好结合的一段 DNA 序列模式。”</span></div></div><div class="qfoot"><span>出处：12-03 课堂 转录因子</span><a href="quiz.html#q=119" target="_blank" rel="noopener">去刷题机练这一题 →</a></div></div></details><details class="q"><summary><span class="qn">自测 3</span><span class="pri">必背</span><span class="qtag repeat">🔥 反复</span><span>Motif 分析有哪三类方法？MEME、HOMER、FIMO 各是做什么的？</span></summary><div class="qbody"><div class="skel"><span class="sl">答题骨架</span><div class="kw"><i>de novo/scanning/enrichment</i><i>MEME=从头发现</i><i>FIMO=扫描</i><i>HOMER=富集（也可 de novo）</i></div></div><div class="ans"><span class="sl" style="display:block;font:700 11px/1.5 var(--mono);letter-spacing:.1em;color:var(--teal);margin-bottom:4px">参考答案</span><ul><li><b>① 从头发现（de novo）</b>：不给已知模型，从目标序列中找<b>反复出现的 6–12 bp 短模式</b>，建立新的 PWM。工具：<b>MEME suite</b>（经典 de novo 程序）。</li><li><b>② 扫描（scanning）</b>：用<b>已知矩阵</b>逐条扫描序列，看哪里匹配、得分多少。工具：<b>FIMO</b>（MEME suite 成员）。</li><li><b>③ 富集（enrichment）</b>：看某个已知 motif 在目标集合中是否<b>比背景更常见</b>。工具：<b>HOMER</b>（findMotifsGenome.pl，可 de novo 也可已知库）。</li><li><b>输入差异</b>：de novo 需<b>峰附近 FASTA</b>；HOMER 可直接给 BED 文件，也可给 FASTA；FIMO 需矩阵 + 序列。</li><li><b>考试提示</b>：生信专业要记住 <b>MEME 与 HOMER</b> 这两个名字与用途。</li><li><b>已知 motif 数据库：</b>JASPAR 常用（人和小鼠、编号规范）；CIS-BP 覆盖多物种；使用时写清数据库、编号、版本和阈值。MEME/HOMER 偏向发现与富集，FIMO 偏向用已知矩阵扫描。</li></ul></div><div class="qev"><div class="qevline repeat"><span class="qtag repeat">🔥 知识点反复提及</span><span class="qsrc2">老师课堂点名 / 强调 · 12-03 讲工具（01:07:39 / 01:08:13）</span><span class="qquote">老师原话：“MEME-ChIP 是面向 ChIP 的这种序列的一个组合流程，既可以从已知的库做富集，也可以从头发现……还有另外一个软件叫 HOMER，所以大家记住，一个是 HOMER，一个是 MEME。”</span></div></div><div class="qfoot"><span>出处：12-03 课堂 转录因子（常用工具）</span><a href="quiz.html#q=120" target="_blank" rel="noopener">去刷题机练这一题 →</a></div></div></details>
@@ -1355,6 +1792,49 @@ a.podtag:hover{background:#c9e4dc; border-color:#8fc3b8}
     <div class="ebox must"><h4>✅ 本章必背</h4><ul><li>ArchR：Arrow/HDF5 存储；500 bp tile 计数；cell × tile 稀疏矩阵</li><li>scATAC QC：TSS 富集 ≥6–8 + 唯一片段 ≥1000 + 片段长度周期 + 去双细胞</li><li>降维顺序：高变 tile → TF-IDF → 迭代 LSI → Harmony → UMAP/聚类</li><li>gene activity score = 启动子+基因体+远端 peak 按距离加权，是推断不是实测</li><li>pseudo-bulk：每个 cluster 合并 ≥50–100 个细胞再用 MACS3 call peak</li><li>证据层级：直接测量 > 实验验证 > 计算推断；相关≠因果</li><li>Tn5 切开放 DNA 并加接头；fragments.tsv.gz 给出片段位置+barcode；peak×cell 或 500 bp tile×cell 计数矩阵，极度稀疏</li><li>ArchR 初筛 nFrags≥1,000、TSSEnrichment≥4；黄老师课堂口径 TSS≥6–8、唯一片段≥1,000</li><li>Signac PBMC 示例 FRiP>15%、nucleosome_signal<4、3,000<nCount_peaks<30,000；nFrags 与 nCount_peaks 口径不同不能混阈值</li><li>流程：fragments→QC→去双细胞→tile/peak 矩阵→TF-IDF+LSI→Harmony/聚类/UMAP→pseudo-bulk peak（≥50–100 细胞，MACS3）→统一峰集重计数→gene activity/RNA 标签转移</li><li>TF-IDF 压低普遍开放区域权重；gene activity score 是推断不是实测 mRNA；Jaccard 大群 0.8–0.9、亚群 0.5–0.6</li><li>前沿：10x Multiome 同核 RNA+ATAC；CITE-seq RNA+几百种表面蛋白；Visium 55 μm 多细胞全转录组；MERFISH 单细胞/亚细胞靶向 panel；CRISPRi/a 因果验证</li></ul></div>
     <div class="ebox traps"><h4>⚠️ 易错点 · 别在这里丢分</h4><ul><li>把 gene activity score 当成 mRNA 表达量——它是开放程度的加权推断；没有 RNA 时只能作候选，不能直接下“基因表达升高”的结论。</li><li>用 Bulk ATAC 的 PCA 流程套 scATAC——scATAC 极稀疏、维度高，要先 TF-IDF 再迭代 LSI，不是普通 PCA。</li><li>每个细胞单独 call peak——单个细胞只有几千片段，必须按 cluster 合并成 pseudo-bulk（≥50–100 细胞）再 call。</li><li>只做 TF-IDF 不做迭代 LSI——第一轮 LSI 后还要用部分维度重建 TF-IDF/再 LSI，迭代是为了稳定降维。</li><li>把 TSS 富集分数低简单归因于“细胞质量差”——也可能建库/转座效率低；要结合片段数、片段分布、FRiP 一起看。</li><li>把 scATAC 与 scRNA 的标签映射（Jaccard）当成一一定论——大群 0.8–0.9 较好，亚群常只有 0.5–0.6，分辨率有限。</li><li>把 peak–gene link、motif 富集、轨迹/通讯预测当成因果——都需要 CRISPR/报告基因/空间数据验证。</li><li>把 ArchR 的 nFrags 与 Signac 的 nCount_peaks 混为一谈；一个是去重核内片段数，一个是峰矩阵计数，阈值不能混用。</li><li>把 TSS≥4 的初筛与老师课堂口径 6–8 说成矛盾；要说明来源和按体系调整。</li><li>把 gene activity score 当 mRNA 表达量；它是开放信号的加权推断。</li><li>把 Visium 当严格单细胞分辨率；spot 约 55 μm、覆盖多个细胞，需要解卷积。</li></ul></div>
   </div>
+  <!-- coursepack-start -->
+<div class="selftest coursepack" data-coursepack="1">
+    <div class="st-head"><b>📄 课件思考题 · 原题回看</b><span>按原资料章节和题号顺序排列；点开直接看参考答案，也可跳到刷题机练这一题</span></div>
+    <div class="grp">《组蛋白修饰与转录因子_学生预习资料》第八章 · 思考题<span style="font:400 11.5px/1.6 var(--sans);color:var(--muted);margin-left:8px">原题顺序 · 3 题</span></div>
+    <details class="q">
+<summary><span class="qn">1</span><span class="qtag course">📄 原题</span><span>为什么相近的群体平均信号，可能掩盖不同的细胞组成？单细胞未检出是否等于标记不存在？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li>把许多细胞合在一起测，得到的是<b>群体汇总信号</b>；<b>相同的平均值</b>可能来自"<b>多数细胞相近</b>"，也可能来自"<b>不同细胞各自处于不同状态</b>"，后者称为<b>细胞异质性</b>。</li>
+<li><b>单细胞 CUT&Tag</b> 等方法把部分染色质信息对应到<b>单个细胞</b>，有助于区分不同细胞群及其状态。</li>
+<li><b>单细胞未检出 ≠ 标记不存在</b>：单细胞测量通常<b>较稀疏，只能捕获其中一部分信号</b>；<b>测序量与技术噪声</b>也会造成差异 dropout。</li>
+<li>另一条常被忽略的限定：<b>来自同一个样本的许多细胞，不等于来自许多独立个体或独立培养的生物学重复</b>。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第8章 · 思考题1</span><a href="quiz.html#q=189" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">2</span><span class="qtag course">📄 原题</span><span>定点招募 dCas9-p300 与观察 H3K27ac 和 RNA 相关性相比，研究方式有什么不同？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li><b>观察相关性</b>：只测两条信号是否<b>同时出现或同向变化</b>，属于<b>被动观察</b>，无法排除第三因素。</li>
+<li><b>dCas9-p300 定点编辑</b>：用<b>向导 RNA</b> 把<b>不能切割 DNA 的 Cas9 dCas9</b>带到候选区域，并<b>连接 p300 的乙酰转移酶模块</b>，<b>主动尝试改变局部修饰</b>。</li>
+<li>本质区别：这是<b>主动施加干预</b>，能回答"<b>改变这个区域的乙酰化，表达会不会变</b>"，从而<b>加强因果判断</b>。</li>
+<li>仍需限定：<b>"定点"不等于只有一个位置受影响</b>；一次干预结果<b>不能直接推广为所有细胞中的普遍规律</b>，<b>更不能直接等同于已经具备治疗效果</b>。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第8章 · 思考题2</span><a href="quiz.html#q=190" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+    <details class="q">
+<summary><span class="qn">3</span><span class="qtag course">📄 原题</span><span>定点编辑实验为什么要分别测量定位、局部修饰和 RNA，并设置非靶向与催化失活对照？</span></summary>
+<div class="qbody">
+<div class="ans"><ul>
+<li>三个环节<b>各自都可能失败</b>，必须分开验证：①<b>是否成功到达目标</b>，定位；②<b>局部 H3K27ac 是否改变</b>，修饰；③<b>候选基因 RNA 是否响应</b>，转录。</li>
+<li>只测其中一项会误判：到了目标但酶没活性 → 修饰不变；修饰变了但基因不响应 → 该修饰对该基因无因果作用。</li>
+<li><b>不针对目标的向导 RNA</b> 对照：排除<b>定位过程本身</b>，dCas9 结合、转染、细胞应激造成的效应。</li>
+<li><b>催化功能失活的效应模块</b> 对照：排除<b>酶活性以外</b>的作用，证明效应来自乙酰转移酶活性。</li>
+<li>还需<b>独立重复</b>，并考虑<b>非目标位置或其他间接变化</b>。</li>
+</ul></div>
+<div class="qfoot"><span>出处：《组蛋白修饰与转录因子_学生预习资料》第8章 · 思考题3</span><a href="quiz.html#q=191" target="_blank" rel="noopener">去刷题机练这一题 →</a></div>
+</div>
+</details>
+  </div>
+<!-- coursepack-end -->
   <div class="selftest">
     <div class="st-head"><b>✍️ 章末自测 · 3 道问答题</b><span>先自己在草稿纸上列 3–5 个得分点，再点开对照“答题骨架 + 参考答案”</span></div>
     <details class="q"><summary><span class="qn">自测 1</span><span class="pri">必背</span><span class="qtag repeat">🔥 反复</span><span>写出从 fragments.tsv.gz 到 scATAC 注释的标准分析路线。为什么矩阵极度稀疏？为什么必须做 pseudo-bulk peak calling 和统一峰集重新计数？</span></summary><div class="qbody"><div class="skel"><span class="sl">答题骨架</span><div class="kw"><i>fragments.tsv.gz→Arrow/H5</i><i>500 bp tile/约2.5万高变tile</i><i>TF-IDF+迭代LSI</i><i>pseudo-bulk ≥50–100细胞 MACS3</i><i>统一峰集重新计数</i><i>gene activity/Jaccard 标签转移</i></div></div><div class="ans"><span class="sl" style="display:block;font:700 11px/1.5 var(--mono);letter-spacing:.1em;color:var(--teal);margin-bottom:4px">参考答案</span><ul><li><b>原始文件</b>：Tn5 在开放染色质切割并插入接头；比对后得到 <b>fragments.tsv.gz</b>，每条记录给出片段位置和细胞 barcode。</li><li><b>矩阵</b>：把每个细胞落在各峰（peak）或 500 bp tile 里的片段数出来，得到 <b>peak×cell</b> 或 <b>tile×cell</b> 计数矩阵；每个细胞只有几千个 Tn5 片段、区域数量很大，所以极度稀疏（&gt;90% 为 0）。</li><li><b>流程</b>：fragments → QC（TSS、nFrags、FRiP、nucleosome_signal）→ 去双细胞 → tile/peak 矩阵 → <b>TF-IDF + 迭代 LSI</b>（TF-IDF 压低普遍开放区域权重，突出细胞特异开放区域；LSI 类似 RNA 的 PCA）→ Harmony（如有批次）→ 邻近图聚类 → UMAP（仅可视化）。</li><li><b>pseudo-bulk peak</b>：单个细胞片段太少，不能可靠 call peak；按 cluster 聚合（每群 ≥50–100 个细胞）后用 MACS3 call peak，得到该群共享的开放区域。</li><li><b>统一峰集</b>：把各群峰合并成统一峰集，再回到每个细胞重新计数，便于跨群比较同一套区域的开放程度，避免“各群用各群峰”无法比较。</li><li><b>注释与下游</b>：gene activity score 或 RNA 参考图谱标签转移；gene activity 是推断不是实测 mRNA；再做差异开放、motif/chromVAR、peak–gene link。</li><li><b>工程与数字：</b>ArchR 把 fragments 转成 <b>H5/Arrow</b> 格式并按需读取矩阵以省内存；先按 <b>500 bp tile</b> 计数，再选约 <b>25,000 个高变 tile</b>做 TF-IDF + 迭代 LSI，约为 RNA-seq 高变基因数的 10 倍；peak 矩阵则在 pseudo-bulk 峰集上重新计数。</li>
